@@ -432,14 +432,14 @@ Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow
 - 내용: 2005년: 아빠 안전모와 큰 장갑을 낀 일곱 살 해인이 도시락 보자기를 들고 걸어온다
 - 첨부: 해인 7세(신규), 장갑: 새것, 안전모
 ```
-Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted palette of cave black, lantern orange, carbonate white and one accent of work-glove yellow, soft film grain, no on-screen text. Wide shot in light rain on a Jeju field with black stone walls and a utility pole, Kim Hae-in at 7, a small Korean girl with a short bob, yellow raincoat, wearing her father's oversized white hard hat and oversized yellow rubber-coated work gloves, carrying a cloth-wrapped lunch bundle, walking toward camera, smiling. Camera: static wide. Lighting: grey overcast rain, flat daylight
+Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted palette of cave black, lantern orange, carbonate white and one accent of work-glove yellow, soft film grain, no on-screen text. Wide shot in light rain on a Jeju field with black stone walls and a utility pole, Kim Hae-in at 7, a small Korean girl with a short black bob, dark navy raincoat and navy rain boots, wearing her father's oversized white hard hat and oversized yellow rubber-coated work gloves, carrying a cloth-wrapped lunch bundle, walking toward camera, smiling. Camera: static wide. Lighting: grey overcast rain, flat daylight
 ```
 
 ### S9-10 · 편집 2초 · 생성 4초 · flashback close
 - 내용: 아이 발밑의 흙이 꺼진다
 - 첨부: 해인 7세(신규)
 ```
-Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted palette of cave black, lantern orange, carbonate white and one accent of work-glove yellow, soft film grain, no on-screen text. Close shot of a child's small yellow rain boots on wet soil as the ground beneath them suddenly sags and cracks. The shot cuts before any fall is seen. Camera: close on small rain boots. Lighting: grey overcast rain, flat daylight
+Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted palette of cave black, lantern orange, carbonate white and one accent of work-glove yellow, soft film grain, no on-screen text. Close shot of a child's small navy rain boots on wet soil as the ground beneath them suddenly sags and cracks. The shot cuts before any fall is seen. Camera: close on small rain boots. Lighting: grey overcast rain, flat daylight
 ```
 
 ### S9-11 · 편집 4초 · 생성 5초 · flashback close
@@ -453,7 +453,7 @@ Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow
 - 내용: 아이를 끌어올려 끌어안는다. 아이는 울지도 못한다
 - 첨부: 동수 44세, 해인 7세(신규), 장갑: 새것
 ```
-Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted palette of cave black, lantern orange, carbonate white and one accent of work-glove yellow, soft film grain, no on-screen text. Medium shot in rain, Kim Dong-su at 44, lean Korean electrical line worker, short black hair, rain-soaked navy work jacket, white hard hat on his knees clutching a small girl in a yellow raincoat tightly against his chest beside a hole; the girl is safe, wide-eyed and silent; one oversized yellow glove still on her left hand, her right hand bare. Camera: static medium. Lighting: grey overcast rain, flat daylight
+Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted palette of cave black, lantern orange, carbonate white and one accent of work-glove yellow, soft film grain, no on-screen text. Medium shot in rain, Kim Dong-su at 44, lean Korean electrical line worker, short black hair, rain-soaked navy work jacket, white hard hat on his knees clutching a small girl in a dark navy raincoat tightly against his chest beside a hole; the girl is safe, wide-eyed and silent; one oversized yellow glove still on her left hand, her right hand bare. Camera: static medium. Lighting: grey overcast rain, flat daylight
 ```
 
 ### S9-13 · 편집 4초 · 생성 5초 · flashback wide

@@ -4,7 +4,7 @@
 
 ## 해인 7세 (CH_H07) — 해인(현재) 시트 첨부
 ```
-Using the attached reference, create a character reference sheet of the same person as a 7-year-old child, so that she clearly looks like the same girl twenty years younger: same eye shape, same face outline. A small Korean girl with a short black bob haircut, wearing a yellow raincoat and small yellow rain boots. Show her four times in a row: (1) full-body front view, plain; (2) full-body front view wearing her father's oversized white hard hat that sits too low on her head and oversized bright yellow rubber-coated work gloves with beige knit cuffs that are far too big for her hands, holding a cloth-wrapped lunch bundle; (3) close-up of her face smiling; (4) close-up of her face wide-eyed and silent. Plain light-grey background, soft even lighting, photorealistic, 16:9. No text, no logos.
+Using the attached reference, create a character reference sheet of the same person as a 7-year-old child, so that she clearly looks like the same girl twenty years younger: same eye shape, same face outline. A small Korean girl with a short black bob haircut, wearing a dark navy raincoat and small navy rain boots (the only yellow in the image is the gloves). Show her four times in a row: (1) full-body front view, plain; (2) full-body front view wearing her father's oversized white hard hat that sits too low on her head and oversized clean bright yellow rubber-coated work gloves with beige knit cuffs that are far too big for her hands, holding a cloth-wrapped lunch bundle; (3) close-up of her face smiling; (4) close-up of her face wide-eyed and silent. Plain light-grey background, soft even lighting, photorealistic, 16:9. No text, no logos.
 ```
 
 ## 도시락 보자기 (PR_LUNCH)

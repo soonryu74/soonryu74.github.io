@@ -9,7 +9,7 @@ INTRO_SEC, CREDIT_SEC, PRICE = 20, 20, 0.39   # 공식 요금표(2026-11-17 화�
 ALLOWED = (4, 5, 6, 8, 10, 12, 15)                # 생성 화면에서 고를 수 있는 길이(초)
 genlen = lambda d: next(a for a in ALLOWED if a >= math.ceil(d) + (0 if math.ceil(d) in ALLOWED and d >= 8 else 1)) if d < 15 else 15
 NEG = g7.NEG + ", banners, posters, signs, printed letters on props, audience behind the speaker, hand touching cave wall, black bars, lantern or lamp fixture visible in frame, third hand"
-CH["H07"] = "Kim Hae-in at 7, a small Korean girl with a short bob, yellow raincoat, wearing her father's oversized white hard hat and oversized yellow rubber-coated work gloves"
+CH["H07"] = "Kim Hae-in at 7, a small Korean girl with a short black bob, dark navy raincoat and navy rain boots, wearing her father's oversized white hard hat and oversized yellow rubber-coated work gloves"
 RAIN = "grey overcast rain, flat daylight"; LAKE = CAVE + " Still black water mirroring the beams."
 HALL_BG = " Behind her is only a plain wall with a dim projected photo of a dark cave; no audience visible behind her, no banners, no signs, no posters."
 SIL = ("Near-total darkness on a black underground lake; one tiny warm light far across the water gives only a faint rim on two seated silhouettes "
@@ -93,11 +93,11 @@ new("S9",5,"close-up","D64","'그건 내 손에서 빠진 게 아니다.'","very
 new("S9",4,"flashback wide","H07","2005년: 아빠 안전모와 큰 장갑을 낀 일곱 살 해인이 도시락 보자기를 들고 걸어온다","static wide",RAIN,"빗소리, 아이 발소리",
     f"Wide shot in light rain on a Jeju field with black stone walls and a utility pole, {CH['H07']}, carrying a cloth-wrapped lunch bundle, walking toward camera, smiling.","CH_H07;PR_GLOVE_NEW;PR_HELMET;LOC_FIELD","C30",tries=8)
 new("S9",2,"flashback close","H07","아이 발밑의 흙이 꺼진다","close on small rain boots",RAIN,"흙 무너지는 소리",
-    "Close shot of a child's small yellow rain boots on wet soil as the ground beneath them suddenly sags and cracks. The shot cuts before any fall is seen.","CH_H07;LOC_FIELD","C30",tries=6)
+    "Close shot of a child's small navy rain boots on wet soil as the ground beneath them suddenly sags and cracks. The shot cuts before any fall is seen.","CH_H07;LOC_FIELD","C30",tries=6)
 new("S9",4,"flashback close","D44;H07","동수의 손이 아이 손목을 붙잡는다. 아이 손에서 장갑만 미끄러져 떨어진다","close on hands",RAIN,"거친 숨, 빗소리",
     "Close shot in rain over the muddy edge of a hole: a man's strong bare hand grips a small child's wrist tightly; an oversized bright yellow work glove slips off the child's small hand and drops away into darkness; the man's grip holds firm.","CH_D44;CH_H07;PR_GLOVE_NEW","C30",tries=10)
 new("S9",4,"flashback medium","D44;H07","아이를 끌어올려 끌어안는다. 아이는 울지도 못한다","static medium",RAIN,"숨소리",
-    f"Medium shot in rain, {CH['D44']} on his knees clutching a small girl in a yellow raincoat tightly against his chest beside a hole; the girl is safe, wide-eyed and silent; one oversized yellow glove still on her left hand, her right hand bare.","CH_D44;CH_H07;PR_GLOVE_NEW;LOC_FIELD","C30",tries=8)
+    f"Medium shot in rain, {CH['D44']} on his knees clutching a small girl in a dark navy raincoat tightly against his chest beside a hole; the girl is safe, wide-eyed and silent; one oversized yellow glove still on her left hand, her right hand bare.","CH_D44;CH_H07;PR_GLOVE_NEW;LOC_FIELD","C30",tries=8)
 new("S9",4,"flashback wide","D44;H07","한 손으로 아이를 안은 채 합판으로 구멍을 덮고 걸어 나간다","static wide, he exits frame",RAIN,"합판 끌리는 소리, 빗소리",
     f"Wide shot in rain, {CH['D44']} carrying a small girl on one arm drags a sheet of plywood over a hole beside a utility pole with his free hand, then walks away carrying her without looking back.","CH_D44;CH_H07;LOC_FIELD","C28",tries=8)
 new("S9",4,"close","H34","해인이 자기 오른손을 내려다본다","close on her right hand, tilt to her face",CAVE,"물방울",
