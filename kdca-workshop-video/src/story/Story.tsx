@@ -207,9 +207,9 @@ const EventScene: React.FC<{ e: Ev; dur: number; idx: number }> = ({ e, dur, idx
           {/* 사진: 자르거나 고치지 않고 원본 그대로 보여 준다 */}
           {e.photos.map((ph, k) => {
             const p = sp(f, fps, k === 0 ? 30 : 128, 20);
-            const w = k === 0 ? 800 : 440;
+            const w = k === 0 ? 760 : 400;
             return (
-              <div key={ph.file} style={{ position: "absolute", left: k === 0 ? (flip ? 70 : 10) : flip ? 0 : 430, top: k === 0 ? 250 : 610, width: w + 28, background: "#fbf8f1", padding: "14px 14px 10px", borderRadius: 4, boxShadow: "0 40px 110px rgba(0,0,0,0.78)", transform: `translateY(${(1 - p) * 70 - drift * (k === 0 ? 10 : 22)}px) rotate(${(k === 0 ? -1 : 1) * (flip ? -1 : 1) * (1.6 - p * 0.6)}deg) scale(${0.92 + p * 0.08})`, opacity: Math.min(1, p * 1.5) }}>
+              <div key={ph.file} style={{ position: "absolute", left: k === 0 ? (flip ? 90 : 30) : flip ? 20 : 450, top: k === 0 ? 215 : 706, width: w + 28, background: "#fbf8f1", padding: "14px 14px 10px", borderRadius: 4, boxShadow: "0 40px 110px rgba(0,0,0,0.78)", transform: `translateY(${(1 - p) * 70 - drift * (k === 0 ? 10 : 22)}px) rotate(${(k === 0 ? -1 : 1) * (flip ? -1 : 1) * (1.6 - p * 0.6)}deg) scale(${0.92 + p * 0.08})`, opacity: Math.min(1, p * 1.5) }}>
                 <Img src={staticFile(`story/photos/${ph.file}`)} style={{ width: w, display: "block" }} />
                 <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: k === 0 ? 22 : 18, color: "#3a3428", marginTop: 8, textAlign: "center", letterSpacing: -0.3 }}>{ph.caption}</div>
               </div>
@@ -257,7 +257,7 @@ const EventScene: React.FC<{ e: Ev; dur: number; idx: number }> = ({ e, dur, idx
         ) : null}
       </div>
 
-      <div style={{ position: "absolute", left: flip ? 80 : 960, bottom: 92, width: 880, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 19, color: "rgba(246,240,227,0.45)", letterSpacing: 0.5 }}>{e.photos ? "자료·사진: 질병관리청 보도자료 · 포토뉴스" : "자료: 질병관리청 보도자료"}</div>
+      <div style={{ position: "absolute", right: 120, bottom: 10, fontFamily: FONT, fontWeight: 500, fontSize: 16, color: "rgba(246,240,227,0.4)", letterSpacing: 0.5 }}>{e.photos ? "자료·사진: 질병관리청 보도자료 · 포토뉴스" : "자료: 질병관리청 보도자료"}</div>
     </AbsoluteFill>
   );
 };
