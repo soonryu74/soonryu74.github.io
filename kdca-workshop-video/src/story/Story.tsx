@@ -327,7 +327,7 @@ const Closing: React.FC = () => {
             const s = sp(f, fps, 336 + i * 16);
             return (
               <div key={i} style={{ borderTop: `2px solid ${K.gold}`, paddingTop: 26, opacity: s, transform: `translateY(${(1 - s) * 40}px)` }}>
-                <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 92, color: K.ink, letterSpacing: -3, lineHeight: 1.1 }}>{big}</div>
+                <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 78, color: K.ink, letterSpacing: -3, lineHeight: 1.1, whiteSpace: "nowrap" }}>{big}</div>
                 <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 34, color: K.dim, marginTop: 14, letterSpacing: -0.5 }}>{small}</div>
               </div>
             );
