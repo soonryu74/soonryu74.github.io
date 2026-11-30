@@ -15,7 +15,7 @@ export type Ev = {
   head: string; // \n 으로 줄바꿈
   body: string;
   metric?: [string, string]; // [큰 숫자, 설명]
-  photo?: { file: string; caption: string };
+  photos?: { file: string; caption: string }[]; // 질병관리청 포토뉴스·보도자료 사진 (원본 그대로 사용)
   dur?: number;
   src: number; // 보도자료 글번호
 };
@@ -29,6 +29,9 @@ export const EVENTS: Ev[] = [
     head: "다음 팬데믹을\n먼저 물었습니다",
     body: "민·관 합동포럼으로 한 해를 열고, 위기관리체계 고도화의 방향을 함께 그렸습니다.",
     metric: ["3개 세션", "공중보건 대응 · 백신·치료제 · 국제협력"],
+    photos: [
+      { file: "p0122.jpg", caption: "1. 22. 민·관 합동포럼 개회사" },
+    ],
     src: 309835,
   },
   {
@@ -39,6 +42,10 @@ export const EVENTS: Ev[] = [
     head: "설 연휴를 앞둔\n공항의 긴장",
     body: "청장이 청주국제공항 입국장을 찾아 발열 감시부터 격리 이송까지 검역 현장을 점검했습니다.",
     metric: ["13개 공항·항만", "여행자 호흡기 감염병 검사 서비스 확대"],
+    photos: [
+      { file: "p0202.jpg", caption: "2. 2. 청주공항 입국 검역 현장 점검" },
+      { file: "p0202c.jpg", caption: "설 연휴 대비 업무보고" },
+    ],
     src: 309974,
   },
   {
@@ -47,7 +54,8 @@ export const EVENTS: Ev[] = [
     month: 4,
     dept: "비축물자관리과",
     head: "비축은,\n준비의 다른 이름",
-    body: "차장이 방역물자 비축센터를 방문해 비축 현황과 공급망을 점검했습니다.",
+    body: "차장이 방역물자 비축센터를 방문해 개인보호구 비축·관리 현황과 공급망을 점검했습니다.",
+    metric: ["전국 3개소 · 24시간", "방역물자 비축센터 · 24시간 내 신속 배송 체계"],
     src: 310779,
   },
   {
@@ -68,7 +76,10 @@ export const EVENTS: Ev[] = [
     head: "국경 안팎에서,\n같은 마음으로",
     body: "청장이 인천공항검역소에서 에볼라 검역대응체계를 점검했고, 아프리카CDC와도 공조를 넓혔습니다.",
     metric: ["5개국", "에볼라 중점검역관리지역 지정 (5. 26.)"],
-    photo: { file: "p0602a.jpg", caption: "6. 2. 질병관리청–아프리카CDC 고위급 회의" },
+    photos: [
+      { file: "p0604.jpg", caption: "6. 4. 인천공항 T1 입국장 검역 현장 점검" },
+      { file: "p0602a.jpg", caption: "6. 2. 질병관리청–아프리카CDC 고위급 회의" },
+    ],
     src: 311314,
   },
   {
@@ -80,6 +91,10 @@ export const EVENTS: Ev[] = [
     body: "예방부터 회복까지, 「감염병 위기관리체계 고도화 방안」을 발표했습니다.",
     metric: ["4대 전략 · 17개 과제", "방역·사회대응 · 의료대응 · 접종대응 · 연구개발"],
     dur: 330,
+    photos: [
+      { file: "p0610.jpg", caption: "6. 10. 감염병 위기관리체계 고도화 방안 발표" },
+      { file: "p0518.jpg", caption: "5. 18. 제2차 민·관 합동포럼" },
+    ],
     src: 311376,
   },
   {
@@ -90,6 +105,10 @@ export const EVENTS: Ev[] = [
     head: "의료대응의\n최전선에서",
     body: "청장이 수도권 감염병전문병원(분당서울대병원)을 찾아 신종·고위험 감염병 의료대응체계를 점검했습니다.",
     metric: ["38개 기관 · 270병상", "국가지정 입원치료병상"],
+    photos: [
+      { file: "p0714.jpg", caption: "7. 14. 국가지정 입원치료병상 점검" },
+      { file: "p0714b.jpg", caption: "주요 참석자 단체사진" },
+    ],
     src: 311768,
   },
   {
@@ -100,6 +119,10 @@ export const EVENTS: Ev[] = [
     head: "방역과 일상을\n함께 지키는 법",
     body: "「감염병 위기 사회대응 매뉴얼」을 제정해 조치의 원칙과 의사결정 절차를 세웠습니다.",
     metric: ["7개 수단 · 4단계", "권고 · 권고 강화 · 제한 · 금지"],
+    photos: [
+      { file: "p0616.jpg", caption: "6. 16. 방역 및 사회대응 분과위원회 간담회" },
+      { file: "p0921.jpg", caption: "9. 21. 감염병 위기 사회대응 정례포럼" },
+    ],
     src: 312212,
   },
   {

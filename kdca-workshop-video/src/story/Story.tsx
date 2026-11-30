@@ -189,37 +189,52 @@ const EventScene: React.FC<{ e: Ev; dur: number; idx: number }> = ({ e, dur, idx
   const paper = sp(f, fps, 6, 22);
   const drift = f / dur;
   const flip = idx % 2 === 1; // 장면마다 좌우 배치를 바꿔 리듬을 준다
-  const photoP = e.photo ? sp(f, fps, 70, 18) : 0;
   const textX = flip ? 1010 : 120;
   const paperX = flip ? 170 : 1180;
   return (
     <AbsoluteFill style={{ opacity: inn * out }}>
       <Ambient img={cover} tint={idx % 3 === 0 ? "#1b3a7a" : idx % 3 === 1 ? "#12465a" : "#3a2a6a"} />
 
-      {/* 보도자료 표지 */}
-      <div style={{ position: "absolute", left: paperX, top: 96, width: 590, perspective: 1600 }}>
-        <div
-          style={{
-            width: 590,
-            height: 834,
-            background: "#fff",
-            borderRadius: 6,
-            overflow: "hidden",
-            boxShadow: "0 50px 130px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.08)",
-            transform: `translateY(${(1 - paper) * 120 - drift * 18}px) rotateY(${(flip ? 1 : -1) * (15 - drift * 5)}deg) rotateZ(${(flip ? -1 : 1) * (2.2 - drift)}deg) scale(${0.9 + paper * 0.1})`,
-            opacity: Math.min(1, paper * 1.4),
-          }}
-        >
-          <Img src={cover} style={{ width: 590, display: "block" }} />
-          <div style={{ position: "absolute", inset: 0, background: `linear-gradient(${flip ? 250 : 110}deg, rgba(255,255,255,0.22), transparent 38%)` }} />
-        </div>
-        {e.photo ? (
-          <div style={{ position: "absolute", left: flip ? 330 : -215, top: 500, width: 500, background: "#fbf8f1", padding: "14px 14px 12px", borderRadius: 4, boxShadow: "0 30px 90px rgba(0,0,0,0.75)", transform: `rotate(${(flip ? 1 : -1) * (5 - photoP * 2)}deg) translateY(${(1 - photoP) * 80}px) scale(${0.86 + photoP * 0.14})`, opacity: Math.min(1, photoP * 1.5) }}>
-            <Img src={staticFile(`story/photos/${e.photo.file}`)} style={{ width: 472, height: 300, objectFit: "cover", display: "block" }} />
-            <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: 20, color: "#3a3428", marginTop: 9, textAlign: "center", letterSpacing: -0.3 }}>{e.photo.caption}</div>
+      {/* 보도자료 표지 + 사진 */}
+      {e.photos ? (
+        <div style={{ position: "absolute", left: flip ? 80 : 960, top: 80, width: 880, height: 880 }}>
+          {/* 표지는 뒤에 작게 */}
+          <div style={{ position: "absolute", left: flip ? 20 : 500, top: 0, width: 360, perspective: 1400 }}>
+            <div style={{ width: 360, height: 509, background: "#fff", borderRadius: 4, overflow: "hidden", boxShadow: "0 30px 90px rgba(0,0,0,0.7)", transform: `translateY(${(1 - paper) * 90 - drift * 12}px) rotateY(${(flip ? 1 : -1) * 12}deg) rotateZ(${(flip ? -1 : 1) * 3}deg)`, opacity: Math.min(1, paper * 1.4) * 0.92 }}>
+              <Img src={cover} style={{ width: 360, display: "block" }} />
+            </div>
           </div>
-        ) : null}
-      </div>
+          {/* 사진: 자르거나 고치지 않고 원본 그대로 보여 준다 */}
+          {e.photos.map((ph, k) => {
+            const p = sp(f, fps, k === 0 ? 30 : 128, 20);
+            const w = k === 0 ? 800 : 440;
+            return (
+              <div key={ph.file} style={{ position: "absolute", left: k === 0 ? (flip ? 70 : 10) : flip ? 0 : 430, top: k === 0 ? 250 : 610, width: w + 28, background: "#fbf8f1", padding: "14px 14px 10px", borderRadius: 4, boxShadow: "0 40px 110px rgba(0,0,0,0.78)", transform: `translateY(${(1 - p) * 70 - drift * (k === 0 ? 10 : 22)}px) rotate(${(k === 0 ? -1 : 1) * (flip ? -1 : 1) * (1.6 - p * 0.6)}deg) scale(${0.92 + p * 0.08})`, opacity: Math.min(1, p * 1.5) }}>
+                <Img src={staticFile(`story/photos/${ph.file}`)} style={{ width: w, display: "block" }} />
+                <div style={{ fontFamily: FONT, fontWeight: 500, fontSize: k === 0 ? 22 : 18, color: "#3a3428", marginTop: 8, textAlign: "center", letterSpacing: -0.3 }}>{ph.caption}</div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div style={{ position: "absolute", left: paperX, top: 96, width: 590, perspective: 1600 }}>
+          <div
+            style={{
+              width: 590,
+              height: 834,
+              background: "#fff",
+              borderRadius: 6,
+              overflow: "hidden",
+              boxShadow: "0 50px 130px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.08)",
+              transform: `translateY(${(1 - paper) * 120 - drift * 18}px) rotateY(${(flip ? 1 : -1) * (15 - drift * 5)}deg) rotateZ(${(flip ? -1 : 1) * (2.2 - drift)}deg) scale(${0.9 + paper * 0.1})`,
+              opacity: Math.min(1, paper * 1.4),
+            }}
+          >
+            <Img src={cover} style={{ width: 590, display: "block" }} />
+            <div style={{ position: "absolute", inset: 0, background: `linear-gradient(${flip ? 250 : 110}deg, rgba(255,255,255,0.22), transparent 38%)` }} />
+          </div>
+        </div>
+      )}
 
       {/* 글 */}
       <div style={{ position: "absolute", left: textX, top: 138, width: 770 }}>
@@ -242,7 +257,7 @@ const EventScene: React.FC<{ e: Ev; dur: number; idx: number }> = ({ e, dur, idx
         ) : null}
       </div>
 
-      <div style={{ position: "absolute", left: flip ? 170 : 1180, bottom: 96, width: 590, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 19, color: "rgba(246,240,227,0.42)", letterSpacing: 0.5 }}>질병관리청 보도자료</div>
+      <div style={{ position: "absolute", left: flip ? 80 : 960, bottom: 92, width: 880, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 19, color: "rgba(246,240,227,0.45)", letterSpacing: 0.5 }}>{e.photos ? "자료·사진: 질병관리청 보도자료 · 포토뉴스" : "자료: 질병관리청 보도자료"}</div>
     </AbsoluteFill>
   );
 };
@@ -333,7 +348,7 @@ const Closing: React.FC = () => {
         <div style={{ position: "absolute", bottom: 78, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 500, fontSize: 26, color: "rgba(246,240,227,0.7)", lineHeight: 1.7 }}>
           {NOTICE_TEXT}
           <br />
-          <span style={{ fontSize: 21, color: "rgba(246,240,227,0.45)" }}>자료: 질병관리청 보도자료 (공공누리 자유이용)</span>
+          <span style={{ fontSize: 21, color: "rgba(246,240,227,0.45)" }}>자료·사진 출처: 질병관리청 누리집 보도자료 · 포토뉴스</span>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>
