@@ -5,7 +5,7 @@
 
 ## 공통 부정 프롬프트
 ```
-text, letters, subtitles, watermark, logo, extra fingers, fused hands, deformed face, face drift, age change, costume change, cartoon, anime, oversaturated, tourist-brochure look, lens flare spam, banners, posters, signs, printed letters on props, audience behind the speaker, hand touching cave wall, black bars
+text, letters, subtitles, watermark, logo, extra fingers, fused hands, deformed face, face drift, age change, costume change, cartoon, anime, oversaturated, tourist-brochure look, lens flare spam, banners, posters, signs, printed letters on props, audience behind the speaker, hand touching cave wall, black bars, lantern or lamp fixture visible in frame, third hand
 ```
 
 ## Veo 테스트에서 얻은 규칙
@@ -550,7 +550,7 @@ Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow
 - 내용: 랜턴이 켜지면 해인의 손이 동수의 손 위에 있다
 - 첨부: 해인(현재, 녹색 재킷), 동수 64세
 ```
-Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted palette of cave black, lantern orange, carbonate white and one accent of work-glove yellow, soft film grain, no on-screen text. Close shot. The very first second is pure black. Then a headlamp clicks on and warm orange light reveals two hands on the rubber edge of a small boat, black water behind: one hand already resting on top of the other. The top hand is clearly a woman's, smaller and slender with smooth skin, from a dark green field jacket sleeve. The bottom hand is an old man's, large, weathered and wrinkled, from a faded navy work jacket sleeve. The hands stay completely still. Camera: close on hands. Lighting: Lit only by two warm orange headlamps; pitch-black lava tube beyond the beams; wet basalt, white carbonate deposits catching the light; no ambient fill. Still black water mirroring the beams.
+Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted palette of cave black, lantern orange, carbonate white and one accent of work-glove yellow, soft film grain, no on-screen text. Close shot of exactly two hands on the rubber edge of a small boat. The very first second is pure black with nothing visible. Then a headlamp clicks on off-screen to the left; the lamp itself is never in frame, no lantern or light fixture visible; its warm orange light falls only on the hands. The old man's hand lies flat on the boat edge, underneath: large, weathered and deeply wrinkled, coming from a faded navy work jacket sleeve on the right. One single woman's hand rests on top of it, covering it: smaller and slender with smooth skin, coming from a dark green field jacket sleeve on the left. Only one hand from each person; no third hand. The hands stay completely still. Background is pure darkness with only a faint glint on black water; no lights in the distance, no visible cave walls. Camera: close on hands. Lighting: one headlamp off-screen left, warm orange light on the hands only; background pure darkness
 ```
 
 ### S10-10 · 편집 3초 · 생성 4초 · two-shot

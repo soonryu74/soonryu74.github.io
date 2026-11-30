@@ -8,7 +8,7 @@ V7 = {s["shot_id"]: s for s in g7.S}; CH = dict(g7.CH); STYLE = g7.STYLE; CAVE =
 INTRO_SEC, CREDIT_SEC, PRICE = 20, 20, 0.39   # 공식 요금표(2026-11-17 화면 확인): Seedance 2.0 1080p $0.39/초
 ALLOWED = (4, 5, 6, 8, 10, 12, 15)                # 생성 화면에서 고를 수 있는 길이(초)
 genlen = lambda d: next(a for a in ALLOWED if a >= math.ceil(d) + (0 if math.ceil(d) in ALLOWED and d >= 8 else 1)) if d < 15 else 15
-NEG = g7.NEG + ", banners, posters, signs, printed letters on props, audience behind the speaker, hand touching cave wall, black bars"
+NEG = g7.NEG + ", banners, posters, signs, printed letters on props, audience behind the speaker, hand touching cave wall, black bars, lantern or lamp fixture visible in frame, third hand"
 CH["H07"] = "Kim Hae-in at 7, a small Korean girl with a short bob, yellow raincoat, wearing her father's oversized white hard hat and oversized yellow rubber-coated work gloves"
 RAIN = "grey overcast rain, flat daylight"; LAKE = CAVE + " Still black water mirroring the beams."
 HALL_BG = " Behind her is only a plain wall with a dim projected photo of a dark cave; no audience visible behind her, no banners, no signs, no posters."
@@ -113,7 +113,7 @@ for dur, act in ((5,"해인: '왜 말 안 했어요. 이십 년을.'"),(7,"동�
                  (8,"해인: '그날, 뒷문에 계신 거 봤어요.' / '보고도… 모른다고 했어요.'"),(6,"동수: '내가 안 갔어야 했다.' 해인: '아니요.' 실루엣 하나가 조금 기운다")):
     new("S10",dur,"silhouette wide","H34;D64",act,"static wide, same frame for all four","distant single light, rim only","대사, 물방울",
         f"Static wide shot. {SIL} Both figures almost completely still.","CH_H34;CH_D64;PR_HELMET;LOC_LAKE","C20",tries=6)
-take("S9-09","S10",6, prompt="Close shot. The very first second is pure black. Then a headlamp clicks on and warm orange light reveals two hands on the rubber edge of a small boat, black water behind: one hand already resting on top of the other. The top hand is clearly a woman's, smaller and slender with smooth skin, from a dark green field jacket sleeve. The bottom hand is an old man's, large, weathered and wrinkled, from a faded navy work jacket sleeve. The hands stay completely still.")
+take("S9-09","S10",6, lighting="one headlamp off-screen left, warm orange light on the hands only; background pure darkness", prompt="Close shot of exactly two hands on the rubber edge of a small boat. The very first second is pure black with nothing visible. Then a headlamp clicks on off-screen to the left; the lamp itself is never in frame, no lantern or light fixture visible; its warm orange light falls only on the hands. The old man's hand lies flat on the boat edge, underneath: large, weathered and deeply wrinkled, coming from a faded navy work jacket sleeve on the right. One single woman's hand rests on top of it, covering it: smaller and slender with smooth skin, coming from a dark green field jacket sleeve on the left. Only one hand from each person; no third hand. The hands stay completely still. Background is pure darkness with only a faint glint on black water; no lights in the distance, no visible cave walls.")
 take("S9-10","S10",3)
 # S11 지상 30
 take("S10-01","S11",3); take("S10-02","S11",2); take("S10-03","S11",3); take("S10-04","S11",4); take("S10-05","S11",3); take("S10-06","S11",3); take("S10-07","S11",4)
