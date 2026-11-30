@@ -157,13 +157,18 @@ SUBS = [
  ("S11-05",0.5,2.2,"dialogue","해인","제 아버지예요.","He's my father."),
  ("S11-09",0.3,2.5,"dialogue","해인","아빠. 밥 먹고 가요.","Dad. Stay for dinner."),
 ]
-REF = {"CH_D44":"동수 44세","CH_D61":"동수 61세 양복","CH_D64":"동수 64세","CH_H31":"해인(행사장, 조끼)","CH_H34":"해인(현재, 녹색 재킷)","CH_H07":"해인 7세(신규)","CH_LEAD":"팀장",
-       "PR_GLOVE_NEW":"장갑: 새것","PR_GLOVE_LEFT":"장갑: 먼지 앉은 왼쪽","PR_GLOVE_AGED":"장갑: 침전물 앉은 오른쪽","PR_HELMET":"안전모","PR_LAMP":"안전모+헤드랜턴"}
+REF = {"CH_D44":"02_dongsu_44.jpg","CH_D61":"03_dongsu_61_suit.jpg","CH_D64":"01_dongsu_64.jpg","CH_H31":"05_haein_hall_vest.jpg","CH_H34":"04_haein_now_green.jpg","CH_H07":"07_haein_age7.jpg","CH_LEAD":"06_leader.jpg",
+       "PR_GLOVE_NEW":"10_glove_new_right.jpg","PR_GLOVE_LEFT":"11_glove_dusty_left.jpg","PR_GLOVE_AGED":"12_glove_crusted_right.jpg","PR_HELMET":"08_helmet_headlamp.jpg","PR_LAMP":"08_helmet_headlamp.jpg"}
 REF_EN = {"CH_D44":"the man at 44","CH_D61":"the man at 61 in a suit jacket","CH_D64":"the old man at 64","CH_H31":"the woman in the grey vest","CH_H34":"the woman in the green field jacket",
           "CH_H07":"the 7-year-old girl","CH_LEAD":"the team leader with glasses","PR_GLOVE_NEW":"the new bright yellow work glove","PR_GLOVE_LEFT":"the dusty faded left glove",
           "PR_GLOVE_AGED":"the mineral-crusted right glove","PR_HELMET":"the old white hard hat","PR_LAMP":"the hard hat with headlamp"}
+def refids(s):
+    ids = [c for c in s["continuity_id"].split(";") if c in REF]
+    if "CH_H07" in ids: ids = [c for c in ids if c not in ("PR_GLOVE_NEW", "PR_HELMET")]   # 아이 시트에 장갑·안전모 포함
+    if "PR_HELMET" in ids and "PR_LAMP" in ids: ids.remove("PR_HELMET")
+    return ids
 def refline(s):   # Seedance 화면은 첨부 이미지를 프롬프트에서 image 1, image 2로 부른다
-    ids = [c for c in s["continuity_id"].split(";") if c in REF_EN]
+    ids = refids(s)
     if not ids: return ""
     return "Reference images: " + "; ".join(f"image {i} is {REF_EN[c]}" for i, c in enumerate(ids, 1)) + ". Keep faces, clothes and props identical to the references. "
 def tc(x):
@@ -195,7 +200,7 @@ def main():
                 f"## 공통 부정 프롬프트\n```\n{NEG}\n```\n\n## Veo 테스트에서 얻은 규칙\n- '닿지 않는다'는 부정문 대신 손과 벽 사이의 **보이는 간격**을 묘사한다.\n- 글자 금지는 현수막·포스터·간판까지 직접 적는다.\n- 물건이 떨어질 때는 누가 놓는지까지 적는다.\n- 빈 장갑은 '납작하게 누운, 비어 있는'이라고 적는다.\n- 실루엣은 두 사람 사이를 비우고 팔이 가운데로 나오지 않게 적는다.\n\n## 샷별 프롬프트\n")
         for s in S:
             if s["ai_tool"] != "Seedance": continue
-            refs = [REF[c] for c in s["continuity_id"].split(";") if c in REF]
+            refs = [REF[c] for c in refids(s)]
             g = genlen(s["duration_sec"])
             f.write(f"\n### {s['shot_id']} · 편집 {s['duration_sec']}초 · 생성 {g}초 · {s['shot_type']}\n- 내용: {s['action']}\n- 첨부(이 순서대로 올린다): {', '.join(f'image {i} = {x}' for i, x in enumerate(refs, 1)) if refs else '없음'}\n"
                     + (f"- 대사(한국어 음성): {' / '.join(lines[s['shot_id']])}\n" if s['shot_id'] in lines and 'dialogue' in [k for (i,_,_,k,_,_,_) in SUBS if i==s['shot_id']] else "")
