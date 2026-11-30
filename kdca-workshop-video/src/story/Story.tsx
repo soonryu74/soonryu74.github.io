@@ -120,7 +120,7 @@ const PenFlash: React.FC<{ file: string; line: string; flip?: boolean; tape?: st
 
 /* ───────── 3. 업무계획 ───────── */
 const PILLARS = ["새로운 감염병 재난에 대비하는 질병관리청", "국민의 건강한 일상을 보호하는 질병관리청", "미래 환경변화에 대응하는 질병관리청"];
-const DEPTS = ["위기관리총괄과", "검역정책과", "의료대응지원과", "비축물자관리과", "신종감염병대응과"];
+const DEPTS = ["위기관리총괄과", "검역정책과", "의료대응지원과", "비축물자관리과", "신종감염병대응과", "종합상황실"];
 
 const IntroA: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
@@ -174,11 +174,11 @@ const IntroB: React.FC<{ dur: number }> = ({ dur }) => {
             <Scribble w={560} h={250} delay={26} style={{ left: "50%", marginLeft: -280, bottom: -34 }} />
           </div>
           <div style={{ fontFamily: PEN, fontSize: 138, color: K.red, marginTop: 34, transform: `scale(${pop(f, fps, Math.round(dur * 0.42), 10)}) rotate(-3deg)`, opacity: f > dur * 0.42 ? 1 : 0 }}>그게, 우리 일이었어.</div>
-          <div style={{ display: "flex", gap: 16, marginTop: 30 }}>
+          <div style={{ display: "flex", gap: 14, marginTop: 30 }}>
             {DEPTS.map((d, i) => {
-              const at = Math.round(dur * 0.6) + i * 7;
+              const at = Math.round(dur * 0.6) + i * 6;
               return (
-                <div key={d} style={{ fontFamily: FONT, fontWeight: 900, fontSize: 33, color: K.ink, background: K.white, border: `3px solid ${K.ink}`, padding: "12px 24px", boxShadow: `6px 6px 0 ${i % 2 ? K.red : K.blue}`, transform: `scale(${pop(f, fps, at, 12)}) rotate(${(i % 2 ? 1 : -1) * 2}deg)`, opacity: f > at ? 1 : 0, letterSpacing: -1 }}>
+                <div key={d} style={{ fontFamily: FONT, fontWeight: 900, fontSize: 31, color: K.ink, background: K.white, border: `3px solid ${K.ink}`, padding: "12px 20px", whiteSpace: "nowrap", boxShadow: `6px 6px 0 ${i % 2 ? K.red : K.blue}`, transform: `scale(${pop(f, fps, at, 12)}) rotate(${(i % 2 ? 1 : -1) * 2}deg)`, opacity: f > at ? 1 : 0, letterSpacing: -1 }}>
                   {d}
                 </div>
               );
