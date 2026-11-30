@@ -2,8 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { Main } from "./Main";
 import { FPS, NOTICE, TOTAL } from "./data";
-import { Story } from "./story/Story";
-import { TOTAL as STORY_TOTAL } from "./story/data";
+import { Story, STORY_TOTAL } from "./story/Story";
 
 export const Root: React.FC = () => (
   <>
