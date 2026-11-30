@@ -6,16 +6,15 @@ import { Airmail, BATANG, Clip, K, Marker, PEN, Paper, Postmark, Scribble, Seal,
 /*
  * 「너에게 들려주고 싶은 이야기」 — 2026 감염병위기관리국 연말 워크숍 (위기관리총괄과 박영준)
  * 콘셉트: 영상 전체가 한 통의 편지. 봉투 → 소인(날짜 도장) → 테이프로 붙인 사진 → 도장 → 손글씨.
- * 음악: public/story/song.mp3 의 1분 2초(후렴 "너에게 주고 싶은 세 가지")부터 끝까지.
+ * 음악: public/story/song.wav — 원곡의 후렴 "너에게 주고 싶은 세 가지"부터 끝까지 (scripts/repair_audio.py 로 끊김 복원·음량 보정한 것).
  * 약 132BPM. 모든 컷은 마디(4박 = 54.545프레임) 경계에 맞춘다. 문구·숫자 출처는 STORY.md.
  */
 
 export const FPS = 30;
 const NOTICE = 120; // 표지 안내문 4초 (무음)
 const M0 = NOTICE;
-const SONG_START = 62.0;
-const SONG_LEN = 157.8;
-export const STORY_TOTAL = NOTICE + Math.round(SONG_LEN * FPS);
+const SONG_LEN = 151.25; // 복원 음원 길이(초). 곡이 끝난 뒤 3초는 끝 화면만 조용히 보여 준다
+export const STORY_TOTAL = NOTICE + Math.round(SONG_LEN * FPS) + 90;
 const BAR = 54.545;
 const BEAT = BAR / 4;
 const B = (bar: number) => Math.round(M0 + 15.6 + BAR * bar);
@@ -602,7 +601,7 @@ export const Story: React.FC = () => (
       <EndCard dur={STORY_TOTAL - END_FROM} />
     </Sequence>
     <Sequence from={M0} layout="none">
-      <Audio src={staticFile("story/song.mp3")} startFrom={Math.round(SONG_START * FPS)} volume={(f) => Math.min(interpolate(f, [0, 6], [0, 1], clamp), interpolate(f, [STORY_TOTAL - M0 - 60, STORY_TOTAL - M0 - 4], [1, 0], clamp))} />
+      <Audio src={staticFile("story/song.wav")} volume={(f) => interpolate(f, [0, 6], [0, 1], clamp)} />
     </Sequence>
   </AbsoluteFill>
 );
