@@ -4,12 +4,25 @@ import sys, wave, numpy as np
 src, out, t0, t1 = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
 SR = 48000
 a = np.fromfile(src, dtype=np.float32).reshape(-1, 2).copy()
-z = np.abs(a).sum(1) < 1e-7
-# 무음 구간 찾기 (2ms 이상)
-runs = []; i = 0; n = len(z)
-edges = np.flatnonzero(np.diff(np.concatenate([[0], z.view(np.int8), [0]])))
-for s, e in zip(edges[::2], edges[1::2]):
-    if e - s >= 96: runs.append((s, e))
+n = len(a)
+peak = float(np.abs(a[int(t0 * SR):int(t1 * SR)]).max())
+z = np.abs(a).sum(1) < peak * 2e-3  # 최대 음량의 약 -54dB 아래면 '빠진 소리'로 본다
+# 2ms 이내로 떨어진 무음끼리는 하나로 잇는다
+gap = 96
+zi = np.flatnonzero(z)
+runs = []
+if len(zi):
+    s0 = prev_i = zi[0]
+    for i in zi[1:]:
+        if i - prev_i > gap:
+            runs.append((s0, prev_i + 1)); s0 = i
+        prev_i = i
+    runs.append((s0, prev_i + 1))
+def loud(lo, hi):
+    lo = max(0, lo); hi = min(n, hi)
+    return hi > lo and float(np.sqrt((a[lo:hi] ** 2).mean())) > peak * 0.02
+# 1ms 이상이고, 앞뒤 30ms에 소리가 있는 곳만 '끊김'으로 본다 (곡의 자연스러운 쉼은 건드리지 않음)
+runs = [(s - 12, e + 12) for s, e in runs if e - s >= 48 and loud(s - 1440, s - 24) and loud(e + 24, e + 1440)]
 fixed = 0
 for s, e in runs:
     L = e - s
