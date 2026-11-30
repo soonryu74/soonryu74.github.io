@@ -159,6 +159,13 @@ SUBS = [
 ]
 REF = {"CH_D44":"동수 44세","CH_D61":"동수 61세 양복","CH_D64":"동수 64세","CH_H31":"해인(행사장, 조끼)","CH_H34":"해인(현재, 녹색 재킷)","CH_H07":"해인 7세(신규)","CH_LEAD":"팀장",
        "PR_GLOVE_NEW":"장갑: 새것","PR_GLOVE_LEFT":"장갑: 먼지 앉은 왼쪽","PR_GLOVE_AGED":"장갑: 침전물 앉은 오른쪽","PR_HELMET":"안전모","PR_LAMP":"안전모+헤드랜턴"}
+REF_EN = {"CH_D44":"the man at 44","CH_D61":"the man at 61 in a suit jacket","CH_D64":"the old man at 64","CH_H31":"the woman in the grey vest","CH_H34":"the woman in the green field jacket",
+          "CH_H07":"the 7-year-old girl","CH_LEAD":"the team leader with glasses","PR_GLOVE_NEW":"the new bright yellow work glove","PR_GLOVE_LEFT":"the dusty faded left glove",
+          "PR_GLOVE_AGED":"the mineral-crusted right glove","PR_HELMET":"the old white hard hat","PR_LAMP":"the hard hat with headlamp"}
+def refline(s):   # Seedance 화면은 첨부 이미지를 프롬프트에서 image 1, image 2로 부른다
+    ids = [c for c in s["continuity_id"].split(";") if c in REF_EN]
+    if not ids: return ""
+    return "Reference images: " + "; ".join(f"image {i} is {REF_EN[c]}" for i, c in enumerate(ids, 1)) + ". Keep faces, clothes and props identical to the references. "
 def tc(x):
     ms = round(x*1000); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000); return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 def main():
@@ -190,8 +197,8 @@ def main():
             if s["ai_tool"] != "Seedance": continue
             refs = [REF[c] for c in s["continuity_id"].split(";") if c in REF]
             g = genlen(s["duration_sec"])
-            f.write(f"\n### {s['shot_id']} · 편집 {s['duration_sec']}초 · 생성 {g}초 · {s['shot_type']}\n- 내용: {s['action']}\n- 첨부: {', '.join(refs) if refs else '없음'}\n"
+            f.write(f"\n### {s['shot_id']} · 편집 {s['duration_sec']}초 · 생성 {g}초 · {s['shot_type']}\n- 내용: {s['action']}\n- 첨부(이 순서대로 올린다): {', '.join(f'image {i} = {x}' for i, x in enumerate(refs, 1)) if refs else '없음'}\n"
                     + (f"- 대사(한국어 음성): {' / '.join(lines[s['shot_id']])}\n" if s['shot_id'] in lines and 'dialogue' in [k for (i,_,_,k,_,_,_) in SUBS if i==s['shot_id']] else "")
-                    + f"```\n{STYLE} {s['prompt']} Camera: {s['camera']}. Lighting: {s['lighting']}\n```\n")
+                    + f"```\n{refline(s)}{STYLE} {s['prompt']} Camera: {s['camera']}. Lighting: {s['lighting']}\n```\n")
     print(f"rows={len(S)} total={t}s subs={len(subs)}")
 if __name__ == "__main__": main()
