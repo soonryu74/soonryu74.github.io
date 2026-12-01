@@ -91,7 +91,7 @@ take("S8-05","S9",5); take("S8-06","S9",3); take("S8-07","S9",2)
 new("S9",5,"close-up","D64","'그건 내 손에서 빠진 게 아니다.'","very slow push-in",CAVE,"대사",
     f"Close-up, {CH['D64']} eyes fixed on the crevice, says one slow heavy sentence.","CH_D64","C30",tries=6)
 new("S9",4,"flashback wide","H07","2005년: 아빠 안전모와 큰 장갑을 낀 일곱 살 해인이 도시락 보자기를 들고 걸어온다","static wide",RAIN,"빗소리, 아이 발소리",
-    f"Wide shot in light rain on a Jeju field with black stone walls and a utility pole, {CH['H07']}, carrying a cloth-wrapped lunch bundle, walking toward camera, smiling.","CH_H07;PR_GLOVE_NEW;PR_HELMET;LOC_FIELD","C30",tries=8)
+    f"Wide shot in light rain on a bare wet muddy field in Jeju with no crops, black basalt stone walls behind and a utility pole nearby, {CH['H07']}, carrying a cloth-wrapped lunch bundle, walking toward camera, smiling. The yellow gloves are the only yellow in the frame.","CH_H07;PR_GLOVE_NEW;PR_HELMET;LOC_FIELD","C30",tries=8)
 new("S9",2,"flashback close","H07","아이 발밑의 흙이 꺼진다","close on small rain boots",RAIN,"흙 무너지는 소리",
     "Close shot of a child's small navy rain boots on wet soil as the ground beneath them suddenly sags and cracks. The shot cuts before any fall is seen.","CH_H07;LOC_FIELD","C30",tries=6)
 new("S9",4,"flashback close","D44;H07","동수의 손이 아이 손목을 붙잡는다. 아이 손에서 장갑만 미끄러져 떨어진다","close on hands",RAIN,"거친 숨, 빗소리",
