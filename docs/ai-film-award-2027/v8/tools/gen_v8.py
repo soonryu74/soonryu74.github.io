@@ -97,7 +97,7 @@ new("S9",2,"flashback close","H07","아이 발밑의 흙이 꺼진다","close on
 new("S9",4,"flashback close","D44;H07","동수의 손이 아이 손목을 붙잡는다. 아이 손에서 장갑만 미끄러져 떨어진다","close on hands",RAIN,"거친 숨, 빗소리",
     "Close shot in rain at the muddy edge of a ragged hole in the ground; inside the hole is only black darkness. Only two arms are in frame, no faces: from the top, a man's strong bare hand in a rain-soaked navy work jacket sleeve grips a small child's wrist tightly; the child's small forearm in a dark navy raincoat sleeve reaches up from below, her hand inside an oversized bright yellow rubber-coated work glove with a beige knit cuff. The glove is far too big: it slides off the child's small hand and drops away into the darkness, leaving her small bare hand; the man's grip on her wrist holds firm and he pulls upward. The yellow glove is the only yellow in the frame.","CH_D44;CH_H07;PR_GLOVE_NEW","C30",tries=10)
 new("S9",4,"flashback medium","D44;H07","아이를 끌어올려 끌어안는다. 아이는 울지도 못한다","static medium",RAIN,"숨소리",
-    "Medium shot in rain on a bare muddy field beside a ragged hole in the ground. A lean Korean line worker aged 44, bare-headed with short black hair and a rain-soaked navy work jacket, kneels in the mud and clutches a small girl tightly against his chest with both arms, his eyes shut, breathing hard. The girl is safe: she wears a dark navy raincoat and an oversized white hard hat that has slipped back on her head; she is wide-eyed and silent, not crying. One oversized bright yellow work glove is still on her left hand; her right hand is bare. The yellow glove is the only yellow in the frame. No other people.","CH_D44;CH_H07;PR_GLOVE_NEW;LOC_FIELD","C30",tries=8)
+    "Medium shot in grey rain on an open bare muddy field, a low black basalt stone wall and a utility pole far behind, overcast sky. A lean Korean line worker aged 44, bare-headed with short black hair and a rain-soaked navy work jacket, kneels in the mud and clutches a small girl tightly against his chest with both arms, his eyes shut, breathing hard. His hands are bare: he wears no gloves. The girl is safe: she wears a dark navy raincoat and an oversized white hard hat that has slipped back on her head. She is in shock: she stares straight ahead with wide frozen eyes, lips slightly parted, not blinking, not crying, her small body rigid. Exactly one yellow glove exists in the frame: an oversized bright yellow work glove on the girl's left hand; her right hand is bare. No other people.","CH_D44;CH_H07;PR_GLOVE_NEW;LOC_FIELD","C30",tries=8)
 new("S9",4,"flashback wide","D44;H07","한 손으로 아이를 안은 채 합판으로 구멍을 덮고 걸어 나간다","static wide, he exits frame",RAIN,"합판 끌리는 소리, 빗소리",
     f"Wide shot in rain, {CH['D44']} carrying a small girl on one arm drags a sheet of plywood over a hole beside a utility pole with his free hand, then walks away carrying her without looking back.","CH_D44;CH_H07;LOC_FIELD","C28",tries=8)
 new("S9",4,"close","H34","해인이 자기 오른손을 내려다본다","close on her right hand, tilt to her face",CAVE,"물방울",
@@ -167,6 +167,13 @@ def refids(s):
     if "CH_H07" in ids: ids = [c for c in ids if c not in ("PR_GLOVE_NEW", "PR_HELMET")]   # 아이 시트에 장갑·안전모 포함
     if "PR_HELMET" in ids and "PR_LAMP" in ids: ids.remove("PR_HELMET")
     return ids
+STYLE_DAY = ("Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, "
+             "no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame.")
+STYLE_CAVE = ("Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, "
+              "soft film grain, no on-screen text. The light source itself is never visible in frame.")
+def style(s):
+    cave = any(k in s["lighting"].lower() for k in ("headlamp", "distant single light", "soft white glow"))
+    return STYLE_CAVE if cave else STYLE_DAY
 def refline(s):   # Seedance 화면은 첨부 이미지를 프롬프트에서 image 1, image 2로 부른다
     ids = refids(s)
     if not ids: return ""
@@ -204,6 +211,6 @@ def main():
             g = genlen(s["duration_sec"])
             f.write(f"\n### {s['shot_id']} · 편집 {s['duration_sec']}초 · 생성 {g}초 · {s['shot_type']}\n- 내용: {s['action']}\n- 첨부(이 순서대로 올린다): {', '.join(f'image {i} = {x}' for i, x in enumerate(refs, 1)) if refs else '없음'}\n"
                     + (f"- 대사(한국어 음성): {' / '.join(lines[s['shot_id']])}\n" if s['shot_id'] in lines and 'dialogue' in [k for (i,_,_,k,_,_,_) in SUBS if i==s['shot_id']] else "")
-                    + f"```\n{refline(s)}{STYLE} {s['prompt']} Camera: {s['camera']}. Lighting: {s['lighting']}\n```\n")
+                    + f"```\n{refline(s)}{style(s)} {s['prompt']} Camera: {s['camera']}. Lighting: {s['lighting']}\n```\n")
     print(f"rows={len(S)} total={t}s subs={len(subs)}")
 if __name__ == "__main__": main()
