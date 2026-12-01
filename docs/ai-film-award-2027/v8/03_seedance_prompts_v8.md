@@ -95,12 +95,12 @@ Reference images: image 1 is the woman in the grey vest. Keep faces, clothes and
 Reference images: image 1 is the man at 61 in a suit jacket. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Medium shot, a back door opens quietly and Kim Dong-su at 61, same man, grey cropped hair, wearing his one ill-fitting dark suit jacket over a work shirt slips in holding a folded invitation card, standing against the wall. Camera: static medium. Lighting: flat fluorescent community-hall light. Audio: natural ambient sound only, no music. No speech.
 ```
 
-### S3-03 · 편집 4초 · 생성 5초 · medium
-- 내용: 화면 밖 질문을 듣는 해인
+### S3-03 · 편집 6초 · 생성 8초 · medium
+- 내용: 화면 밖 주민의 질문을 듣는 해인. 표정이 굳는다
 - 첨부(이 순서대로 올린다): image 1 = 05_haein_hall_vest.jpg
-- 대사(한국어 음성): 주민(화면 밖): 발견한 인부가 아버님이라던데요.
+- 대사(한국어 음성): 주민(화면 밖): 그 동굴 때문에 우리 땅이 다 묶였소. / 주민(화면 밖): 찾아낸 인부가 아버님이라던데.
 ```
-Reference images: image 1 is the woman in the grey vest. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Medium shot, Kim Hae-in at 31, same woman, hair tied back, grey surveyor vest over a white shirt on stage listening to a question from the audience, her expression tightening; she does not speak. Behind her is only a plain wall with a dim projected photo of a dark cave; no audience visible behind her, no banners, no signs, no posters. Camera: static medium. Lighting: flat fluorescent community-hall light. Audio: natural ambient sound only, no music. Dialogue: An unseen man in the audience, off-screen, says in Korean, in a natural quiet voice: "발견한 인부가 아버님이라던데요." No other speech, no subtitles on screen.
+Reference images: image 1 is the woman in the grey vest. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Medium shot, Kim Hae-in at 31, same woman, hair tied back, grey surveyor vest over a white shirt on a low stage listening to a hostile question from an unseen man in the audience; she does not speak; her composed expression slowly tightens and her eyes drop. Behind her is only a plain wall with a dim projected photo of a dark cave; no audience visible behind her, no banners, no signs, no posters. Camera: static medium. Lighting: flat fluorescent community-hall light. Audio: natural ambient sound only, no music. Dialogue: An unseen older village man in the audience, off-screen, bitter and accusing, says in Korean, in a natural quiet voice: "그 동굴 때문에 우리 땅이 다 묶였소." Then An unseen older village man in the audience, off-screen, bitter and accusing, says in Korean, in a natural quiet voice: "찾아낸 인부가 아버님이라던데." No other speech, no subtitles on screen.
 ```
 
 ### S3-04 · 편집 3초 · 생성 4초 · close-up
@@ -478,12 +478,12 @@ Reference images: image 1 is the woman in the green field jacket. Keep faces, cl
 Reference images: image 1 is the old man at 64. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere. Close-up, Kim Dong-su at 64, grey cropped hair, weathered face, faded navy work jacket, wearing an old yellowed white hard hat with a small headlamp, avoids eye contact finally looking straight at his daughter, says two short quiet sentences. Camera: static close-up. Lighting: lit only by the warm orange headlamps on their hard hats; pitch-black cave beyond the beams; no ambient fill. Audio: natural ambient sound only, no music. Dialogue: The man says in Korean, in a natural quiet voice: "찾은 건 너다. 일곱 살짜리가." No other speech, no subtitles on screen.
 ```
 
-### S9-16 · 편집 5초 · 생성 6초 · close-up
-- 내용: '넌 그 뒤로 일 년을 말을 안 했다.'
+### S9-16 · 편집 7초 · 생성 8초 · close-up
+- 내용: '넌 그 뒤로 일 년을 말을 안 했다. 욕은 내가 먹으면 됐다.'
 - 첨부(이 순서대로 올린다): image 1 = 01_dongsu_64.jpg
-- 대사(한국어 음성): 동수: 넌 그 뒤로 일 년을 말을 안 했다.
+- 대사(한국어 음성): 동수: 넌 그 뒤로 일 년을 말을 안 했다. / 동수: 욕은 내가 먹으면 됐다.
 ```
-Reference images: image 1 is the old man at 64. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere. Close-up, Kim Dong-su at 64, grey cropped hair, weathered face, faded navy work jacket, wearing an old yellowed white hard hat with a small headlamp, avoids eye contact voice almost gone, says one slow sentence, eyes wet. Camera: static close-up. Lighting: lit only by the warm orange headlamps on their hard hats; pitch-black cave beyond the beams; no ambient fill. Audio: natural ambient sound only, no music. Dialogue: The man says in Korean, in a natural quiet voice: "넌 그 뒤로 일 년을 말을 안 했다." No other speech, no subtitles on screen.
+Reference images: image 1 is the old man at 64. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere. Close-up, Kim Dong-su at 64, grey cropped hair, weathered face, faded navy work jacket, wearing an old yellowed white hard hat with a small headlamp, avoids eye contact voice almost gone, says two slow short sentences with a pause between them, eyes wet. Camera: static close-up. Lighting: lit only by the warm orange headlamps on their hard hats; pitch-black cave beyond the beams; no ambient fill. Audio: natural ambient sound only, no music. Dialogue: The man says in Korean, in a natural quiet voice: "넌 그 뒤로 일 년을 말을 안 했다." Then The man says in Korean, in a natural quiet voice: "욕은 내가 먹으면 됐다." No other speech, no subtitles on screen.
 ```
 
 ### S9-17 · 편집 3초 · 생성 4초 · close
@@ -551,13 +551,6 @@ Reference images: image 1 is the approved silhouette shot. Match it exactly. Nat
 - 첨부(이 순서대로 올린다): 없음
 ```
 Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere. Close shot of exactly two hands on the rubber edge of a small boat. The very first second is pure black with nothing visible. Then a headlamp clicks on off-screen to the left; the lamp itself is never in frame, no lantern or light fixture visible; its warm orange light falls only on the hands. The old man's hand lies flat on the boat edge, underneath: large, weathered and deeply wrinkled, coming from a faded navy work jacket sleeve on the right. One single woman's hand rests on top of it, covering it: smaller and slender with smooth skin, coming from a dark green field jacket sleeve on the left. Only one hand from each person; no third hand. The hands stay completely still. Background is pure darkness with only a faint glint on black water; no lights in the distance, no visible cave walls. Camera: close on hands. Lighting: one headlamp off-screen left, warm orange light on the hands only; background pure darkness. Audio: natural ambient sound only, no music. No speech.
-```
-
-### S10-10 · 편집 3초 · 생성 4초 · two-shot
-- 내용: 서로 보지 않지만 손은 그대로
-- 첨부(이 순서대로 올린다): image 1 = 04_haein_now_green.jpg, image 2 = 01_dongsu_64.jpg
-```
-Reference images: image 1 is the woman in the green field jacket; image 2 is the old man at 64. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere. Two-shot in the boat, father and daughter look in different directions, their hands still joined between them. Camera: static two-shot. Lighting: Lit only by two warm orange headlamps; pitch-black lava tube beyond the beams; wet basalt, white carbonate deposits catching the light; no ambient fill. Still black water mirroring the beams.. Audio: natural ambient sound only, no music. No speech.
 ```
 
 ### S11-01 · 편집 3초 · 생성 4초 · wide

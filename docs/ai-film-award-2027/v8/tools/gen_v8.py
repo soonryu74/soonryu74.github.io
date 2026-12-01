@@ -60,7 +60,7 @@ new("S2",5,"wide from behind","D44","빗속에 웅크린 동수의 뒷모습. �
     f"Wide shot from behind in grey rain on an open bare muddy field, a low black basalt stone wall in the background and a wooden utility pole standing right beside him. {CH['D44']}, wearing dark work trousers and muddy work boots, kneels hunched over beside a ragged hole of collapsed soil, his back to the camera, his body completely hiding whatever he holds against his chest. He glances back over his shoulder, afraid of being seen, then turns away again. Nobody else around. No fence, no barbed wire, no bare feet.","CH_D44;LOC_FIELD","C30",tries=6)
 # S3 행사장 26
 take("S2-01","S3",4); take("S2-02","S3",4)
-take("S2-03","S3",4, prompt=V7["S2-03"]["prompt"]+HALL_BG)
+take("S2-03","S3",6, action="화면 밖 주민의 질문을 듣는 해인. 표정이 굳는다", prompt=f"Medium shot, {CH['H31']} on a low stage listening to a hostile question from an unseen man in the audience; she does not speak; her composed expression slowly tightens and her eyes drop."+HALL_BG)
 take("S2-04","S3",3, prompt=f"Close-up, {CH['H31']} looks past the camera toward the back of the room and goes very still, without widening her eyes."+HALL_BG)
 take("S2-05","S3",3)
 take("S2-06","S3",3, prompt=f"Close-up, {CH['H31']} lowers her eyes and says one short flat sentence, face controlled, almost blank."+HALL_BG)
@@ -113,8 +113,8 @@ new("S9",4,"close","H34","해인이 자기 오른손을 내려다본다","close 
     f"Close shot, a woman's bare right hand slowly opening in warm headlamp light, tilt up to the face of {CH['H34']}, stunned.","CH_H34","C30",tries=6)
 new("S9",4,"close-up","D64","'찾은 건 너다. 일곱 살짜리가.'","static close-up",CAVE,"대사",
     f"Close-up, {CH['D64']} finally looking straight at his daughter, says two short quiet sentences.","CH_D64","C30",tries=6)
-new("S9",5,"close-up","D64","'넌 그 뒤로 일 년을 말을 안 했다.'","static close-up",CAVE,"대사",
-    f"Close-up, {CH['D64']} voice almost gone, says one slow sentence, eyes wet.","CH_D64","C33",tries=6)
+new("S9",7,"close-up","D64","'넌 그 뒤로 일 년을 말을 안 했다. 욕은 내가 먹으면 됐다.'","static close-up",CAVE,"대사",
+    f"Close-up, {CH['D64']} voice almost gone, says two slow short sentences with a pause between them, eyes wet.","CH_D64","C33",tries=6)
 take("S8-13","S9",3)
 # S10 어둠 52
 take("S9-01","S10",3); take("S9-02","S10",3); take("S9-03","S10",3); take("S9-04","S10",8)
@@ -125,7 +125,6 @@ for dur, act, mv in ((5,"해인: '왜 말 안 했어요. 이십 년을.'","The w
     new("S10",dur,"silhouette wide","H34;D64",act,"static wide, same frame for all four","distant single light, rim only","대사, 물방울",
         f"{SIL} {mv}","LOC_LAKE;SIL_FRAME","C20",tries=6)
 take("S9-09","S10",6, continuity_id="LOC_LAKE;HANDS", lighting="one headlamp off-screen left, warm orange light on the hands only; background pure darkness", prompt="Close shot of exactly two hands on the rubber edge of a small boat. The very first second is pure black with nothing visible. Then a headlamp clicks on off-screen to the left; the lamp itself is never in frame, no lantern or light fixture visible; its warm orange light falls only on the hands. The old man's hand lies flat on the boat edge, underneath: large, weathered and deeply wrinkled, coming from a faded navy work jacket sleeve on the right. One single woman's hand rests on top of it, covering it: smaller and slender with smooth skin, coming from a dark green field jacket sleeve on the left. Only one hand from each person; no third hand. The hands stay completely still. Background is pure darkness with only a faint glint on black water; no lights in the distance, no visible cave walls.")
-take("S9-10","S10",3)
 # S11 지상 30
 take("S10-01","S11",3); take("S10-02","S11",2); take("S10-03","S11",3); take("S10-04","S11",4); take("S10-05","S11",3); take("S10-06","S11",3); take("S10-07","S11",4)
 new("S11",2,"insert","-","뒤에서 철문이 닫히고 자물쇠가 채워진다","close on padlock","low golden evening light","철문, 자물쇠",
@@ -141,7 +140,8 @@ for s in S: s["start_sec"] = t; t += s["duration_sec"]
 SUBS = [
  ("S1-02",4.0,1.6,"dialogue","동수(화면 밖)","해인아!","Hae-in!"),
  ("S2-06",1.5,3.0,"title","","입구","THE OPENING"),
- ("S3-03",0.5,3.3,"dialogue","주민(화면 밖)","발견한 인부가 아버님이라던데요.","I heard the worker who found it\nis your father."),
+ ("S3-03",0.3,2.4,"dialogue","주민(화면 밖)","그 동굴 때문에 우리 땅이 다 묶였소.","That cave froze all our land."),
+ ("S3-03",2.9,2.8,"dialogue","주민(화면 밖)","찾아낸 인부가 아버님이라던데.","They say the worker who found it\nis your father."),
  ("S3-06",0.6,2.2,"dialogue","해인","…모르는 분입니다.","...I don't know him."),
  ("S4-02",0.2,3.6,"text","","「발견 경위: 공사 인부, 성명 미상」","\"Found by: a construction worker,\nname unknown\""),
  ("S4-03",0.3,3.4,"text","","「최종 조사 · 이후 영구 폐쇄」","\"Final survey.\nPermanent closure to follow.\""),
@@ -156,7 +156,8 @@ SUBS = [
  ("S9-06",0.5,1.8,"dialogue","동수","넣지 마라.","Don't."),
  ("S9-08",0.5,4.0,"dialogue","동수","그건 내 손에서 빠진 게 아니다.","That didn't come off my hand."),
  ("S9-15",0.3,3.4,"dialogue","동수","찾은 건 너다. 일곱 살짜리가.","You found it.\nA seven-year-old."),
- ("S9-16",0.4,4.2,"dialogue","동수","넌 그 뒤로 일 년을 말을 안 했다.","After that, you didn't speak\nfor a year."),
+ ("S9-16",0.4,3.4,"dialogue","동수","넌 그 뒤로 일 년을 말을 안 했다.","After that, you didn't speak\nfor a year."),
+ ("S9-16",4.3,2.3,"dialogue","동수","욕은 내가 먹으면 됐다.","Better they blame me."),
  ("S10-05",1.0,3.4,"dialogue","해인","왜 말 안 했어요. 이십 년을.","Why didn't you tell me?\nFor twenty years."),
  ("S10-06",1.0,5.2,"dialogue","동수","네가 다시 입을 뗀 날… 그걸로 됐다 싶었다.","The day you spoke again...\nI thought, that's enough."),
  ("S10-07",0.8,2.8,"dialogue","해인","그날, 뒷문에 계신 거 봤어요.","That day, I saw you at the back door."),
@@ -195,7 +196,7 @@ def refline(s):   # Seedance 화면은 첨부 이미지를 프롬프트에서 im
     if not ids: return ""
     keep = "Match it exactly. " if ids == ["SIL_FRAME"] else "Keep faces, clothes and props identical to the references. "
     return "Reference images: " + "; ".join(f"image {i} is {REF_EN[c]}" for i, c in enumerate(ids, 1)) + ". " + keep
-WHO = {"동수":"The man","해인":"The woman","팀장":"The team leader","주민(화면 밖)":"An unseen man in the audience, off-screen,","동수(화면 밖)":"A man's voice from off-screen"}
+WHO = {"동수":"The man","해인":"The woman","팀장":"The team leader","주민(화면 밖)":"An unseen older village man in the audience, off-screen, bitter and accusing,","동수(화면 밖)":"A man's voice from off-screen"}
 def audioline(sid):
     ds = [(w, ko) for (i, _, _, k, w, ko, _) in SUBS if i == sid and k == "dialogue"]
     base = " Audio: natural ambient sound only, no music."
