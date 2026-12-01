@@ -115,8 +115,8 @@ take("S9-01","S10",3); take("S9-02","S10",3); take("S9-03","S10",3); take("S9-04
 for dur, act in ((5,"해인: '왜 말 안 했어요. 이십 년을.'"),(7,"동수: '네가 다시 입을 뗀 날… 그걸로 됐다 싶었다.'"),
                  (8,"해인: '그날, 뒷문에 계신 거 봤어요.' / '보고도… 모른다고 했어요.'"),(6,"동수: '내가 안 갔어야 했다.' 해인: '아니요.' 실루엣 하나가 조금 기운다")):
     new("S10",dur,"silhouette wide","H34;D64",act,"static wide, same frame for all four","distant single light, rim only","대사, 물방울",
-        f"Static wide shot. {SIL} Both figures almost completely still.","CH_H34;CH_D64;PR_HELMET;LOC_LAKE","C20",tries=6)
-take("S9-09","S10",6, lighting="one headlamp off-screen left, warm orange light on the hands only; background pure darkness", prompt="Close shot of exactly two hands on the rubber edge of a small boat. The very first second is pure black with nothing visible. Then a headlamp clicks on off-screen to the left; the lamp itself is never in frame, no lantern or light fixture visible; its warm orange light falls only on the hands. The old man's hand lies flat on the boat edge, underneath: large, weathered and deeply wrinkled, coming from a faded navy work jacket sleeve on the right. One single woman's hand rests on top of it, covering it: smaller and slender with smooth skin, coming from a dark green field jacket sleeve on the left. Only one hand from each person; no third hand. The hands stay completely still. Background is pure darkness with only a faint glint on black water; no lights in the distance, no visible cave walls.")
+        f"Static wide shot. {SIL} Both figures almost completely still.","LOC_LAKE;SIL_FRAME","C20",tries=6)
+take("S9-09","S10",6, continuity_id="LOC_LAKE;HANDS", lighting="one headlamp off-screen left, warm orange light on the hands only; background pure darkness", prompt="Close shot of exactly two hands on the rubber edge of a small boat. The very first second is pure black with nothing visible. Then a headlamp clicks on off-screen to the left; the lamp itself is never in frame, no lantern or light fixture visible; its warm orange light falls only on the hands. The old man's hand lies flat on the boat edge, underneath: large, weathered and deeply wrinkled, coming from a faded navy work jacket sleeve on the right. One single woman's hand rests on top of it, covering it: smaller and slender with smooth skin, coming from a dark green field jacket sleeve on the left. Only one hand from each person; no third hand. The hands stay completely still. Background is pure darkness with only a faint glint on black water; no lights in the distance, no visible cave walls.")
 take("S9-10","S10",3)
 # S11 지상 30
 take("S10-01","S11",3); take("S10-02","S11",2); take("S10-03","S11",3); take("S10-04","S11",4); take("S10-05","S11",3); take("S10-06","S11",3); take("S10-07","S11",4)
@@ -179,7 +179,9 @@ STYLE_DREAM = ("Dreamlike live-action cinema, 16:9, 1080p, 24fps, very shallow d
 def style(s):
     L = s["lighting"].lower()
     if "soft white glow" in L: return STYLE_DREAM
-    return STYLE_CAVE if any(k in L for k in ("headlamp", "distant single light")) else STYLE_DAY
+    if "distant single light" in L:   # 실루엣: 먼 불빛 하나가 화면에 보여야 한다
+        return "Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, near-total darkness, soft film grain, no on-screen text."
+    return STYLE_CAVE if "headlamp" in L else STYLE_DAY
 def refline(s):   # Seedance 화면은 첨부 이미지를 프롬프트에서 image 1, image 2로 부른다
     ids = refids(s)
     if not ids: return ""

@@ -17,8 +17,8 @@ chk("총 길이 = 컷 합계", abs(total - (rows[-1]["start_sec"] + rows[-1]["du
 ai = [r for r in rows if r["ai_tool"] == "Seedance"]
 chk("AI 샷 프롬프트 누락 0", all(len(r["prompt"]) > 30 and r["negative_prompt"] for r in ai), f"AI {len(ai)}샷")
 chk("연속성 키 누락 0", all(r["continuity_id"] for r in rows))
-chk("등장인물 샷의 인물 연속성 키", all(("CH_" in r["continuity_id"]) for r in ai if r["characters"] not in ("-", "")),
-    str([r["shot_id"] for r in ai if r["characters"] not in ("-", "") and "CH_" not in r["continuity_id"]] or "없음"))
+chk("등장인물 샷의 인물 연속성 키", all(("CH_" in r["continuity_id"] or "SIL_FRAME" in r["continuity_id"] or "HANDS" in r["continuity_id"]) for r in ai if r["characters"] not in ("-", "")),
+    "실루엣·손 컷은 얼굴이 안 나와 참조 이미지 없이 생성")
 chk("Seedance 프롬프트에 글자 생성 지시 없음", not [r["shot_id"] for r in ai if re.search(r"[가-힣]", r["prompt"])])
 chk("AI 샷 편집 길이 2~15초", all(2 <= r["duration_sec"] <= 15 for r in ai))
 
