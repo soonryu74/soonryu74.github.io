@@ -50,7 +50,7 @@ new("S2",4,"top-down","-","노란 장갑 한 짝이 어둠으로 떨어진다","
 take("S1-06","S2",5, action="동수 얼굴: 공포, 거친 숨. 화면 아래의 무언가를 끌어안고 있다. 타이틀 합성",
      prompt=f"Close-up, {CH['D44']}, rain on his face, breathing hard, terrified, looking down at something he clutches against his chest just below the frame; the frame never shows what he holds.", tries=8)
 new("S2",5,"wide from behind","D44","빗속에 웅크린 동수의 뒷모습. 주위엔 아무도 없다","static wide from behind",RAIN,"빗소리",
-    f"Wide shot from behind, {CH['D44']} kneeling hunched over beside a hole and a utility pole in an empty rainy field, his body hiding whatever he holds; he glances over his shoulder; nobody else around.","CH_D44;LOC_FIELD","C30",tries=6)
+    f"Wide shot from behind in grey rain on an open bare muddy field, a low black basalt stone wall in the background and a wooden utility pole standing right beside him. {CH['D44']}, wearing dark work trousers and muddy work boots, kneels hunched over beside a ragged hole of collapsed soil, his back to the camera, his body completely hiding whatever he holds against his chest. He glances back over his shoulder, afraid of being seen, then turns away again. Nobody else around. No fence, no barbed wire, no bare feet.","CH_D44;LOC_FIELD","C30",tries=6)
 # S3 행사장 26
 take("S2-01","S3",4); take("S2-02","S3",4)
 take("S2-03","S3",4, prompt=V7["S2-03"]["prompt"]+HALL_BG)
@@ -159,10 +159,10 @@ SUBS = [
  ("S11-05",0.5,2.2,"dialogue","해인","제 아버지예요.","He's my father."),
  ("S11-09",0.3,2.5,"dialogue","해인","아빠. 밥 먹고 가요.","Dad. Stay for dinner."),
 ]
-REF = {"CH_D44":"02b_dongsu_44_face_only.jpg","CH_D61":"03_dongsu_61_suit.jpg","CH_D64":"01_dongsu_64.jpg","CH_H31":"05_haein_hall_vest.jpg","CH_H34":"04_haein_now_green.jpg","CH_H07":"07_haein_age7.jpg","CH_LEAD":"06_leader.jpg",
+REF = {"CH_D44":"02b_dongsu_44_face_only.jpg","CH_D61":"03_dongsu_61_suit.jpg","CH_D64":"01_dongsu_64.jpg","CH_H31":"05_haein_hall_vest.jpg","CH_H34":"04_haein_now_green.jpg","CH_H07":"07_haein_age7.jpg","LOC_FIELD":"13_loc_field_2005.jpg","CH_LEAD":"06_leader.jpg",
        "PR_GLOVE_NEW":"10_glove_new_right.jpg","PR_GLOVE_LEFT":"11_glove_dusty_left.jpg","PR_GLOVE_AGED":"12_glove_crusted_right.jpg","PR_HELMET":"08_helmet_headlamp.jpg","PR_LAMP":"08_helmet_headlamp.jpg"}
 REF_EN = {"CH_D44":"the man at 44 (bare-headed, no gloves)","CH_D61":"the man at 61 in a suit jacket","CH_D64":"the old man at 64","CH_H31":"the woman in the grey vest","CH_H34":"the woman in the green field jacket",
-          "CH_H07":"the 7-year-old girl","CH_LEAD":"the team leader with glasses","PR_GLOVE_NEW":"the new bright yellow work glove","PR_GLOVE_LEFT":"the dusty faded left glove",
+          "CH_H07":"the 7-year-old girl","LOC_FIELD":"the 2005 field (use it only for the place: black stone walls, wooden utility pole, bare wet muddy ground)","CH_LEAD":"the team leader with glasses","PR_GLOVE_NEW":"the new bright yellow work glove","PR_GLOVE_LEFT":"the dusty faded left glove",
           "PR_GLOVE_AGED":"the mineral-crusted right glove","PR_HELMET":"the old white hard hat","PR_LAMP":"the hard hat with headlamp"}
 def refids(s):
     ids = [c for c in s["continuity_id"].split(";") if c in REF]
