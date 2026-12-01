@@ -39,7 +39,8 @@ new("S1",6,"dream close","H07","너무 큰 노란 장갑을 낀 작은 손이 �
     "Dreamlike close shot, a small child's hand wearing a far too large bright yellow rubber-coated work glove reaches slowly toward a glowing white wall, soft haze, shallow focus; the hand stops and the image begins to fade.","CH_H07;PR_GLOVE_NEW;LOC_CAVE_WALL","C31",tries=8)
 new("S1",3,"black","-","암전","black frame","none","정적","n/a (black frame, edit)","EDIT_BLACK","C31",tool="NONE",tries=0)
 # S2 2005 (무엇을 끌어안았는지는 숨긴다) 30
-take("S1-01","S2",5, prompt=r(V7["S1-01"]["prompt"],"working beside a dug hole","standing beside a dug hole"))
+take("S1-01","S2",5, continuity_id="CH_D44;LOC_FIELD", action="비 오는 밭, 돌담 옆 전신주. 동수가 혼자 삽질을 한다",
+     prompt=f"Wide shot in grey rain on an open bare muddy field in Jeju, a low black basalt stone wall behind and a single wooden utility pole standing in the field. {CH['D44']}, in dark work trousers and muddy work boots, works alone with a shovel at the base of the pole, small in the frame. No other people, no vehicles.")
 take("S1-03","S2",4)
 new("S2",4,"close","-","구멍: 바닥 없는 검은 허공, 찬 김","locked close",RAIN,"낮은 바람",
     "Close shot in rain of a narrow ragged break in muddy ground that opens into a vast black void below, like the roof of a cave; only pure darkness inside, no bottom, no soil walls, no roots; faint cold mist rising.","LOC_FIELD","F01")

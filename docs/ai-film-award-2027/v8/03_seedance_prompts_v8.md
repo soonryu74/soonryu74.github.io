@@ -33,10 +33,10 @@ Reference images: image 1 is the 7-year-old girl. Keep faces, clothes and props 
 ```
 
 ### S2-01 · 편집 5초 · 생성 6초 · wide
-- 내용: 비 오는 밭, 돌담 옆 전신주 공사
-- 첨부(이 순서대로 올린다): image 1 = 02b_dongsu_44_face_only.jpg, image 2 = 13_loc_field_2005.jpg, image 3 = 10_glove_new_right.jpg
+- 내용: 비 오는 밭, 돌담 옆 전신주. 동수가 혼자 삽질을 한다
+- 첨부(이 순서대로 올린다): image 1 = 02b_dongsu_44_face_only.jpg, image 2 = 13_loc_field_2005.jpg
 ```
-Reference images: image 1 is the man at 44 (bare-headed, no gloves); image 2 is the 2005 field (use it only for the place: black stone walls, wooden utility pole, bare wet muddy ground); image 3 is the new bright yellow work glove. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Wide shot, rainy Jeju farmland with black basalt stone walls, a utility pole being installed, Kim Dong-su at 44, lean Korean electrical line worker, bare-headed with short black hair, rain-soaked navy work jacket, bare hands with no gloves standing beside a dug hole. grey overcast rain, flat daylight. Camera: static wide. Lighting: grey overcast rain, flat daylight
+Reference images: image 1 is the man at 44 (bare-headed, no gloves); image 2 is the 2005 field (use it only for the place: black stone walls, wooden utility pole, bare wet muddy ground). Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Wide shot in grey rain on an open bare muddy field in Jeju, a low black basalt stone wall behind and a single wooden utility pole standing in the field. Kim Dong-su at 44, lean Korean electrical line worker, bare-headed with short black hair, rain-soaked navy work jacket, bare hands with no gloves, in dark work trousers and muddy work boots, works alone with a shovel at the base of the pole, small in the frame. No other people, no vehicles. Camera: static wide. Lighting: grey overcast rain, flat daylight
 ```
 
 ### S2-02 · 편집 4초 · 생성 5초 · close
