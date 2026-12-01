@@ -9,6 +9,7 @@ INTRO_SEC, CREDIT_SEC, PRICE = 20, 20, 0.39   # 공식 요금표(2026-11-17 화�
 ALLOWED = (4, 5, 6, 8, 10, 12, 15)                # 생성 화면에서 고를 수 있는 길이(초)
 genlen = lambda d: next(a for a in ALLOWED if a >= math.ceil(d) + (0 if math.ceil(d) in ALLOWED and d >= 8 else 1)) if d < 15 else 15
 NEG = g7.NEG + ", banners, posters, signs, printed letters on props, audience behind the speaker, hand touching cave wall, black bars, lantern or lamp fixture visible in frame, third hand"
+CH["D44"] = "Kim Dong-su at 44, lean Korean electrical line worker, bare-headed with short black hair, rain-soaked navy work jacket, bare hands with no gloves"   # 2005년: 안전모와 장갑은 아이가 쓰고 있다
 CH["H07"] = "Kim Hae-in at 7, a small Korean girl with a short black bob, dark navy raincoat and navy rain boots, wearing her father's oversized white hard hat and oversized yellow rubber-coated work gloves"
 RAIN = "grey overcast rain, flat daylight"; LAKE = CAVE + " Still black water mirroring the beams."
 HALL_BG = " Behind her is only a plain wall with a dim projected photo of a dark cave; no audience visible behind her, no banners, no signs, no posters."
@@ -22,8 +23,9 @@ def _add(s, scene, dur):
     s["shot_id"] = f"{scene}-{sum(1 for x in S if x['scene_id']==scene)+1:02d}"
     if s["ai_tool"] == "Seedance": s["negative_prompt"] = NEG
     S.append(s); return s
+OLD_D44 = "Kim Dong-su at 44, lean Korean electrical line worker, short black hair, rain-soaked navy work jacket, white hard hat"
 def take(v7id, scene, dur, **over):          # v7 샷 재사용
-    s = dict(V7[v7id]); s.update(over); return _add(s, scene, dur)
+    s = dict(V7[v7id]); s.update(over); s["prompt"] = s["prompt"].replace(OLD_D44, CH["D44"]); return _add(s, scene, dur)
 def new(scene, dur, typ, chars, action, camera, light, audio, prompt, cont, claim, tool="Seedance", tries=4):
     return _add(dict(shot_type=typ, characters=chars, action=action, camera=camera, lighting=light, audio=audio, ai_tool=tool,
                      prompt=prompt, negative_prompt="n/a", continuity_id=cont, source_claim_id=claim, tries=tries), scene, dur)
@@ -98,8 +100,8 @@ new("S9",4,"flashback close","D44;H07","동수의 손이 아이 손목을 붙잡
     "Close shot in rain at the muddy edge of a ragged hole in the ground; inside the hole is only black darkness. Only two arms are in frame, no faces: from the top, a man's strong bare hand in a rain-soaked navy work jacket sleeve grips a small child's wrist tightly; the child's small forearm in a dark navy raincoat sleeve reaches up from below, her hand inside an oversized bright yellow rubber-coated work glove with a beige knit cuff. The glove is far too big: it slides off the child's small hand and drops away into the darkness, leaving her small bare hand; the man's grip on her wrist holds firm and he pulls upward. The yellow glove is the only yellow in the frame.","CH_D44;CH_H07;PR_GLOVE_NEW","C30",tries=10)
 new("S9",4,"flashback medium","D44;H07","아이가 아버지 목을 끌어안고 어깨에 얼굴을 묻는다(얼굴 안 보임). 아이 어깨 너머로 눈 감은 아버지 얼굴","static medium",RAIN,"숨소리",
     "Medium shot in grey rain on an open bare muddy field, a low black basalt stone wall and a utility pole far behind, overcast sky. A lean Korean line worker aged 44, bare-headed with short black hair and a rain-soaked navy work jacket, kneels in the mud holding a small girl. The girl faces him, not the camera: she clings to him chest to chest with her arms around his neck and her face buried in his shoulder, so the camera sees only the back of her head, her short black bob and the back of her dark navy raincoat. Her face is not visible. We see the man's face over her shoulder: eyes shut, jaw tight, breathing hard, one bare hand cradling the back of her head and the other arm wrapped around her back. His hands are bare: he wears no gloves. Exactly one yellow glove exists in the frame: an oversized bright yellow work glove on the girl's left hand, resting on his back; her small right hand is bare and grips his jacket collar tightly. An oversized white hard hat lies upturned in the mud beside them. No other people.","CH_D44;CH_H07;PR_GLOVE_NEW;LOC_FIELD","C30",tries=8)
-new("S9",4,"flashback wide","D44;H07","한 손으로 아이를 안은 채 합판으로 구멍을 덮고 걸어 나간다","static wide, he exits frame",RAIN,"합판 끌리는 소리, 빗소리",
-    f"Wide shot in rain, {CH['D44']} carrying a small girl on one arm drags a sheet of plywood over a hole beside a utility pole with his free hand, then walks away carrying her without looking back.","CH_D44;CH_H07;LOC_FIELD","C28",tries=8)
+new("S9",4,"flashback wide","D44;H07","한 팔로 아이를 안은 채 합판을 끌어다 구멍을 덮는다","static wide",RAIN,"합판 끌리는 소리, 빗소리",
+    f"Wide shot in grey rain on an open bare muddy field with a low black basalt stone wall behind. {CH['D44']} carries a small girl in a dark navy raincoat on his left arm; she clings to his neck with her face hidden against his shoulder. With his free right hand he drags a large sheet of plywood across the mud and pulls it over a ragged dark hole in the ground beside a utility pole, covering the hole completely. He moves fast and keeps glancing around. One oversized bright yellow work glove on the girl's left hand is the only yellow in the frame. No other people.","CH_D44;CH_H07;LOC_FIELD","C28",tries=8)
 new("S9",4,"close","H34","해인이 자기 오른손을 내려다본다","close on her right hand, tilt to her face",CAVE,"물방울",
     f"Close shot, a woman's bare right hand slowly opening in warm headlamp light, tilt up to the face of {CH['H34']}, stunned.","CH_H34","C30",tries=6)
 new("S9",4,"close-up","D64","'찾은 건 너다. 일곱 살짜리가.'","static close-up",CAVE,"대사",

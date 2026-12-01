@@ -36,7 +36,7 @@ Reference images: image 1 is the 7-year-old girl. Keep faces, clothes and props 
 - 내용: 비 오는 밭, 돌담 옆 전신주 공사
 - 첨부(이 순서대로 올린다): image 1 = 02_dongsu_44.jpg, image 2 = 10_glove_new_right.jpg
 ```
-Reference images: image 1 is the man at 44; image 2 is the new bright yellow work glove. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Wide shot, rainy Jeju farmland with black basalt stone walls, a utility pole being installed, Kim Dong-su at 44, lean Korean electrical line worker, short black hair, rain-soaked navy work jacket, white hard hat standing beside a dug hole. grey overcast rain, flat daylight. Camera: static wide. Lighting: grey overcast rain, flat daylight
+Reference images: image 1 is the man at 44; image 2 is the new bright yellow work glove. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Wide shot, rainy Jeju farmland with black basalt stone walls, a utility pole being installed, Kim Dong-su at 44, lean Korean electrical line worker, bare-headed with short black hair, rain-soaked navy work jacket, bare hands with no gloves standing beside a dug hole. grey overcast rain, flat daylight. Camera: static wide. Lighting: grey overcast rain, flat daylight
 ```
 
 ### S2-02 · 편집 4초 · 생성 5초 · close
@@ -71,14 +71,14 @@ Reference images: image 1 is the new bright yellow work glove. Keep faces, cloth
 - 내용: 동수 얼굴: 공포, 거친 숨. 화면 아래의 무언가를 끌어안고 있다. 타이틀 합성
 - 첨부(이 순서대로 올린다): image 1 = 02_dongsu_44.jpg
 ```
-Reference images: image 1 is the man at 44. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Close-up, Kim Dong-su at 44, lean Korean electrical line worker, short black hair, rain-soaked navy work jacket, white hard hat, rain on his face, breathing hard, terrified, looking down at something he clutches against his chest just below the frame; the frame never shows what he holds. Camera: static close-up. Lighting: grey overcast rain, flat daylight
+Reference images: image 1 is the man at 44. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Close-up, Kim Dong-su at 44, lean Korean electrical line worker, bare-headed with short black hair, rain-soaked navy work jacket, bare hands with no gloves, rain on his face, breathing hard, terrified, looking down at something he clutches against his chest just below the frame; the frame never shows what he holds. Camera: static close-up. Lighting: grey overcast rain, flat daylight
 ```
 
 ### S2-07 · 편집 5초 · 생성 6초 · wide from behind
 - 내용: 빗속에 웅크린 동수의 뒷모습. 주위엔 아무도 없다
 - 첨부(이 순서대로 올린다): image 1 = 02_dongsu_44.jpg
 ```
-Reference images: image 1 is the man at 44. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Wide shot from behind, Kim Dong-su at 44, lean Korean electrical line worker, short black hair, rain-soaked navy work jacket, white hard hat kneeling hunched over beside a hole and a utility pole in an empty rainy field, his body hiding whatever he holds; he glances over his shoulder; nobody else around. Camera: static wide from behind. Lighting: grey overcast rain, flat daylight
+Reference images: image 1 is the man at 44. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Wide shot from behind, Kim Dong-su at 44, lean Korean electrical line worker, bare-headed with short black hair, rain-soaked navy work jacket, bare hands with no gloves kneeling hunched over beside a hole and a utility pole in an empty rainy field, his body hiding whatever he holds; he glances over his shoulder; nobody else around. Camera: static wide from behind. Lighting: grey overcast rain, flat daylight
 ```
 
 ### S3-01 · 편집 4초 · 생성 5초 · wide
@@ -457,10 +457,10 @@ Reference images: image 1 is the man at 44; image 2 is the 7-year-old girl. Keep
 ```
 
 ### S9-13 · 편집 4초 · 생성 5초 · flashback wide
-- 내용: 한 손으로 아이를 안은 채 합판으로 구멍을 덮고 걸어 나간다
+- 내용: 한 팔로 아이를 안은 채 합판을 끌어다 구멍을 덮는다
 - 첨부(이 순서대로 올린다): image 1 = 02_dongsu_44.jpg, image 2 = 07_haein_age7.jpg
 ```
-Reference images: image 1 is the man at 44; image 2 is the 7-year-old girl. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Wide shot in rain, Kim Dong-su at 44, lean Korean electrical line worker, short black hair, rain-soaked navy work jacket, white hard hat carrying a small girl on one arm drags a sheet of plywood over a hole beside a utility pole with his free hand, then walks away carrying her without looking back. Camera: static wide, he exits frame. Lighting: grey overcast rain, flat daylight
+Reference images: image 1 is the man at 44; image 2 is the 7-year-old girl. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame. Wide shot in grey rain on an open bare muddy field with a low black basalt stone wall behind. Kim Dong-su at 44, lean Korean electrical line worker, bare-headed with short black hair, rain-soaked navy work jacket, bare hands with no gloves carries a small girl in a dark navy raincoat on his left arm; she clings to his neck with her face hidden against his shoulder. With his free right hand he drags a large sheet of plywood across the mud and pulls it over a ragged dark hole in the ground beside a utility pole, covering the hole completely. He moves fast and keeps glancing around. One oversized bright yellow work glove on the girl's left hand is the only yellow in the frame. No other people. Camera: static wide. Lighting: grey overcast rain, flat daylight
 ```
 
 ### S9-14 · 편집 4초 · 생성 5초 · close
