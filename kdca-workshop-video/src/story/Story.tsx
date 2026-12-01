@@ -173,10 +173,10 @@ const IntroB: React.FC<{ dur: number }> = ({ dur }) => {
             <Marker text={"감염병 위기대응체계\n고도화"} size={150} delay={4} align="center" hl={[1]} />
             <Scribble w={560} h={250} delay={26} style={{ left: "50%", marginLeft: -280, bottom: -34 }} />
           </div>
-          <div style={{ fontFamily: PEN, fontSize: 138, color: K.red, marginTop: 34, transform: `scale(${pop(f, fps, Math.round(dur * 0.42), 10)}) rotate(-3deg)`, opacity: f > dur * 0.42 ? 1 : 0 }}>그게, 우리 일이었어.</div>
+          <div style={{ fontFamily: PEN, fontSize: 138, color: K.red, marginTop: 34, transform: `scale(${pop(f, fps, Math.round(dur * 0.34), 10)}) rotate(-3deg)`, opacity: f > dur * 0.34 ? 1 : 0 }}>그게, 우리 일이었어.</div>
           <div style={{ display: "flex", gap: 14, marginTop: 30 }}>
             {DEPTS.map((d, i) => {
-              const at = Math.round(dur * 0.6) + i * 6;
+              const at = Math.round(dur * 0.47) + i * 5;
               return (
                 <div key={d} style={{ fontFamily: FONT, fontWeight: 900, fontSize: 31, color: K.ink, background: K.white, border: `3px solid ${K.ink}`, padding: "12px 20px", whiteSpace: "nowrap", boxShadow: `6px 6px 0 ${i % 2 ? K.red : K.blue}`, transform: `scale(${pop(f, fps, at, 12)}) rotate(${(i % 2 ? 1 : -1) * 2}deg)`, opacity: f > at ? 1 : 0, letterSpacing: -1 }}>
                   {d}
