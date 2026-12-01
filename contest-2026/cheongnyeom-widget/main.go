@@ -123,22 +123,22 @@ type msgT struct {
 	Pt      point
 }
 type wndClassEx struct {
-	Size                 uint32
-	Style                uint32
-	WndProc              uintptr
-	ClsExtra, WndExtra   int32
-	Instance, Icon       uintptr
-	Cursor, Background   uintptr
-	MenuName, ClassName  *uint16
-	IconSm               uintptr
+	Size                uint32
+	Style               uint32
+	WndProc             uintptr
+	ClsExtra, WndExtra  int32
+	Instance, Icon      uintptr
+	Cursor, Background  uintptr
+	MenuName, ClassName *uint16
+	IconSm              uintptr
 }
 type bitmapInfoHeader struct {
-	Size                         uint32
-	Width, Height                int32
-	Planes, BitCount             uint16
-	Compression, SizeImage       uint32
-	XPels, YPels                 int32
-	ClrUsed, ClrImportant        uint32
+	Size                   uint32
+	Width, Height          int32
+	Planes, BitCount       uint16
+	Compression, SizeImage uint32
+	XPels, YPels           int32
+	ClrUsed, ClrImportant  uint32
 }
 type notifyIconData struct {
 	Size             uint32
@@ -159,18 +159,18 @@ type notifyIconData struct {
 
 // ---- 상태 ----
 var (
-	man      manifestT
-	imgs     = map[string]*image.RGBA{}
-	cfg      = settingsT{IntervalMin: 30}
-	hwnd     uintptr
-	hIcon    uintptr
-	memDC    uintptr
-	dibBits  unsafe.Pointer
-	canvas   *image.RGBA
-	posX     int32
-	posY     int32
-	start    = time.Now()
-	lastSig  string
+	man     manifestT
+	imgs    = map[string]*image.RGBA{}
+	cfg     = settingsT{IntervalMin: 30}
+	hwnd    uintptr
+	hIcon   uintptr
+	memDC   uintptr
+	dibBits unsafe.Pointer
+	canvas  *image.RGBA
+	posX    int32
+	posY    int32
+	start   = time.Now()
+	lastSig string
 
 	bubble      string // 현재 말풍선 이미지 이름 ("" = 없음)
 	bubbleSince time.Time
@@ -182,10 +182,10 @@ var (
 	msgOrder    []int
 	quizOrder   []int
 
-	pressed   bool
-	dragging  bool
-	pressPt   point
-	pressPos  point
+	pressed  bool
+	dragging bool
+	pressPt  point
+	pressPos point
 )
 
 func u16(s string) *uint16 { p, _ := syscall.UTF16PtrFromString(s); return p }
@@ -477,7 +477,8 @@ func onCommand(id int) {
 	}
 }
 
-func wndProc(h uintptr, msg uint32, wp, lp uintptr) uintptr {
+func wndProc(h uintptr, m uintptr, wp, lp uintptr) uintptr {
+	msg := uint32(m)
 	switch msg {
 	case wmTimer:
 		if !nextAuto.IsZero() && time.Now().After(nextAuto) && bubble == "" && !pressed {
