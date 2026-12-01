@@ -4,14 +4,17 @@
 import csv, math, os, copy, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..")
 sp = importlib.util.spec_from_file_location("g7", os.path.join(HERE, "..", "..", "v7", "tools", "gen_v7.py")); g7 = importlib.util.module_from_spec(sp); sp.loader.exec_module(g7)
-V7 = {s["shot_id"]: s for s in g7.S}; CH = dict(g7.CH); STYLE = g7.STYLE; CAVE = g7.CAVE_LIGHT
+V7 = {s["shot_id"]: s for s in g7.S}; CH = dict(g7.CH); STYLE = g7.STYLE; CAVE = "lit only by the warm orange headlamps on their hard hats; pitch-black cave beyond the beams; no ambient fill"
 INTRO_SEC, CREDIT_SEC, PRICE = 20, 20, 0.39   # 공식 요금표(2026-11-17 화면 확인): Seedance 2.0 1080p $0.39/초
 ALLOWED = (4, 5, 6, 8, 10, 12, 15)                # 생성 화면에서 고를 수 있는 길이(초)
 genlen = lambda d: next(a for a in ALLOWED if a >= math.ceil(d) + (0 if math.ceil(d) in ALLOWED and d >= 8 else 1)) if d < 15 else 15
 NEG = g7.NEG + ", banners, posters, signs, printed letters on props, audience behind the speaker, hand touching cave wall, black bars, lantern or lamp fixture visible in frame, third hand"
+CH["H34"] = "Kim Hae-in, 27, Korean woman cave surveyor, black hair tied back in a low ponytail, dark green field jacket, wearing a white hard hat with a small headlamp, calm guarded expression"
+CH["D64"] = "Kim Dong-su at 64, grey cropped hair, weathered face, faded navy work jacket, wearing an old yellowed white hard hat with a small headlamp, avoids eye contact"
+OLD_H34 = g7.CH["H34"]; OLD_D64 = g7.CH["D64"]
 CH["D44"] = "Kim Dong-su at 44, lean Korean electrical line worker, bare-headed with short black hair, rain-soaked navy work jacket, bare hands with no gloves"   # 2005년: 안전모와 장갑은 아이가 쓰고 있다
 CH["H07"] = "Kim Hae-in at 7, a small Korean girl with a short black bob, dark navy raincoat and navy rain boots, wearing her father's oversized white hard hat and oversized yellow rubber-coated work gloves"
-RAIN = "grey overcast rain, flat daylight"; LAKE = CAVE + " Still black water mirroring the beams."
+RAIN = "grey overcast rain, flat daylight"; LAKE = CAVE + "; still black water"
 HALL_BG = " Behind her is only a plain wall with a dim projected photo of a dark cave; no audience visible behind her, no banners, no signs, no posters."
 SIL = ("Exactly the same shot as image 1: same framing, same boat, same two black silhouettes, same single warm light far behind them between the two figures, same darkness. "
        "Medium-wide static shot in almost total darkness on a black underground lake. An old man in a cap on the left and a woman with her hair tied back on the right sit at opposite ends "
@@ -25,7 +28,10 @@ def _add(s, scene, dur):
     S.append(s); return s
 OLD_D44 = "Kim Dong-su at 44, lean Korean electrical line worker, short black hair, rain-soaked navy work jacket, white hard hat"
 def take(v7id, scene, dur, **over):          # v7 샷 재사용
-    s = dict(V7[v7id]); s.update(over); s["prompt"] = s["prompt"].replace(OLD_D44, CH["D44"]); return _add(s, scene, dur)
+    s = dict(V7[v7id]); s.update(over); s["prompt"] = s["prompt"].replace(OLD_D44, CH["D44"])
+    if scene in ("S6","S7","S8","S9","S10"): s["prompt"] = s["prompt"].replace(OLD_H34, CH["H34"]).replace(OLD_D64, CH["D64"])
+    else: s["prompt"] = s["prompt"].replace("Kim Hae-in, 34,", "Kim Hae-in, 27,")
+    return _add(s, scene, dur)
 def new(scene, dur, typ, chars, action, camera, light, audio, prompt, cont, claim, tool="Seedance", tries=4):
     return _add(dict(shot_type=typ, characters=chars, action=action, camera=camera, lighting=light, audio=audio, ai_tool=tool,
                      prompt=prompt, negative_prompt="n/a", continuity_id=cont, source_claim_id=claim, tries=tries), scene, dur)
@@ -175,7 +181,7 @@ def refids(s):
 STYLE_DAY = ("Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, muted desaturated colors, soft film grain, "
              "no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame.")
 STYLE_CAVE = ("Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, "
-              "soft film grain, no on-screen text. The light source itself is never visible in frame.")
+              "soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere.")
 STYLE_DREAM = ("Dreamlike live-action cinema, 16:9, 1080p, 24fps, very shallow depth of field, soft bloom and haze, almost monochrome white, soft film grain, "
                "no on-screen text. No lamps or light fixtures visible.")
 def style(s):
