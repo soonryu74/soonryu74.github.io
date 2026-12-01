@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">오늘의 말씀</string>
+    <string name="widget_name">오늘의 말씀</string>
+    <string name="widget_desc">72구절이 하루에 하나씩 순서대로 바뀝니다</string>
+    <color name="bg">#F6F2E9</color>
+    <color name="green">#27443A</color>
+    <color name="cream">#F6F2E9</color>
+    <color name="gold">#E6C98C</color>
+    <color name="ink">#24302B</color>
+    <color name="soft">#6B756F</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/green</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:colorAccent">@color/green</item>
+    </style>
+</resources>
