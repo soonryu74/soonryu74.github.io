@@ -40,6 +40,7 @@
 ## 하위 사이트: 말씀 알림 (`/malsseum/`)
 내가 정한 성경 구절·좋은 글귀·기도제목을 정한 간격(30분~3시간)으로 순서대로 휴대폰 알림(웹 푸시)으로 받는 홈 화면 웹앱. 조용한 시간, 종류별 켜고 끄기, 연결 코드로 여러 기기 함께 쓰기.
 정적 페이지 + Supabase(korea-now 프로젝트의 `mal_*` 표, Edge Function `mal-notify`, pg_cron 5분 주기). 서버 코드: `malsseum/server/`.
+안드로이드 홈 화면 위젯 앱(오늘의 말씀, 하루 한 구절): 소스 `malsseum/android/`(Gradle 없이 `build.sh`로 빌드), 설치 파일 `malsseum/app/malsseum-widget.apk`. 서명 키는 저장소에 두지 않고 Supabase `mal_secret`에 보관.
 
 ## 출처
 법제처(국가법령정보센터·찾기 쉬운 생활법령정보), 국토교통부(실거래가·전자계약), 국세청·행정안전부, 한국부동산원(청약홈), 주택도시보증공사(HUG), 대법원 인터넷등기소 등 공식 자료.
