@@ -174,13 +174,23 @@ STYLE_DAY = ("Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 
              "no on-screen text. Outdoor or ordinary indoor scene: no lanterns, no lamps, no cave, no tunnel in the frame.")
 STYLE_CAVE = ("Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, "
               "soft film grain, no on-screen text. The light source itself is never visible in frame.")
+STYLE_DREAM = ("Dreamlike live-action cinema, 16:9, 1080p, 24fps, very shallow depth of field, soft bloom and haze, almost monochrome white, soft film grain, "
+               "no on-screen text. No lamps or light fixtures visible.")
 def style(s):
-    cave = any(k in s["lighting"].lower() for k in ("headlamp", "distant single light", "soft white glow"))
-    return STYLE_CAVE if cave else STYLE_DAY
+    L = s["lighting"].lower()
+    if "soft white glow" in L: return STYLE_DREAM
+    return STYLE_CAVE if any(k in L for k in ("headlamp", "distant single light")) else STYLE_DAY
 def refline(s):   # Seedance 화면은 첨부 이미지를 프롬프트에서 image 1, image 2로 부른다
     ids = refids(s)
     if not ids: return ""
     return "Reference images: " + "; ".join(f"image {i} is {REF_EN[c]}" for i, c in enumerate(ids, 1)) + ". Keep faces, clothes and props identical to the references. "
+WHO = {"동수":"The man","해인":"The woman","팀장":"The team leader","주민(화면 밖)":"An unseen man in the audience, off-screen,","동수(화면 밖)":"A man's voice from off-screen"}
+def audioline(sid):
+    ds = [(w, ko) for (i, _, _, k, w, ko, _) in SUBS if i == sid and k == "dialogue"]
+    base = " Audio: natural ambient sound only, no music."
+    if not ds: return base + " No speech."
+    said = " Then ".join(f'{WHO.get(w, "A voice")} says in Korean, in a natural quiet voice: "{ko}"' for w, ko in ds)
+    return base + " Dialogue: " + said + " No other speech, no subtitles on screen."
 def tc(x):
     ms = round(x*1000); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000); return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 def main():
@@ -214,6 +224,6 @@ def main():
             g = genlen(s["duration_sec"])
             f.write(f"\n### {s['shot_id']} · 편집 {s['duration_sec']}초 · 생성 {g}초 · {s['shot_type']}\n- 내용: {s['action']}\n- 첨부(이 순서대로 올린다): {', '.join(f'image {i} = {x}' for i, x in enumerate(refs, 1)) if refs else '없음'}\n"
                     + (f"- 대사(한국어 음성): {' / '.join(lines[s['shot_id']])}\n" if s['shot_id'] in lines and 'dialogue' in [k for (i,_,_,k,_,_,_) in SUBS if i==s['shot_id']] else "")
-                    + f"```\n{refline(s)}{style(s)} {s['prompt']} Camera: {s['camera']}. Lighting: {s['lighting']}\n```\n")
+                    + f"```\n{refline(s)}{style(s)} {s['prompt']} Camera: {s['camera']}. Lighting: {s['lighting']}.{audioline(s['shot_id'])}\n```\n")
     print(f"rows={len(S)} total={t}s subs={len(subs)}")
 if __name__ == "__main__": main()
