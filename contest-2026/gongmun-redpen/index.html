@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공문 빨간펜</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#22272b;--sub:#667079;--line:#ddd8cc;--red:#d92b2b;--redbg:#fde8e6;--blue:#1f5fbf;--bluebg:#e6effc;--green:#1f8a55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;line-height:1.55}
+header{background:var(--red);color:#fff;padding:16px}
+header h1{margin:0;font-size:21px}
+header p{margin:4px 0 0;font-size:13px;opacity:.95}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+h2{margin:0 0 8px;font-size:15px}
+textarea,.paper{width:100%;min-height:330px;border:1px solid var(--line);border-radius:8px;padding:12px;font:14.5px/1.75 "Malgun Gothic","맑은 고딕",sans-serif;background:#fff;color:var(--ink)}
+.paper{white-space:pre-wrap;word-break:break-all;overflow:auto}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:#ece8de;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+label.ck{font-size:13px;color:var(--sub);display:flex;gap:5px;align-items:center}
+del{background:var(--redbg);color:var(--red);text-decoration:line-through;text-decoration-thickness:2px;border-radius:3px;padding:0 1px}
+ins{background:#e3f5e9;color:var(--green);text-decoration:none;font-weight:700;border-radius:3px;padding:0 1px}
+mark{background:var(--redbg);color:var(--red);border-bottom:2px wavy var(--red);border-radius:3px}
+del.soft{background:var(--bluebg);color:var(--blue)}
+mark.soft{background:var(--bluebg);color:var(--blue);border-bottom-color:var(--blue)}
+.score{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.score b{font-size:38px;color:var(--red);line-height:1}
+.score span{font-size:13.5px;color:var(--sub)}
+ol.list{margin:0;padding-left:0;list-style:none}
+ol.list li{border-top:1px solid var(--line);padding:9px 0;font-size:13.5px;display:flex;gap:10px}
+.tag{flex:none;align-self:flex-start;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:#fff;background:var(--red)}
+.tag.soft{background:var(--blue)}
+.why{color:var(--sub);font-size:12.5px}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+code{background:#f1eee6;border-radius:4px;padding:0 4px;font-family:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>공문 빨간펜</h1>
+  <p>기안문을 붙여넣으면 날짜·시간·금액 표기, 항목 기호 순서, 붙임·끝 표시를 공문서 작성 기준에 맞춰 빨간펜으로 잡아 줍니다. 인터넷 연결 없이 이 파일 하나로 동작하며, 붙여넣은 내용은 어디에도 전송·저장되지 않습니다.</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>1. 기안문 붙여넣기</h2>
+      <textarea id="src" spellcheck="false" placeholder="제목과 본문을 그대로 붙여넣으세요."></textarea>
+      <div class="row">
+        <button id="run">빨간펜 검사</button>
+        <button class="ghost" id="sample">예시 공문 넣기</button>
+        <label class="ck"><input type="checkbox" id="soft" checked>쉬운 말 권고도 보기</label>
+        <label class="ck"><input type="checkbox" id="end" checked>끝 표시 검사</label>
+      </div>
+    </section>
+    <section class="card">
+      <h2>2. 빨간펜 결과 <span class="why">(빨강 = 고칠 곳, 초록 = 고친 표기, 파랑 = 권고)</span></h2>
+      <div class="paper" id="marked">검사 결과가 여기에 표시됩니다.</div>
+      <div class="row">
+        <button id="copy">고친 글 복사</button>
+        <label class="ck"><input type="checkbox" id="applySoft">권고(쉬운 말)도 함께 반영</label>
+      </div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:16px" id="resCard" hidden>
+    <div class="score"><b id="scoreNum">100</b><span id="scoreMsg"></span></div>
+    <ol class="list" id="list"></ol>
+    <p class="note">근거: 「행정 효율과 협업 촉진에 관한 규정」 및 같은 규정 시행규칙의 공문서 작성 원칙, 행정업무운영 편람. 이 도구는 표기 형식만 검사하며 내용의 옳고 그름은 판단하지 않습니다. 자동으로 고친 결과는 결재 전에 한 번 더 확인하세요.</p>
+  </section>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var last=null;
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function comma(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  function pad(n){return String(n).padStart(2,'0')}
+
+  // 숫자 → 한글 금액 (예: 113560 → 일십일만삼천오백육십)
+  function kor(num){
+    var d='영일이삼사오육칠팔구',u=['','십','백','천'],g=['','만','억','조'],s=String(num),out='',gi=0;
+    if(!/^\d+$/.test(s)||s.length>16)return null;
+    if(+s===0)return '영';
+    while(s.length){
+      var part=s.slice(-4);s=s.slice(0,-4);var t='';
+      for(var i=0;i<part.length;i++){var c=+part[i];if(c)t+=d[c]+u[part.length-1-i]}
+      if(t)out=t+g[gi]+out;gi++;
+    }
+    return out;
+  }
+
+  var RULE={date:'날짜는 숫자로 쓰고 연·월·일 글자 대신 마침표를 찍습니다. 예: 2026. 12. 1.',
+    time:'시간은 24시각제로 쓰고 시·분 글자 대신 쌍점(:)을 씁니다. 예: 15:20',
+    money:'금액은 숫자로 쓰고 괄호 안에 한글로 다시 적습니다. 예: 금113,560원(금일십일만삼천오백육십원)',
+    comma:'숫자는 세 자리마다 쉼표로 끊어 씁니다.',
+    colon:'쌍점(:)은 앞말에 붙이고 뒤는 한 칸 띄웁니다. 예: 일시: 2026. 12. 1.',
+    tilde:'물결표(~)는 앞뒤를 붙여 씁니다. 예: 14:00~16:30',
+    item:'항목 기호는 1. → 가. → 1) → 가) → (1) → (가) → ① → ㉮ 순서로 씁니다.',
+    itemsp:'항목 기호 다음은 한 칸 띄웁니다.',
+    attach:'첨부물은 "붙임" 표시 뒤 두 칸(1자) 띄우고 적습니다.',
+    end:'본문(또는 붙임)이 끝나면 두 칸(1자) 띄우고 "끝." 표시를 합니다.',
+    soft:'어려운 한자어·관행 표현은 쉬운 우리말로 바꿔 쓰기를 권합니다.'};
+
+  var SOFT=[[/(?<![가-힣])금일(?![가-힣]*일)/g,'오늘'],[/(?<![가-힣])익일/g,'다음 날'],[/(?<![가-힣])명일/g,'내일'],[/(?<![가-힣])익월/g,'다음 달'],
+    [/(?<![가-힣])차년도/g,'다음 연도'],[/(?<![가-힣])금년도?/g,'올해'],[/(?<![가-힣])필히/g,'반드시'],[/에\s?의거(하여)?/g,'에 따라'],
+    [/(?<![가-힣])상기(?=\s|와|의)/g,'위'],[/(?<![가-힣])하기(?=\s|와 같이|의)/g,'아래'],[/만전을 기하/g,'빈틈없이 하'],[/(?<![가-힣])당해(?=\s)/g,'해당'],
+    [/(?<![가-힣])기\s?통보한/g,'이미 알린'],[/(?<![가-힣])수범\s?사례/g,'모범 사례'],[/(?<![가-힣])시달/g,'알림'],[/함에 있어/g,'할 때']];
+
+  function check(text,opt){
+    var F=[];
+    function add(s,e,cat,fix,msg,soft){F.push({s:s,e:e,cat:cat,fix:fix,msg:msg||RULE[cat],soft:!!soft})}
+    function each(re,fn){var m;re.lastIndex=0;while((m=re.exec(text))){fn(m);if(m.index===re.lastIndex)re.lastIndex++}}
+    function okDate(mo,d){return mo>=1&&mo<=12&&(d===undefined||(d>=1&&d<=31))}
+
+    // 금액
+    each(/(?<![가-힣])금\s*(\d[\d,]*)\s*원(\s*\(([^)\n]*)\))?/g,function(m){
+      var n=m[1].replace(/,/g,''),k=kor(n);if(!k)return;
+      var fix='금'+comma(n)+'원(금'+k+'원)';
+      if(m[0]!==fix)add(m.index,m.index+m[0].length,'money',fix);
+    });
+    // 날짜
+    each(/(?<!\d)((?:19|20)\d{2})년\s*(\d{1,2})월\s*(\d{1,2})일/g,function(m){
+      if(okDate(+m[2],+m[3]))add(m.index,m.index+m[0].length,'date',m[1]+'. '+(+m[2])+'. '+(+m[3])+'.');
+    });
+    each(/(?<!\d)((?:19|20)\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?!\d)(\s*\.)?/g,function(m){
+      if(!okDate(+m[2],+m[3]))return;
+      var fix=m[1]+'. '+(+m[2])+'. '+(+m[3])+'.';
+      if(m[0]!==fix)add(m.index,m.index+m[0].length,'date',fix);
+    });
+    each(/(?<!\d)((?:19|20)\d{2})년\s*(\d{1,2})월(?!\s*\d{1,2}일)/g,function(m){
+      if(okDate(+m[2]))add(m.index,m.index+m[0].length,'date',m[1]+'. '+(+m[2])+'.');
+    });
+    each(/(?<![\d년]\s?)(?<!\d)(\d{1,2})월\s*(\d{1,2})일/g,function(m){
+      if(okDate(+m[1],+m[2]))add(m.index,m.index+m[0].length,'date',(+m[1])+'. '+(+m[2])+'.');
+    });
+    // 시간
+    each(/(오전|오후)\s*(\d{1,2})시(?:\s*(\d{1,2})분)?/g,function(m){
+      var h=+m[2],mi=+(m[3]||0);if(h>12||mi>59)return;
+      if(m[1]==='오후'&&h<12)h+=12;if(m[1]==='오전'&&h===12)h=0;
+      add(m.index,m.index+m[0].length,'time',pad(h)+':'+pad(mi));
+    });
+    each(/(?<!\d)(\d{1,2})시\s*(\d{1,2})분/g,function(m){
+      if(+m[1]<=24&&+m[2]<=59)add(m.index,m.index+m[0].length,'time',pad(+m[1])+':'+pad(+m[2]));
+    });
+    each(/(?<!\d)(\d{1,2})시(?![가-힣])(?!\s*\d{1,2}분)/g,function(m){
+      if(+m[1]<=24)add(m.index,m.index+m[0].length,'time',pad(+m[1])+':00');
+    });
+    each(/(?<!\d)(\d{1,2})\s+:\s*(\d{2})(?!\d)|(?<!\d)(\d{1,2}):\s+(\d{2})(?!\d)/g,function(m){
+      add(m.index,m.index+m[0].length,'time',pad(+(m[1]||m[3]))+':'+(m[2]||m[4]));
+    });
+    // 숫자 쉼표
+    each(/(?<![\d,.\-])(\d{4,})(?=\s?(?:원|천원|만원|명|건|개|부)(?![가-힣]))/g,function(m){
+      add(m.index,m.index+m[0].length,'comma',comma(m[1]));
+    });
+    // 쌍점
+    each(/([가-힣)])[ \t]+:[ \t]*|([가-힣)]):(?=[^\s\/])/g,function(m){
+      var ch=m[1]||m[2];add(m.index,m.index+m[0].length,'colon',ch+': ');
+    });
+    // 물결표
+    each(/[ \t]+~[ \t]*|~[ \t]+/g,function(m){add(m.index,m.index+m[0].length,'tilde','~')});
+    // 붙임
+    each(/^([ \t]*)(첨부|별첨|붙임)([ \t]*[:：]?[ \t]*)(?=\S)/gm,function(m){
+      if(m[2]!=='붙임'||m[3]!=='  ')add(m.index+m[1].length,m.index+m[0].length,'attach','붙임  ');
+    });
+    // 쉬운 말
+    if(opt.soft)SOFT.forEach(function(p){each(p[0],function(m){
+      add(m.index,m.index+m[0].length,'soft',p[1],'"'+m[0]+'" → "'+p[1]+'" : '+RULE.soft,true)})});
+
+    // 항목 기호 순서
+    var GA='가나다라마바사아자차카타파하',C1='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮',C2='㉮㉯㉰㉱㉲㉳㉴㉵㉶㉷㉸㉹㉺㉻';
+    var LV=[[/^([ \t]*)(\d{1,2})\.(?![ \t]*\d{1,2}\.)(?!\d)/,function(v){return +v},function(n){return n+'.'}],
+      [/^([ \t]*)([가-하])\.(?=\s|\S)/,function(v){return GA.indexOf(v)+1},function(n){return GA[n-1]+'.'}],
+      [/^([ \t]*)(\d{1,2})\)/,function(v){return +v},function(n){return n+')'}],
+      [/^([ \t]*)([가-하])\)/,function(v){return GA.indexOf(v)+1},function(n){return GA[n-1]+')'}],
+      [/^([ \t]*)\((\d{1,2})\)/,function(v){return +v},function(n){return '('+n+')'}],
+      [/^([ \t]*)\(([가-하])\)/,function(v){return GA.indexOf(v)+1},function(n){return '('+GA[n-1]+')'}],
+      [/^([ \t]*)([①-⑮])/,function(v){return C1.indexOf(v)+1},function(n){return C1[n-1]}],
+      [/^([ \t]*)([㉮-㉻])/,function(v){return C2.indexOf(v)+1},function(n){return C2[n-1]}]];
+    var cnt=[0,0,0,0,0,0,0,0],prev=-1,pos=0;
+    text.split('\n').forEach(function(line){
+      for(var L=0;L<LV.length;L++){
+        var m=LV[L][0].exec(line);if(!m)continue;
+        var n=LV[L][1](m[2]);if(n<1)continue;
+        if(L===1&&!/^[ \t]*[가-하]\.(\s|$)/.test(line)&&line.replace(/^[ \t]*/,'').length>2&&/^[ \t]*[가-하]\.[가-힣]/.test(line)===false)continue;
+        var s=pos+m[1].length,e=pos+m[0].length;
+        if(L>prev+1){
+          add(s,e,'item',null,'단계를 건너뛰었습니다. "'+LV[prev+1][2](1)+'" 단계가 먼저 와야 합니다. '+RULE.item);
+        }else{
+          var want=cnt[L]+1;if(L>prev)want=1;
+          if(n!==want)add(s,e,'item',LV[L][2](want)||null,'순서가 맞지 않습니다. 여기는 "'+LV[L][2](want)+'" 차례입니다.');
+          n=want;
+        }
+        cnt[L]=n;for(var k=L+1;k<8;k++)cnt[k]=0;prev=L;
+        var after=line.charAt(m[0].length);
+        if(after&&after!==' '&&after!=='\t')add(e,e,'itemsp',' ');
+        break;
+      }
+      pos+=line.length+1;
+    });
+
+    // 끝 표시
+    if(opt.end){
+      var t=text.replace(/\s+$/,'');
+      if(t){
+        var m=/([ \t]*)끝(\.?)$/.exec(t);
+        if(!m)add(t.length,t.length,'end','  끝.');
+        else{
+          var startLine=t.lastIndexOf('\n',m.index)+1,alone=t.slice(startLine,m.index).trim()==='';
+          if(!m[2]||(!alone&&m[1]!=='  '))add(m.index,t.length,'end',(alone?m[1]:'  ')+'끝.');
+        }
+      }
+    }
+    // 겹침 정리 (먼저 시작·먼저 등록 우선)
+    F.sort(function(a,b){return a.s-b.s||(b.e-b.s)-(a.e-a.s)});
+    var out=[],lastEnd=-1;
+    F.forEach(function(f){if(f.s>=lastEnd||(f.s===f.e&&f.s>=lastEnd)){out.push(f);lastEnd=Math.max(lastEnd,f.e)}});
+    return out;
+  }
+
+  function render(text,F){
+    var h='',p=0;
+    F.forEach(function(f){
+      h+=esc(text.slice(p,f.s));
+      var o=text.slice(f.s,f.e),c=f.soft?' class="soft"':'',t=' title="'+esc(f.msg)+'"';
+      if(f.fix===null||f.fix===undefined)h+='<mark'+c+t+'>'+esc(o)+'</mark>';
+      else h+=(o?'<del'+c+t+'>'+esc(o).replace(/ /g,'·')+'</del>':'')+'<ins'+t+'>'+esc(f.fix).replace(/ /g,o?' ':'·')+'</ins>';
+      p=f.e;
+    });
+    return h+esc(text.slice(p));
+  }
+  function fixed(text,F,withSoft){
+    var r='',p=0;
+    F.forEach(function(f){
+      r+=text.slice(p,f.s);
+      r+=(f.fix!==null&&f.fix!==undefined&&(!f.soft||withSoft))?f.fix:text.slice(f.s,f.e);
+      p=f.e;
+    });
+    return r+text.slice(p);
+  }
+  var NAME={date:'날짜',time:'시간',money:'금액',comma:'숫자',colon:'쌍점',tilde:'물결표',item:'항목 기호',itemsp:'항목 기호',attach:'붙임',end:'끝 표시',soft:'쉬운 말'};
+
+  function run(){
+    var text=$('src').value.replace(/\r\n?/g,'\n');
+    if(!text.trim()){$('marked').textContent='검사할 글을 붙여넣으세요.';$('resCard').hidden=true;last=null;return}
+    var F=check(text,{soft:$('soft').checked,end:$('end').checked});
+    last={text:text,F:F};
+    $('marked').innerHTML=render(text,F);
+    var hard=F.filter(function(f){return !f.soft}).length,soft=F.length-hard;
+    var score=Math.max(0,100-hard*6-soft*2);
+    $('scoreNum').textContent=score+'점';
+    $('scoreMsg').textContent=F.length?('빨간펜 '+hard+'곳, 권고 '+soft+'곳을 찾았습니다. "고친 글 복사"를 누르면 고친 글을 그대로 가져갈 수 있습니다.'):'고칠 곳을 찾지 못했습니다. 표기 형식은 기준에 맞습니다.';
+    $('list').innerHTML=F.map(function(f){
+      var o=text.slice(f.s,f.e),line=text.slice(0,f.s).split('\n').length;
+      var what=(f.fix===null||f.fix===undefined)?'<code>'+esc(o)+'</code>':(o?'<code>'+esc(o)+'</code> → ':'')+'<code>'+esc(f.fix)+'</code>'+(o?'':' 추가');
+      return '<li><span class="tag'+(f.soft?' soft':'')+'">'+NAME[f.cat]+'</span><div>'+line+'번째 줄: '+what+'<div class="why">'+esc(f.msg)+'</div></div></li>';
+    }).join('');
+    $('resCard').hidden=false;
+  }
+
+  $('run').onclick=run;
+  $('soft').onchange=$('end').onchange=function(){if(last)run()};
+  $('sample').onclick=function(){
+    $('src').value='제목: 2026년 하반기 직원 교육 안내\n\n1. 관련 : 교육지원과-1234(2026.11.26)\n2. 위 호와 관련하여 직원 교육을 아래와 같이 실시하오니 필히 참석하여 주시기 바랍니다.\n  가. 일시 : 2026년 12월 9일(수) 오후 2시 ~ 16시 30분\n  나. 장소:3층 대회의실\n  라. 대상: 전 직원 1200명\n    1)준비물: 필기도구\n2. 교육 자료 인쇄비 금 150000원은 익일까지 지급할 예정입니다.\n\n첨부: 교육 일정표 1부. 끝';
+    run();
+  };
+  $('copy').onclick=function(){
+    if(!last){run();if(!last)return}
+    var txt=fixed(last.text,last.F,$('applySoft').checked),btn=$('copy'),old='고친 글 복사';
+    var done=function(){btn.textContent='복사했습니다';setTimeout(function(){btn.textContent=old},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fallback);else fallback();
+    function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+  };
+  window.__redpen={check:check,fixed:fixed,kor:kor};
+})();
+</script>
+</body>
+</html>
