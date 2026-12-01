@@ -13,10 +13,10 @@ CH["D44"] = "Kim Dong-su at 44, lean Korean electrical line worker, bare-headed 
 CH["H07"] = "Kim Hae-in at 7, a small Korean girl with a short black bob, dark navy raincoat and navy rain boots, wearing her father's oversized white hard hat and oversized yellow rubber-coated work gloves"
 RAIN = "grey overcast rain, flat daylight"; LAKE = CAVE + " Still black water mirroring the beams."
 HALL_BG = " Behind her is only a plain wall with a dim projected photo of a dark cave; no audience visible behind her, no banners, no signs, no posters."
-SIL = ("Near-total darkness on a black underground lake; one tiny warm light far across the water gives only a faint rim on two seated silhouettes "
-       "at opposite ends of a small inflatable boat, an old man in a hard hat on the left and a woman on the right, a wide empty space between them. "
-       "They do not face each other; both look down at the water. Arms close to their own bodies; no arms or hands extend into the space between them. "
-       "No faces visible, no hands visible. Full-frame 16:9, no black bars.")
+SIL = ("Exactly the same shot as image 1: same framing, same boat, same two black silhouettes, same single warm light far behind them between the two figures, same darkness. "
+       "Medium-wide static shot in almost total darkness on a black underground lake. An old man in a cap on the left and a woman with her hair tied back on the right sit at opposite ends "
+       "of a small inflatable boat as pure black silhouettes with only a thin rim of light on their heads and shoulders. Their arms stay folded in against their own bodies; "
+       "nothing extends into the gap between them. No faces visible, no hands visible. Full-frame 16:9, no black bars.")
 S = []
 def _add(s, scene, dur):
     s = copy.deepcopy(s); s["scene_id"] = scene; s["duration_sec"] = dur
@@ -112,10 +112,12 @@ new("S9",5,"close-up","D64","'넌 그 뒤로 일 년을 말을 안 했다.'","st
 take("S8-13","S9",3)
 # S10 어둠 52
 take("S9-01","S10",3); take("S9-02","S10",3); take("S9-03","S10",3); take("S9-04","S10",8)
-for dur, act in ((5,"해인: '왜 말 안 했어요. 이십 년을.'"),(7,"동수: '네가 다시 입을 뗀 날… 그걸로 됐다 싶었다.'"),
-                 (8,"해인: '그날, 뒷문에 계신 거 봤어요.' / '보고도… 모른다고 했어요.'"),(6,"동수: '내가 안 갔어야 했다.' 해인: '아니요.' 실루엣 하나가 조금 기운다")):
+for dur, act, mv in ((5,"해인: '왜 말 안 했어요. 이십 년을.'","The woman lifts her head slightly toward him as she speaks; the man stays still."),
+                 (7,"동수: '네가 다시 입을 뗀 날… 그걸로 됐다 싶었다.'","The man speaks slowly with his head bowed; the woman does not move."),
+                 (8,"해인: '그날, 뒷문에 계신 거 봤어요.' / '보고도… 모른다고 했어요.'","The woman speaks with her head lowered, a long pause between her two sentences; the man does not move."),
+                 (6,"동수: '내가 안 갔어야 했다.' 해인: '아니요.' 실루엣 하나가 조금 기운다","The man speaks with his head bowed; the woman answers with one word; then her silhouette leans a little toward him and the shot ends before they touch.")):
     new("S10",dur,"silhouette wide","H34;D64",act,"static wide, same frame for all four","distant single light, rim only","대사, 물방울",
-        f"Static wide shot. {SIL} Both figures almost completely still.","LOC_LAKE;SIL_FRAME","C20",tries=6)
+        f"{SIL} {mv}","LOC_LAKE;SIL_FRAME","C20",tries=6)
 take("S9-09","S10",6, continuity_id="LOC_LAKE;HANDS", lighting="one headlamp off-screen left, warm orange light on the hands only; background pure darkness", prompt="Close shot of exactly two hands on the rubber edge of a small boat. The very first second is pure black with nothing visible. Then a headlamp clicks on off-screen to the left; the lamp itself is never in frame, no lantern or light fixture visible; its warm orange light falls only on the hands. The old man's hand lies flat on the boat edge, underneath: large, weathered and deeply wrinkled, coming from a faded navy work jacket sleeve on the right. One single woman's hand rests on top of it, covering it: smaller and slender with smooth skin, coming from a dark green field jacket sleeve on the left. Only one hand from each person; no third hand. The hands stay completely still. Background is pure darkness with only a faint glint on black water; no lights in the distance, no visible cave walls.")
 take("S9-10","S10",3)
 # S11 지상 30
@@ -161,10 +163,10 @@ SUBS = [
  ("S11-09",0.3,2.5,"dialogue","해인","아빠. 밥 먹고 가요.","Dad. Stay for dinner."),
 ]
 REF = {"CH_D44":"02b_dongsu_44_face_only.jpg","CH_D61":"03_dongsu_61_suit.jpg","CH_D64":"01_dongsu_64.jpg","CH_H31":"05_haein_hall_vest.jpg","CH_H34":"04_haein_now_green.jpg","CH_H07":"07_haein_age7.jpg","LOC_FIELD":"13_loc_field_2005.jpg","CH_LEAD":"06_leader.jpg",
-       "PR_GLOVE_NEW":"10_glove_new_right.jpg","PR_GLOVE_LEFT":"11_glove_dusty_left.jpg","PR_GLOVE_AGED":"12_glove_crusted_right.jpg","PR_HELMET":"08_helmet_headlamp.jpg","PR_LAMP":"08_helmet_headlamp.jpg"}
+       "PR_GLOVE_NEW":"10_glove_new_right.jpg","PR_GLOVE_LEFT":"11_glove_dusty_left.jpg","PR_GLOVE_AGED":"12_glove_crusted_right.jpg","PR_HELMET":"08_helmet_headlamp.jpg","PR_LAMP":"08_helmet_headlamp.jpg","SIL_FRAME":"14_silhouette_frame.jpg"}
 REF_EN = {"CH_D44":"the man at 44 (bare-headed, no gloves)","CH_D61":"the man at 61 in a suit jacket","CH_D64":"the old man at 64","CH_H31":"the woman in the grey vest","CH_H34":"the woman in the green field jacket",
           "CH_H07":"the 7-year-old girl","LOC_FIELD":"the 2005 field (use it only for the place: black stone walls, wooden utility pole, bare wet muddy ground)","CH_LEAD":"the team leader with glasses","PR_GLOVE_NEW":"the new bright yellow work glove","PR_GLOVE_LEFT":"the dusty faded left glove",
-          "PR_GLOVE_AGED":"the mineral-crusted right glove","PR_HELMET":"the old white hard hat","PR_LAMP":"the hard hat with headlamp"}
+          "PR_GLOVE_AGED":"the mineral-crusted right glove","PR_HELMET":"the old white hard hat","PR_LAMP":"the hard hat with headlamp","SIL_FRAME":"the approved silhouette shot"}
 def refids(s):
     ids = [c for c in s["continuity_id"].split(";") if c in REF]
     if "CH_H07" in ids: ids = [c for c in ids if c not in ("PR_GLOVE_NEW", "PR_HELMET")]   # 아이 시트에 장갑·안전모 포함
@@ -185,7 +187,8 @@ def style(s):
 def refline(s):   # Seedance 화면은 첨부 이미지를 프롬프트에서 image 1, image 2로 부른다
     ids = refids(s)
     if not ids: return ""
-    return "Reference images: " + "; ".join(f"image {i} is {REF_EN[c]}" for i, c in enumerate(ids, 1)) + ". Keep faces, clothes and props identical to the references. "
+    keep = "Match it exactly. " if ids == ["SIL_FRAME"] else "Keep faces, clothes and props identical to the references. "
+    return "Reference images: " + "; ".join(f"image {i} is {REF_EN[c]}" for i, c in enumerate(ids, 1)) + ". " + keep
 WHO = {"동수":"The man","해인":"The woman","팀장":"The team leader","주민(화면 밖)":"An unseen man in the audience, off-screen,","동수(화면 밖)":"A man's voice from off-screen"}
 def audioline(sid):
     ds = [(w, ko) for (i, _, _, k, w, ko, _) in SUBS if i == sid and k == "dialogue"]
