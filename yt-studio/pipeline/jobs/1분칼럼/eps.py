@@ -267,3 +267,32 @@ EPS += [
     "prompt": "a wide field of ripe golden wheat at sunrise under a clear sky, a path leading through it"},
    OUTRO]},
 ]
+
+
+# ── 11/30 김재원 아나운서 편 4차 (16:9) — 방송 원본 음성 그대로 ──
+EPS += [
+ {"key": "1130", "cover_scene": 3, "audio": str(HERE / "1130_voice.m4a"), "start": 0.0, "end": 0, "speaker": "김재원 아나운서",
+  "rows": ["[사가일터선교 1분 칼럼]", "들러리의 자리도", "*사명의 자리*입니다"], "hand": "\"누군가를 빛나게 하고, 누군가를 세우는 자리\"", "title_pt": 100,
+  "scenes": [
+   {"lines": ["[사가일터선교 1분 칼럼] 들러리의 자리도 사명의 자리입니다", "FEBC 1분 칼럼, 사랑글로벌아카데미와 함께합니다."],
+    "prompt": "a classic broadcast studio microphone on a wooden desk in warm morning light, soft bokeh, radio station, still life"},
+   {"lines": ["안녕하십니까, 아나운서 김재원입니다.", "저는 방송 일을 하는 사람입니다만", "아직도 박수 받는 것이 어색합니다."],
+    "prompt": "an empty theater auditorium with rows of red velvet seats facing a softly lit empty stage, warm light"},
+   {"lines": ["박수가 제 것이 아니라고 생각하기 때문입니다.", "저는 그저 들러리일 뿐입니다."],
+    "prompt": "a single spotlight on an empty stage center, seen from the dark wings beside a heavy curtain, theater backstage"},
+   {"lines": ["출연자의 이야기를 잘 끌어내고", "그 이야기가 시청자에게 가닿도록", "돕는 역할을 맡았을 뿐입니다."],
+    "prompt": "a talk show set with two empty armchairs and a small table with two glasses of water under warm studio lights, a host microphone in the foreground"},
+   {"lines": ["주인공은 제가 아닙니다.", "그러니 그 박수는 제 것이 아니겠지요."],
+    "prompt": "a television camera in the foreground pointed at a brightly lit empty guest chair, the host side left in soft shadow, studio"},
+   {"lines": ["저는 그 자리를 은혜의 자리로 받아들였을 뿐입니다."],
+    "prompt": "soft golden morning light falling across an empty chair and a desk in a quiet studio, dust in the light beams, peaceful"},
+   {"lines": ["저는 그 은혜를 함께 받고", "오히려 박수를 보내는 사람입니다."],
+    "prompt": "a bouquet of flowers lying on the edge of an empty stage with warm footlights, seen from the audience, theater"},
+   {"lines": ["여러분의 일터도 다르지 않을 겁니다.", "모두가 주인공일 수는 없습니다."],
+    "prompt": "a bright open-plan office in the morning with many identical desks, one in soft focus, wide shot, no one in the room"},
+   {"lines": ["누군가를 빛나게 하고 누군가를 세우는 그 자리도", "하나님이 맡기신 사명의 자리입니다."],
+    "prompt": "a tall stage lighting rig with warm lamps glowing in the dark above a stage, seen from below, the lights that make others shine"},
+   {"lines": ["오늘 여러분이 선 그 자리가", "누군가를 세우는 들러리의 자리라면", "그 또한 하나님이 기뻐하시는 일터입니다."],
+    "prompt": "a young tree held up by wooden support stakes in a sunlit garden at sunrise, dew on the leaves"},
+   OUTRO]},
+]
