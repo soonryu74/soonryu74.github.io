@@ -397,7 +397,7 @@ Reference images: image 1 is the old man at 64. Keep faces, clothes and props id
 Reference images: image 1 is the woman in the green field jacket. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere. Medium shot, Kim Hae-in, 27, Korean woman cave surveyor, black hair tied back in a low ponytail, dark green field jacket, wearing a white hard hat with a small headlamp, calm guarded expression brightens for the first time and photographs the crevice with a small camera. Camera: static medium. Lighting: Lit only by two warm orange headlamps; pitch-black lava tube beyond the beams; wet basalt, white carbonate deposits catching the light; no ambient fill.. Audio: natural ambient sound only, no music. No speech.
 ```
 
-### S9-05 · 편집 5초 · 생성 6초 · close-up
+### S9-05 · 편집 6초 · 생성 8초 · close-up
 - 내용: 해인 대사
 - 첨부(이 순서대로 올린다): image 1 = 04_haein_now_green.jpg
 - 대사(한국어 음성): 해인: 이거… 아버지 거죠? 이거면 이름 넣을 수 있어요.

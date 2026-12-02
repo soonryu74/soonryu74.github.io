@@ -23,7 +23,7 @@ chk("Seedance 프롬프트에 글자 생성 지시 없음", not [r["shot_id"] fo
 chk("AI 샷 편집 길이 2~15초", all(2 <= r["duration_sec"] <= 15 for r in ai))
 
 # 장면 길이 = 시나리오 목표
-target = dict(S1=14, S2=30, S3=28, S4=18, S5=38, S6=18, S7=28, S8=34, S9=66, S10=49, S11=30, S12=16)
+target = dict(S1=14, S2=30, S3=28, S4=18, S5=38, S6=18, S7=28, S8=34, S9=67, S10=49, S11=30, S12=16)
 sc = {}
 for r in rows: sc[r["scene_id"]] = sc.get(r["scene_id"], 0) + r["duration_sec"]
 bad = {k: (sc.get(k), v) for k, v in target.items() if sc.get(k) != v}

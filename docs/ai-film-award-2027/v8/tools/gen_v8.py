@@ -96,7 +96,7 @@ new("S9",5,"wide","-","랜턴 빛이 검은 바위를 훑다가 노란색에 멈
     "Inside a completely black lava tube cave, the only light is one narrow warm orange headlamp beam, a small moving circle; no ambient light, no cool or green tones. The beam starts on bare wet black rock, drifts slowly to the right, catches a patch of dull yellow and stops on it: a single old rubber-coated work glove lying in a rock crevice, clearly empty, flat and collapsed, faded ochre yellow, more than half covered by a hard white mineral crust.","LOC_CREVICE;PR_GLOVE_AGED","C16",tries=8)
 take("S8-02","S9",3, prompt="Macro shot, a single old right work glove lying flat and collapsed in a rock crevice, clearly empty, dull faded ochre yellow, a hard white mineral crust like limescale fusing it to the black rock, beige knit cuff frayed; lit only by one warm orange headlamp beam.")
 take("S8-03","S9",4); take("S8-04","S9",3)
-take("S8-05","S9",5); take("S8-06","S9",3); take("S8-07","S9",2)
+take("S8-05","S9",6); take("S8-06","S9",3); take("S8-07","S9",2)
 new("S9",5,"close-up","D64","'그건 내 손에서 빠진 게 아니다.'","very slow push-in",CAVE,"대사",
     f"Close-up, {CH['D64']} eyes fixed on the crevice, says one slow heavy sentence.","CH_D64","C30",tries=6)
 new("S9",4,"flashback wide","H07","2005년: 아빠 안전모와 큰 장갑을 낀 일곱 살 해인이 도시락 보자기를 들고 걸어온다","static wide",RAIN,"빗소리, 아이 발소리",
