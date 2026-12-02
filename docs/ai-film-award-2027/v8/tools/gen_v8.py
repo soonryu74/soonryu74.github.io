@@ -152,7 +152,7 @@ SUBS = [
  ("S7-06",0.4,3.4,"dialogue","해인","…여기, 꿈에서 본 것 같아요.","...I think I've seen this place.\nIn a dream."),
  ("S8-04",0.8,3.2,"dialogue","동수","눈이… 없는 건가?","It has... no eyes?"),
  ("S8-05",0.5,3.8,"dialogue","해인","여기선 다른 걸로 길을 찾겠죠.","Down here, it must find its way\nby something else."),
- ("S9-05",0.2,4.6,"dialogue","해인","아버지 거죠? 이거면 이름 넣을 수 있어요.","It's yours, isn't it?\nWith this, I can put your name in."),
+ ("S9-05",0.2,5.0,"dialogue","해인","이거… 아버지 거죠? 이거면 이름 넣을 수 있어요.","This... it's yours, isn't it?\nWith this, I can put your name in."),
  ("S9-06",0.5,1.8,"dialogue","동수","넣지 마라.","Don't."),
  ("S9-08",0.5,4.0,"dialogue","동수","그건 내 손에서 빠진 게 아니다.","That didn't come off my hand."),
  ("S9-15",0.3,3.4,"dialogue","동수","찾은 건 너다. 일곱 살짜리가.","You found it.\nA seven-year-old."),
@@ -197,11 +197,12 @@ def refline(s):   # Seedance 화면은 첨부 이미지를 프롬프트에서 im
     keep = "Match it exactly. " if ids == ["SIL_FRAME"] else "Keep faces, clothes and props identical to the references. "
     return "Reference images: " + "; ".join(f"image {i} is {REF_EN[c]}" for i, c in enumerate(ids, 1)) + ". " + keep
 WHO = {"동수":"The man","해인":"The woman","팀장":"The team leader","주민(화면 밖)":"An unseen older village man in the audience, off-screen, bitter and accusing,","동수(화면 밖)":"A man's voice from off-screen"}
+SAY = {"이거… 아버지 거죠? 이거면 이름 넣을 수 있어요.": "이거… 아버지 꺼죠? 이거면 이름 넣을 수 있어요."}   # 자막은 맞춤법대로, 음성은 소리 나는 대로
 def audioline(sid):
     ds = [(w, ko) for (i, _, _, k, w, ko, _) in SUBS if i == sid and k == "dialogue"]
     base = " Audio: natural ambient sound only, no music."
     if not ds: return base + " No speech."
-    said = " Then ".join(f'{WHO.get(w, "A voice")} says in Korean, in a natural quiet voice: "{ko}"' for w, ko in ds)
+    said = " Then ".join(f'{WHO.get(w, "A voice")} says in Korean, in a natural quiet voice: "{SAY.get(ko, ko)}"' for w, ko in ds)
     return base + " Dialogue: " + said + " No other speech, no subtitles on screen."
 def tc(x):
     ms = round(x*1000); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000); return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"

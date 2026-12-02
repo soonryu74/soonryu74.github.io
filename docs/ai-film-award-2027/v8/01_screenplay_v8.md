@@ -126,8 +126,8 @@
 
 동수는 얼어붙는다. 해인은 처음으로 환해진다. 사진을 찍는다.
 
-해인: “아버지 거죠? 이거면 이름 넣을 수 있어요.”
-*"It's yours, isn't it? With this, I can put your name in."*
+해인: “이거… 아버지 거죠? 이거면 이름 넣을 수 있어요.” (발음은 “꺼죠”)
+*"This... it's yours, isn't it? With this, I can put your name in."*
 
 동수: “넣지 마라.”
 *"Don't."*
