@@ -149,8 +149,8 @@
 동수: “찾은 건 너다. 일곱 살짜리가.”
 *"You found it. A seven-year-old."*
 
-동수: “넌 그 뒤로 일 년을 말을 안 했다. 욕은 내가 먹으면 됐다.”
-*"After that, you didn't speak for a year. Better they blame me."*
+동수: “넌 그 뒤로 일 년을 말을 안 했다. 욕은 내가 먹으면 된다.”
+*"After that, you didn't speak for a year. I can take the blame."*
 
 손에 든 카메라가 천천히 내려간다.
 

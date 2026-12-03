@@ -479,11 +479,11 @@ Reference images: image 1 is the old man at 64. Keep faces, clothes and props id
 ```
 
 ### S9-16 · 편집 7초 · 생성 8초 · close-up
-- 내용: '넌 그 뒤로 일 년을 말을 안 했다. 욕은 내가 먹으면 됐다.'
+- 내용: '넌 그 뒤로 일 년을 말을 안 했다. 욕은 내가 먹으면 된다.'
 - 첨부(이 순서대로 올린다): image 1 = 01_dongsu_64.jpg
-- 대사(한국어 음성): 동수: 넌 그 뒤로 일 년을 말을 안 했다. / 동수: 욕은 내가 먹으면 됐다.
+- 대사(한국어 음성): 동수: 넌 그 뒤로 일 년을 말을 안 했다. / 동수: 욕은 내가 먹으면 된다.
 ```
-Reference images: image 1 is the old man at 64. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere. Close-up, Kim Dong-su at 64, grey cropped hair, weathered face, faded navy work jacket, wearing an old yellowed white hard hat with a small headlamp, avoids eye contact voice almost gone, says two slow short sentences with a pause between them, eyes wet. Camera: static close-up. Lighting: lit only by the warm orange headlamps on their hard hats; pitch-black cave beyond the beams; no ambient fill. Audio: natural ambient sound only, no music. Dialogue: The man says in Korean, in a natural quiet voice: "넌 그 뒤로 일 년을 말을 안 했다." Then The man says in Korean, in a natural quiet voice: "욕은 내가 먹으면 됐다." No other speech, no subtitles on screen.
+Reference images: image 1 is the old man at 64. Keep faces, clothes and props identical to the references. Naturalistic live-action cinema, restrained emotion, 16:9, 1080p, 24fps, shallow depth of field, near-black cave interior with warm orange headlamp light, soft film grain, no on-screen text. The only lights are the small headlamps worn on the characters' hard hats: no lanterns, no lamp stands, no other light fixtures anywhere. Close-up, Kim Dong-su at 64, grey cropped hair, weathered face, faded navy work jacket, wearing an old yellowed white hard hat with a small headlamp, avoids eye contact voice almost gone, says two slow short sentences with a pause between them, eyes wet. Camera: static close-up. Lighting: lit only by the warm orange headlamps on their hard hats; pitch-black cave beyond the beams; no ambient fill. Audio: natural ambient sound only, no music. Dialogue: The man says in Korean, in a natural quiet voice: "넌 그 뒤로 일 년을 말을 안 했다." Then The man says in Korean, in a natural quiet voice: "욕은 내가 먹으면 된다." No other speech, no subtitles on screen.
 ```
 
 ### S9-17 · 편집 3초 · 생성 4초 · close

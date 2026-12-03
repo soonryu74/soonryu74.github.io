@@ -113,7 +113,7 @@ new("S9",4,"close","H34","해인이 자기 오른손을 내려다본다","close 
     f"Close shot, a woman's bare right hand slowly opening in warm headlamp light, tilt up to the face of {CH['H34']}, stunned.","CH_H34","C30",tries=6)
 new("S9",4,"close-up","D64","'찾은 건 너다. 일곱 살짜리가.'","static close-up",CAVE,"대사",
     f"Close-up, {CH['D64']} finally looking straight at his daughter, says two short quiet sentences.","CH_D64","C30",tries=6)
-new("S9",7,"close-up","D64","'넌 그 뒤로 일 년을 말을 안 했다. 욕은 내가 먹으면 됐다.'","static close-up",CAVE,"대사",
+new("S9",7,"close-up","D64","'넌 그 뒤로 일 년을 말을 안 했다. 욕은 내가 먹으면 된다.'","static close-up",CAVE,"대사",
     f"Close-up, {CH['D64']} voice almost gone, says two slow short sentences with a pause between them, eyes wet.","CH_D64","C33",tries=6)
 take("S8-13","S9",3)
 # S10 어둠 52
@@ -157,7 +157,7 @@ SUBS = [
  ("S9-08",0.5,4.0,"dialogue","동수","그건 내 손에서 빠진 게 아니다.","That didn't come off my hand."),
  ("S9-15",0.3,3.4,"dialogue","동수","찾은 건 너다. 일곱 살짜리가.","You found it.\nA seven-year-old."),
  ("S9-16",0.4,3.4,"dialogue","동수","넌 그 뒤로 일 년을 말을 안 했다.","After that, you didn't speak\nfor a year."),
- ("S9-16",4.3,2.3,"dialogue","동수","욕은 내가 먹으면 됐다.","Better they blame me."),
+ ("S9-16",4.3,2.3,"dialogue","동수","욕은 내가 먹으면 된다.","I can take the blame."),
  ("S10-05",1.0,3.4,"dialogue","해인","왜 말 안 했어요. 이십 년을.","Why didn't you tell me?\nFor twenty years."),
  ("S10-06",1.0,5.2,"dialogue","동수","네가 다시 입을 뗀 날… 그걸로 됐다 싶었다.","The day you spoke again...\nI thought, that's enough."),
  ("S10-07",0.8,2.8,"dialogue","해인","그날, 뒷문에 계신 거 봤어요.","That day, I saw you at the back door."),
