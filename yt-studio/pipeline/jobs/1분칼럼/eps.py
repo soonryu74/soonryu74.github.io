@@ -301,8 +301,7 @@ EPS += [
 # ── 12/7 김재원 아나운서 편 5차 (16:9) — 방송 원본 음성 그대로. 표지는 짙은 초록 단색 톤(이전 편에 안 쓴 색) ──
 EPS += [
  {"key": "1207", "cover_scene": 5, "audio": str(HERE / "1207_voice.m4a"), "start": 0.0, "end": 0, "speaker": "김재원 아나운서",
-  "rows": ["[사가일터선교 1분 칼럼]", "달란트는 내가 빛나기 위한", "*도구*가 아닙니다"],
-  "flat": {"color": "#7B1E3C", "emoji": "🎁", "lines": ["달란트는 나를 빛내는", "도구가 아닙니다"], "series": "FEBC 극동방송 × SaGA  ·  1분 칼럼", "sec": 5.0}, "hand": "\"선한 청지기 같이 서로 봉사하라, 베드로전서 4:10\"", "title_pt": 100,
+  "rows": ["[사가일터선교 1분 칼럼]", "달란트는 내가 빛나기 위한", "*도구*가 아닙니다"], "hand": "\"선한 청지기 같이 서로 봉사하라, 베드로전서 4:10\"", "title_pt": 100,
   "scenes": [
    {"lines": ["[사가일터선교 1분 칼럼] 달란트는 누군가를 세우라고 주신 선물", "FEBC 1분 칼럼, 사랑글로벌아카데미와 함께합니다."],
     "prompt": "a classic broadcast studio microphone on a wooden desk in warm morning light, soft bokeh, radio station, still life"},
