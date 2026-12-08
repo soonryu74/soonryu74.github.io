@@ -296,3 +296,34 @@ EPS += [
     "prompt": "a young tree held up by wooden support stakes in a sunlit garden at sunrise, dew on the leaves"},
    OUTRO]},
 ]
+
+
+# ── 12/7 김재원 아나운서 편 5차 (16:9) — 방송 원본 음성 그대로. 표지는 짙은 초록 단색 톤(이전 편에 안 쓴 색) ──
+EPS += [
+ {"key": "1207", "cover_scene": 5, "audio": str(HERE / "1207_voice.m4a"), "start": 0.0, "end": 0, "speaker": "김재원 아나운서",
+  "rows": ["[사가일터선교 1분 칼럼]", "달란트는 내가 빛나기 위한", "*도구*가 아닙니다"], "hand": "\"선한 청지기 같이 서로 봉사하라, 베드로전서 4:10\"", "title_pt": 100,
+  "scenes": [
+   {"lines": ["[사가일터선교 1분 칼럼] 달란트는 누군가를 세우라고 주신 선물", "FEBC 1분 칼럼, 사랑글로벌아카데미와 함께합니다."],
+    "prompt": "a classic broadcast studio microphone on a wooden desk in warm morning light, soft bokeh, radio station, still life"},
+   {"lines": ["안녕하십니까, 아나운서 김재원입니다.", "여러분은 하나님께서 내게 주신 달란트를", "어디에 쓰고 계십니까?"],
+    "prompt": "a small wooden box with a few old gold coins on a desk by a window, soft morning light, still life"},
+   {"lines": ["말을 잘하는 사람도 있고,", "사람을 잘 돕는 사람도 있고,"],
+    "prompt": "a lectern with a microphone in an empty seminar room and two cups of tea on a side table, warm daylight"},
+   {"lines": ["조용히 맡은 일을 끝까지 해내는 사람도 있습니다."],
+    "prompt": "a single desk lamp lit over neatly finished paperwork in a quiet office at night, everything else dark, still life"},
+   {"lines": ["달란트는 내가 빛나기 위한 도구는 아닙니다."],
+    "prompt": "an unlit ornate golden trophy standing in shadow on a shelf while soft light falls on plain working tools beside it"},
+   {"lines": ["하나님께서 맡기신 사람을 섬기고", "오늘의 자리에서 충성하라고 주신 선물입니다."],
+    "prompt": "a simple gift box tied with a ribbon on a wooden desk, the whole image in a deep emerald green monochrome palette, dark green background, green tones only, soft light, still life"},
+   {"lines": ["성경은 말씀합니다.", "각각 은사를 받은 대로", "선한 청지기 같이 서로 봉사하라."],
+    "prompt": "an old leather bible lying open on a plain wooden table with a ribbon marker, soft daylight"},
+   {"lines": ["오늘의 책상, 회의실, 현장,", "그리고 내가 건네는 작은 친절도"],
+    "prompt": "a tidy office desk in the foreground, a glass meeting room behind it and a construction site visible through the window, morning light, no people"},
+   {"lines": ["하나님께서 맡기신 달란트의 자리입니다."],
+    "prompt": "a cup of warm coffee left with a small handwritten-looking blank note card on a colleague's desk, soft morning light, kindness, still life, no text"},
+   {"lines": ["사람에게는 진심으로, 하나님께는 전심으로,", "사역에는 중심으로,"],
+    "prompt": "three candles of different heights burning steadily in a row on a wooden table, dark warm background, still life"},
+   {"lines": ["오늘 그 달란트로 누군가를 세우는 것,", "그것이 청지기의 삶입니다."],
+    "prompt": "a young tree held up by wooden support stakes in a sunlit garden at sunrise, dew on the leaves"},
+   OUTRO]},
+]
