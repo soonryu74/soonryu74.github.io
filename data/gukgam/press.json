@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-11",
- "updated_at": "2026-12-11 11:11",
+ "updated_at": "2026-12-11 19:42",
  "window": "14d",
  "note": "구글 뉴스 검색 기반 최근 기사. 언론 보도 기준이며 의원실 보도자료 원문이 아님. track='국정감사'·'대정부질문'은 위원 이름·기관명에 '국정감사'를 붙여 검색해 제목에 국감이 들어간 기사. track='소관사업'은 제목에 국감이 없어도 국감 재료가 되는 소관 사업·통계 기사를 주제별로 따로 모은 것으로, 같은 보도자료 받아쓰기가 쌓이지 않게 주제당 5건·21일까지만 남긴다. health=false는 제목에 국감은 있으나 보건복지와 닿는 낱말·기관·위원이 없는 기사(다른 상임위·국감 일반)로, 버리지 않고 뒤로 미룬다. 기관·위원·주제 분류는 모두 제목 키워드 자동.",
  "count": 1386,
@@ -13,6 +13,58 @@
    "score": 0,
    "track": "소관사업",
    "topic": "의료인력",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-11",
+   "health": true
+  },
+  {
+   "title": "독감 입원환자 급증하는데...고령층 260만명·어린이 150만명 백신 미접종",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GV2N5YjB6Z1JUN3R2cENZaF9qVm5Scmd1LXhMb091NDlxajhkWXc1Tzg0aHpUTHRrRHdpMjJBVFJLZkdvUVktR0RXNUxGN2NVOXR0QUprRFd5clJtT3FhX0JOT0dBM3Zf?oc=5",
+   "date": "2026-12-11",
+   "source": "경인매일",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "예방접종",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-11",
+   "health": true
+  },
+  {
+   "title": "독감 예방접종 지금 맞아도 될까? 65세 이상 무료접종 대상과 접종 기간 확인하세요",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1hWlRBbVpKRlBQWXFZQkZaMUt5dGhQcGE5TExIbjhvR1pGdjhkQ2xvS0JNTmNPQUtRemZyM3RrbUw5ZmdQTXJUUVdXUDh3OE4zQ1lMSzJyWVUwbHFBWTkzRGNYWjdDZzN3T0JpcTh1SjRGQ1lNOV90YmNlQXc?oc=5",
+   "date": "2026-12-11",
+   "source": "진해신문",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "예방접종",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-11",
+   "health": true
+  },
+  {
+   "title": "방문요양·간호 한 기관에서…통합재가기관 201곳→457곳",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1RSGtsdkg4TnllRXZZRzItYjE0UzdUTmdkUUFQVWk0SGczanRFTmhKdV9UVWgzZmFSM196WWVjbWhSNkN6N3c4ZHd1VUVIenFHSnhRdzJpTWJIQU5qSTBPMjJIUER2Y0lWMmJGZV9R?oc=5",
+   "date": "2026-12-11",
+   "source": "간호사신문",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "돌봄·요양",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-11",
+   "health": true
+  },
+  {
+   "title": "‘통합돌봄’ 사전 접수 시작…퇴원환자 지원 확대",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE91OE4ySmhiVFpFUll4a2o0YWZoSUtqb0FYRDlKSWpzMlc4NzFSQ25IelY0NEJ5eHY3b1FPVVhneThvZ0NSdUdIdDdETVprTEhjRWVzekMzZ0trZ1JfNjlOVHlUSWlkc00?oc=5",
+   "date": "2026-12-11",
+   "source": "전남타임스",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "돌봄·요양",
    "agencies": [],
    "members": [],
    "first_seen": "2026-12-11",
@@ -149,32 +201,6 @@
    "health": true
   },
   {
-   "title": "130만 돌봄 수요 폭발… 지금 요양산업에 '투자'해야 하는 이유",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8yZVJDUmh4S2tNaW5oVEt6eVNiTEh2TnB0NnF0NTU2Q0ZucTN5M2RfMkppSjJiaFFTTjJPMWhjYTZXbVppakc4dG8xalcxOU5SbWtRRQ?oc=5",
-   "date": "2026-12-10",
-   "source": "매일경제",
-   "score": 0,
-   "track": "소관사업",
-   "topic": "돌봄·요양",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-12-10",
-   "health": true
-  },
-  {
-   "title": "5년간 방문간호기관 없었던 시군구 30곳...통합돌봄 지역 격차 우려",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBGS0czSlVmQTRFSDhzbXJkbmJlbjJoQnEtYm9jOWRENkNsc2h3VzR4a2pzTkVkUDgzVTNpc1hSeTg2d1EtR0VrYl9OZzdMTDZLQVNxaUJKZGtkUzlFY3pYUEFjUUtUVFFiMkE?oc=5",
-   "date": "2026-12-10",
-   "source": "의학신문",
-   "score": 0,
-   "track": "소관사업",
-   "topic": "돌봄·요양",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-12-10",
-   "health": true
-  },
-  {
    "title": "식약처, 의료제품 허가·마약류 오남용 점검 인력 10명 증원",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1nZldlXzMzTWlmOUlTXzE2bU9NZ21YRkowelNfcmtoaVdNQ0ZlV0psZmhENEtoczVnWC1TRUFFb1BFaUJKX1dKekFydkZlWXhPSS1CbUhtQnpQNVRsN2lDMVJXX3hDbFlncTdtSzZsQjBXQdIBdkFVX3lxTE5lR040Q3B2ZWFNME9PUnpWRkVSXzJiMGh2WlhONFpCNVRPM29ZT2FPUnBhcmNubGVhNlByQlhDZU5aQzc5MXdfWmh0cWZNQzJwYlU5cU12b2xtUUp5X0VxQ1dSY2E4eEhsM3NOZkRaZnEzSWdMVmc?oc=5",
    "date": "2026-12-10",
@@ -187,6 +213,32 @@
    ],
    "members": [],
    "first_seen": "2026-12-10",
+   "health": true
+  },
+  {
+   "title": "조류인플루엔자 인체감염증 국내 유입 대비 제주공항 검역 현장 점검(11.27.금)",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBwOGZ3d3dPVElkVDJDUlJpak8zZnFBYzVZZVlLTDd1VTZjNlIzcDBjSU0wWDV6SC00VXAwRmp4bVVJZVlxMUVlVTd0UHU1dnYyTWo3cmRxMFhNWlppTXlweTh3?oc=5",
+   "date": "2026-12-10",
+   "source": "서울Pn",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "검역·해외유입",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-11",
+   "health": true
+  },
+  {
+   "title": "정부 내년 건보 국고지원율 또 어겨…'청년 국민연금료 지원'도 감액",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5abnBCMGROTmR2akpDRTdSUkVxWlUxMmpLVFpNeUEtUFd4dmJ6UjRuNTBhU0FiOHl6TEo3VTlkd1U1aVRwTzlvcWFvRWZyemF3eDJZNDN30gFQQVVfeXFMTVB3Ri1kMnc5Q3lhRUVLM1JVUVY2bEROQzQzVlJ1UGFzSkNJRUxxMXoxYUpFRFFIbjBVdFl3WmZycXRpMWg5STBxMWZYZmVhVE0?oc=5",
+   "date": "2026-12-10",
+   "source": "더팩트",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "건강보험",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-11",
    "health": true
   },
   {
@@ -219,7 +271,7 @@
   },
   {
    "title": "국립보건연구원, 2027년 질병관리 R&D에 1,900억 원 투입",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5EV01HbVRTRll3MGpqdVhjZEV1SG5qVUlUbXpQRDRhZkxYNUQ2eENEX3JVN1VWX1hYeko5X1IydHV3RVEzd2E1T1pYbkM0a2tvYmIweEczOW9TNE1uNkdNekxOdEk0eXhKcXNvM1Z4XzQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1ObkVObTFEWHNPYzlkMmNIRXFtSlVDUW9GbkFmSG1HS19kMjE0SXlFaTEwbnA0MFNNSmdiWEtHaWxHX1N5NVdKbHFocjFfMnNlS0dUakN4ZC1lTmJMVkVmRUtndEhJdFVHTE9pZmthaXJXa3NGaDM1OXJ3?oc=5",
    "date": "2026-12-09",
    "source": "https://www.medicalworldnews.co.kr/",
    "score": 0,
@@ -287,7 +339,7 @@
   },
   {
    "title": "(라이프)작년 정점의 2배 넘은 독감 입원환자…예방접종 서둘러야",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwQzFIbnk1bTJDdC12WnBRajFkWFlZaXZyRERlaVFmYXl2Q0dGd3FmUkplcnFMWXUzY3h5VWptZTRHNzBvTnBkN3pLY1JYelVMeUM5dXpjOEJXc0tpWHpMcVd4M3oyejNSR2M3c283WFXSAXBBVV95cUxQMEMxSG55NW0yQ3QtdlpwUWoxZFhZWWl2ckREZWlRZmF5dkNHRndxZlJKZXJxTFl1M2N4eVVqbWU0Rzcwb05wZDd6S2NSWHpVTHlDOXV6YzhCV3NLaVh6THFXeDN6MnozUkdjN3NvN1hV?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nY3BUNzNBSzUzZHRqSnBWMUhiX2UyRG5WRXpsYlJOTF9Nd3NSXzNhck5hM2MwdzdFNXppWnQ3b1dIRXNBU2JoMXBXN1Y4YXlOV3puRC00X3pFenJLalJOYVQwaFpKSVFBLWY3ONIBcEFVX3lxTFAwQzFIbnk1bTJDdC12WnBRajFkWFlZaXZyRERlaVFmYXl2Q0dGd3FmUkplcnFMWXUzY3h5VWptZTRHNzBvTnBkN3pLY1JYelVMeUM5dXpjOEJXc0tpWHpMcVd4M3oyejNSR2M3c283WFU?oc=5",
    "date": "2026-12-08",
    "source": "전기신문",
    "score": 0,
@@ -345,33 +397,7 @@
    "title": "2027년 국가예방접종 예산 7,530억 확정! 어떻게 바뀔까?",
    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5lUUs2S2V0Z2QtUWJQSVVOdDZicWtNT2N6Q3E3akpjVTV6RVdINXExTlJuT2tLR2MweDV0X1kydFhhcEJZYmcwM09zcUZndjd0TGlGTmNFbHl5RFd5NGV6Vnc0ZzQ?oc=5",
    "date": "2026-12-08",
-   "source": "정책브리핑",
-   "score": 0,
-   "track": "소관사업",
-   "topic": "예방접종",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-12-09",
-   "health": true
-  },
-  {
-   "title": "국민 84% \"백신이 가장 효과적\"…하지만 신종 감염병 땐 10명 중 6명 '접종 주저'",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAyN0labWdObHlzN1ZKTUpNSEdjbHlaMTg3MXdnMjZoTjlfZU04NnpsaFFEMGg5ckRGclRUdUN6c1VDNDZWV09oenR0X0o4VFB2bEVmdWR3c0FaREJrYjg1Mw?oc=5",
-   "date": "2026-12-08",
-   "source": "KBC광주방송",
-   "score": 0,
-   "track": "소관사업",
-   "topic": "예방접종",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-12-09",
-   "health": true
-  },
-  {
-   "title": "AI로 백신 설계부터 임상까지…‘한국형 팬데믹 대비 엔진’ 80억 투입",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9VaW1IS1NraFZ5ZW1sRnVqdUllbk95M2IxWVpaWllsbDM1WFF3aEc2ZkFoaDNXN2U4NE96MDljRDNhSEFDUlMtNXRzWWF1MFNrR296d2NpYzhRZEJVUVlvYTJlS2k5aWFTUU9JSFJxZ3A?oc=5",
-   "date": "2026-12-08",
-   "source": "https://www.medicalworldnews.co.kr/",
+   "source": "대한민국 정책브리핑",
    "score": 0,
    "track": "소관사업",
    "topic": "예방접종",
@@ -395,7 +421,7 @@
   },
   {
    "title": "'국비 70%' 호남권 감염병전문병원 개원 장비 확보",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9DV0VTTWp1bnNZeHhDM2V3OUd5a0ZYektCRFJBcGFPUnhhdTZtQWx5LTZsa05FTjlIRGFtOFRyeFdWX3VXV19yUWM0N0VwMVNDZ1luZU9yR1dHajJNQUx6dFhSTUhhYVpGRHZPSU5zWFYyMXJMdXUyTdIBeEFVX3lxTE9DV0VTTWp1bnNZeHhDM2V3OUd5a0ZYektCRFJBcGFPUnhhdTZtQWx5LTZsa05FTjlIRGFtOFRyeFdWX3VXV19yUWM0N0VwMVNDZ1luZU9yR1dHajJNQUx6dFhSTUhhYVpGRHZPSU5zWFYyMXJMdXUyTQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1PV1RyOHFmX094blk0R3hTS0tQTnVkSHlIWWZQZDI4MXNpSjVwNGpPOFBlZm52T2NLNzNxOTVnUnhTTk5HaExsdzBnMWpzakVEeEdRZ05HQUJQalhOZUNaZdIBeEFVX3lxTE9DV0VTTWp1bnNZeHhDM2V3OUd5a0ZYektCRFJBcGFPUnhhdTZtQWx5LTZsa05FTjlIRGFtOFRyeFdWX3VXV19yUWM0N0VwMVNDZ1luZU9yR1dHajJNQUx6dFhSTUhhYVpGRHZPSU5zWFYyMXJMdXUyTQ?oc=5",
    "date": "2026-12-08",
    "source": "뉴시스",
    "score": 0,
@@ -1236,21 +1262,6 @@
    "health": true
   },
   {
-   "title": "질병관리청, 조류인플루엔자 인체감염 유입 대비 제주공항 검역 점검",
-   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE01bVJlQXFYcXRHUWlJUFdQc0FwcTI5ME5QaHFvaGJxcDM3S0NPcGJES0twVG9fbHV3a0IwZ2k3UHJESjNuUHU1cQ?oc=5",
-   "date": "2026-11-29",
-   "source": "코리안투데이",
-   "score": 1,
-   "track": "소관사업",
-   "topic": "검역·해외유입",
-   "agencies": [
-    "질병관리청"
-   ],
-   "members": [],
-   "first_seen": "2026-12-01",
-   "health": true
-  },
-  {
    "title": "한지아 “국민연금 정치 발사대 삼았나”…김성주 “임기 마치길 원해” [2026 국감]",
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE4zRm1OWm5seldBdzh2OVFWSk93N002Tk5lVHJZcnd5aElVajhnUkJlRDI2eUp4V0o4SkpiUmo4b3d3VG5mRTlISVVtSmpidV9UZ2RlRnBKUDA1NlEtV0FpRzJKQQ?oc=5",
    "date": "2026-11-28",
@@ -1406,19 +1417,6 @@
    "agencies": [
     "보건복지부"
    ],
-   "members": [],
-   "first_seen": "2026-11-25",
-   "health": true
-  },
-  {
-   "title": "“국민 건강보험료 지켜야”… 건보노조, 의협 앞 특사경 도입 촉구 집회",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAzT2N0NGpwOHE0RXFQeER2ckNRX2xKM0dNQTQ0ZWlDQUtPMFVpRDVIcUpPTFBLRnNjclFEeTJLS2pMa1lrMTdNMmZRNnlScDlCMjV0aHlpaV9BYU9tbkRzNU1sQVQ?oc=5",
-   "date": "2026-11-24",
-   "source": "서울경제TV",
-   "score": 0,
-   "track": "소관사업",
-   "topic": "건강보험",
-   "agencies": [],
    "members": [],
    "first_seen": "2026-11-25",
    "health": true
