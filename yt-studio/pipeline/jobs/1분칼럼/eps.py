@@ -5,6 +5,9 @@ HERE = Path(__file__).resolve().parent
 def f(tag): return str(HERE / f"{tag[2:6] if tag.startswith('26') else tag}_voice.m4a")
 OUTRO = {"lines": ["FEBC 1분 칼럼,", "100만 일터선교사 양성을 꿈꾸는 SaGA 일터선교 글로벌 네트워크 아카데미와 함께했습니다."],
          "prompt": "a city skyline at early sunrise seen from a quiet hill, soft golden morning, calm and hopeful"}
+# 가로 자막은 두 줄까지만 보이므로, 긴 마무리 멘트는 네 줄로 나눈 OUTRO4 를 쓴다 (자막.srt 도 네 줄)
+OUTRO4 = {"lines": ["FEBC 1분 칼럼,", "100만 일터선교사 양성을 꿈꾸는", "SaGA 일터선교 글로벌 네트워크", "아카데미와 함께했습니다."],
+          "prompt": OUTRO["prompt"]}
 EPS = [
  {"key": "0824", "cover_scene": 1, "audio": f("260824"), "start": 0.0, "end": 0, "speaker": "오정현 총장",
   "rows": ["일은 저주다?", "아닙니다"], "hand": "\"에덴에서부터 있었던 축복\"",
@@ -356,5 +359,5 @@ EPS += [
     "prompt": "a small bouquet of flowers tied with a ribbon lying on a desk, the whole image in a deep violet purple monochrome palette, dark purple background, purple tones only, soft light, still life"},
    {"lines": ["그 한마디가 당신의 일터를 다르게 만듭니다."],
     "prompt": "a bright welcoming office at sunrise with flowers on several desks and warm light flooding in, no people, no screens, no logos"},
-   OUTRO]},
+   OUTRO4]},
 ]
