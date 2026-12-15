@@ -351,7 +351,7 @@ EPS += [
    {"lines": ["하나님께서 맡기신 말의 자리입니다."],
     "prompt": "soft golden morning light falling across an empty chair and a desk in a quiet office, dust in the light beams, peaceful"},
    {"lines": ["오늘 누군가를 무너뜨리는 말 대신", "사람을 살리는 말 한마디를 선택하십시오."],
-    "prompt": "a fork in a quiet garden path at sunrise, one side dry and thorny, the other lined with blooming flowers, wide shot"},
+    "prompt": "a quiet garden footpath that splits into two separate paths at sunrise, the left path dry with bare thorny bushes, the right path lined with blooming flowers, wide landscape shot, no objects on the path, no cutlery"},
    {"lines": ["당신의 말은 하나님이 주신 말꽃,", "타인을 향한 선물입니다."],
     "prompt": "a small bouquet of flowers tied with a ribbon lying on a desk, the whole image in a deep violet purple monochrome palette, dark purple background, purple tones only, soft light, still life"},
    {"lines": ["그 한마디가 당신의 일터를 다르게 만듭니다."],
