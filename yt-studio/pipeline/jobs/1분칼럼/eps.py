@@ -327,3 +327,34 @@ EPS += [
     "prompt": "a young tree held up by wooden support stakes in a sunlit garden at sunrise, dew on the leaves"},
    OUTRO]},
 ]
+
+
+# ── 12/14 김재원 아나운서 편 6차 (16:9) — 방송 원본 음성 그대로. 표지는 짙은 보라 톤(이전 편에 안 쓴 색) ──
+EPS += [
+ {"key": "1214", "cover_scene": 9, "audio": str(HERE / "1214_voice.m4a"), "start": 0.0, "end": 0, "speaker": "김재원 아나운서",
+  "rows": ["[사가일터선교 1분 칼럼]", "사람을 살리는", "*말 한마디*를 선택하십시오"], "hand": "\"덕을 세우는 선한 말, 에베소서 4:29\"", "title_pt": 100,
+  "scenes": [
+   {"lines": ["[사가일터선교 1분 칼럼] 사람을 살리는 말 한마디", "FEBC 1분 칼럼, 사랑글로벌아카데미와 함께합니다."],
+    "prompt": "a classic broadcast studio microphone on a wooden desk in warm morning light, soft bokeh, radio station, still life"},
+   {"lines": ["안녕하십니까, 아나운서 김재원입니다.", "오늘 일터에서 나는", "어떤 말을 가장 많이 하고 있습니까?"],
+    "prompt": "an empty office meeting table with several chairs and a speakerphone in the center, morning light through blinds, no people, no screens, no logos"},
+   {"lines": ["재촉하는 말입니까? 비교하는 말입니까?", "아니면 사람을 세우는 말입니까?"],
+    "prompt": "a wall clock and an hourglass on an office shelf beside a row of identical trophies, cool daylight, still life, no text"},
+   {"lines": ["말은 단순한 소리가 아닙니다."],
+    "prompt": "a vintage microphone in front of a softly glowing sound wave on a studio monitor, dark warm room, no logos"},
+   {"lines": ["마음을 움직이고 관계를 세우고", "지친 사람을 다시 일으킵니다."],
+    "prompt": "a wilted potted plant on a windowsill being revived, fresh green shoots rising toward warm sunlight, water drops, close-up"},
+   {"lines": ["성경은 말씀합니다.", "덕을 세우는 선한 말을 하여", "듣는 자들에게 은혜를 끼치게 하라."],
+    "prompt": "an old leather bible lying open on a plain wooden table with a ribbon marker, soft daylight"},
+   {"lines": ["회의실의 한마디, 전화 한 통,", "출근길의 짧은 인사도"],
+    "prompt": "a classic desk telephone on a tidy office desk with a glass meeting room behind it and a morning street seen through the window, no people, no screens, no logos"},
+   {"lines": ["하나님께서 맡기신 말의 자리입니다."],
+    "prompt": "soft golden morning light falling across an empty chair and a desk in a quiet office, dust in the light beams, peaceful"},
+   {"lines": ["오늘 누군가를 무너뜨리는 말 대신", "사람을 살리는 말 한마디를 선택하십시오."],
+    "prompt": "a fork in a quiet garden path at sunrise, one side dry and thorny, the other lined with blooming flowers, wide shot"},
+   {"lines": ["당신의 말은 하나님이 주신 말꽃,", "타인을 향한 선물입니다."],
+    "prompt": "a small bouquet of flowers tied with a ribbon lying on a desk, the whole image in a deep violet purple monochrome palette, dark purple background, purple tones only, soft light, still life"},
+   {"lines": ["그 한마디가 당신의 일터를 다르게 만듭니다."],
+    "prompt": "a bright welcoming office at sunrise with flowers on several desks and warm light flooding in, no people, no screens, no logos"},
+   OUTRO]},
+]
