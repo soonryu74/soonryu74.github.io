@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-17",
- "updated_at": "2026-12-17 04:36",
+ "updated_at": "2026-12-17 10:42",
  "window": "14d",
  "note": "구글 뉴스 검색 기반 최근 기사. 언론 보도 기준이며 의원실 보도자료 원문이 아님. track='국정감사'·'대정부질문'은 위원 이름·기관명에 '국정감사'를 붙여 검색해 제목에 국감이 들어간 기사. track='소관사업'은 제목에 국감이 없어도 국감 재료가 되는 소관 사업·통계 기사를 주제별로 따로 모은 것으로, 같은 보도자료 받아쓰기가 쌓이지 않게 주제당 5건·21일까지만 남긴다. health=false는 제목에 국감은 있으나 보건복지와 닿는 낱말·기관·위원이 없는 기사(다른 상임위·국감 일반)로, 버리지 않고 뒤로 미룬다. 기관·위원·주제 분류는 모두 제목 키워드 자동.",
- "count": 885,
+ "count": 887,
  "items": [
   {
    "title": "\" 2026년도 국정감사 우수의원 3관왕 선정!, 김교흥 의원\"",
@@ -18,6 +18,47 @@
    ],
    "first_seen": "2026-12-17",
    "health": true
+  },
+  {
+   "title": "이만희 의원, 영천·청도 주요 사업 국비 1426억원 확정",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE03dVRjdjNMaDNZOWQ3NjRRVV9JdXJBcU9wMU5MZlFKNjBLVEtPc0cyN0FNbWh1UXVxamNlb253RHdCSldONmJYUHNOREFDYkRIel9qb0ppb2FST3VDYm1za0szZm9ISi1rMGfSAW5BVV95cUxNdzB2aTFEcWZRaG1jV2pKRWhZY1RoV1BMZ08zX2VVampOWl9XUzduU25MWlBkVWQyRkcxYWpoN0FxYzBaYkE1UmhQcTE4c1R4c0VtV0xBWklQZmc2eVNOMmo5RU5Ga05QMVZwTDBpZw?oc=5",
+   "date": "2026-12-17",
+   "source": "세이프투데이",
+   "score": 2,
+   "track": "",
+   "agencies": [],
+   "members": [
+    "이만희"
+   ],
+   "first_seen": "2026-12-17",
+   "health": true
+  },
+  {
+   "title": "조배숙 의원, 연세사랑병원장 등 5명 고발…대리수술 건보 청구 의혹",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBOWDlMMlMzeWxTSkdWTlhweG9kX1RIazV4VU9Ddk5TZE9tcS1Xd3g1UjBkcVYzNjV4aEU2cjdCMkU3ZzdFRi00MERZYVUzY3VuVk9pNExMLThORGZJODRPTmNuMU1xMTFPZTNUOXEtVWQ?oc=5",
+   "date": "2026-12-17",
+   "source": "신아일보",
+   "score": 2,
+   "track": "",
+   "agencies": [],
+   "members": [
+    "조배숙"
+   ],
+   "first_seen": "2026-12-17",
+   "health": true
+  },
+  {
+   "title": "아이 낳으라는데…지금 태어난 아이들, 서른 살 되면 보험료만 소득의 19%?",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1KVkxTQ3V0SFRnQ1kyeE5OZ3c0MHgxSzJWRVRMNFUyc2lLaERXSTlwQU9iclF3WVVQMWFRTWFDa25RcElnSzFNU2o1bG5Ya3l1b1RDaDRxaUNpVm9tRjhfSmtVQ0g?oc=5",
+   "date": "2026-12-17",
+   "source": "용인신문",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "건강보험",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-17",
+   "health": false
   },
   {
    "title": "국회의 ‘쇼츠 대장’, 바로 이 의원이었다 [2026 쇼츠 국감 대해부]",
@@ -919,7 +960,7 @@
   },
   {
    "title": "국감 후 바이탈케어 도입병원 조사…에이아이트릭스 반박",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tc2MySHp2dXhva3pLV1pRRFRRZ0NzcERqM0x4cEJhMmM5c1h2OXhBaXc1TnQ5MHVCb3RuQ2xOUjRoNTktTGRZOHJqb2tfTFR5a05Dam9fTF93dVJpWnA4Qy1IRzhNQlVWYUd6djVGTWc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA3RVZvakxtSFJ3MVhXT1dIc1NpRFZMU29NOXFtQ1dSOTRIdElSa1U1SHJVcHhRQnhyYkl0amR6MjZUVFdGdl9ycW8zcmIxZWg1M1h6Qy03SFh4RWRybXFhZG95Q0V4ZkhQU2pRajN1Wm1CUQ?oc=5",
    "date": "2026-12-10",
    "source": "메디칼타임즈",
    "score": 2,
@@ -1101,19 +1142,6 @@
    "score": 0,
    "track": "소관사업",
    "topic": "연구·R&D",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-12-09",
-   "health": true
-  },
-  {
-   "title": "가입 우대 종료·보험금 감액…달라지는 생보사 건강보험",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1fdExKQWpJRHpubm01aGRJU1BJYjViUW1GcWRqRmc3YW91TXFfTk84RS1ab0h6a3ZSdkhENEItZFFFU1g1bVUwSVFrZGpLbnd2TW96d1dlbFFCTFZfenVLZ0I1NmN6a1d3a1JR?oc=5",
-   "date": "2026-12-08",
-   "source": "대한데일리",
-   "score": 0,
-   "track": "소관사업",
-   "topic": "건강보험",
    "agencies": [],
    "members": [],
    "first_seen": "2026-12-09",
