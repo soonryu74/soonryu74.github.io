@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abraham Kuyper Hall · Let Christ be King!</title>
+<meta name="description" content="사랑의교회 아브라함 카이퍼홀 이야기 · The Story of the Abraham Kuyper Hall, SaRang Church, Seoul">
+<meta property="og:title" content="Let Christ be King! · Abraham Kuyper Hall">
+<meta property="og:description" content="The Story of the Abraham Kuyper Hall · SaRang Church, Seoul">
+<meta property="og:image" content="https://soonryu74.github.io/kuyper/kuyper.jpg">
+<meta name="theme-color" content="#16100b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#16100b; --card:#241a12; --line:#5a4526; --gold:#d9b46a; --gold2:#f1d48e; --text:#efe4cf; --dim:#b9a684; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--bg); color:var(--text); }
+  body { font-family:"Noto Sans KR", system-ui, sans-serif; min-height:100vh;
+         background: radial-gradient(120% 60% at 50% 0%, #2a1e13 0%, var(--bg) 60%); }
+  main { max-width:460px; margin:0 auto; padding:34px 22px calc(28px + env(safe-area-inset-bottom)); text-align:center; }
+  .eyebrow { font-family:Cinzel, serif; letter-spacing:.32em; font-size:12.5px; color:var(--gold); margin:0 0 22px; }
+  .portrait { width:128px; height:128px; border-radius:50%; margin:0 auto 22px; padding:4px;
+              background:linear-gradient(160deg,#f1d48e,#8a6424 55%,#e3c27a); box-shadow:0 8px 30px rgba(0,0,0,.45); }
+  .portrait img { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; border:2px solid var(--bg); }
+  h1 { font-family:Cinzel, serif; font-weight:800; font-size:clamp(28px, 8.6vw, 38px); line-height:1.12; margin:0;
+       background:linear-gradient(180deg,#fff3c4 0%,#f1cf7a 40%,#c8962e 75%,#f6e2a0 100%);
+       -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { font-family:"Noto Serif KR", serif; font-size:17px; color:var(--text); margin:12px 0 0; min-height:1.4em; }
+  .rule { display:flex; align-items:center; justify-content:center; gap:12px; margin:24px auto 20px; color:var(--gold); }
+  .rule::before, .rule::after { content:""; height:1px; width:96px; background:linear-gradient(90deg,transparent,var(--gold)); }
+  .rule::after { background:linear-gradient(90deg,var(--gold),transparent); }
+  .rule span { width:7px; height:7px; background:var(--gold); transform:rotate(45deg); }
+  .hint { font-size:15px; color:var(--text); margin:0; }
+  .hint2 { font-size:13.5px; color:var(--dim); margin:4px 0 18px; }
+  .langs { display:flex; flex-direction:column; gap:11px; }
+  .lang { all:unset; cursor:pointer; display:flex; align-items:center; gap:12px; padding:17px 18px; border-radius:14px;
+          background:var(--card); border:1px solid #3a2b1c; text-align:left; transition:transform .12s, background .2s; }
+  .lang:active { transform:scale(.985); }
+  .lang:focus-visible { outline:2px solid var(--gold2); outline-offset:2px; }
+  .lang .name { font-weight:700; font-size:20px; color:var(--text); flex:1; }
+  .lang .meta { font-size:12.5px; color:var(--dim); }
+  .lang .play { width:30px; height:30px; border-radius:50%; background:var(--gold); display:grid; place-items:center; flex:none; }
+  .lang .play::after { content:""; margin-left:3px; border-left:10px solid #241a12; border-top:6.5px solid transparent; border-bottom:6.5px solid transparent; }
+  .lang.mine { background:linear-gradient(180deg,#6b5126,#4e3a1c); border-color:var(--gold); }
+  .lang.mine .meta { color:#f3e3bd; }
+  .logos { display:flex; align-items:center; justify-content:center; gap:22px; margin:34px 0 8px; opacity:.9; }
+  .logos img { height:30px; width:auto; }
+  .logos img.saga { height:17px; }
+  .foot { font-family:Cinzel, serif; font-size:11px; letter-spacing:.22em; color:#8f7b58; margin:10px 0 0; }
+  /* player */
+  .player { position:fixed; inset:0; background:rgba(8,6,4,.96); display:none; flex-direction:column; align-items:center; justify-content:center; z-index:10; padding:16px; }
+  .player.open { display:flex; }
+  .frame { width:100%; max-width:960px; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+  .frame iframe { width:100%; height:100%; border:0; display:block; }
+  .ptitle { font-family:Cinzel, serif; color:var(--gold); letter-spacing:.18em; font-size:13px; margin:0 0 14px; }
+  .pbar { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
+  .pbtn { all:unset; cursor:pointer; padding:11px 18px; border-radius:999px; border:1px solid var(--line); color:var(--text); font-size:14px; }
+  .pbtn.gold { background:var(--gold); color:#241a12; border-color:var(--gold); font-weight:700; }
+  .soon { color:var(--dim); font-size:15px; height:100%; display:grid; place-items:center; padding:10px; }
+  @media (orientation:landscape) and (max-height:520px) { .ptitle, .pbar { display:none; } .frame { max-height:92vh; width:auto; height:92vh; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">ABRAHAM KUYPER HALL</p>
+  <div class="portrait"><img src="kuyper.jpg" alt="Abraham Kuyper (1837–1920)"></div>
+  <h1>Let Christ<br>be King!</h1>
+  <p class="sub" id="sub">그리스도가 왕이 되게 하라</p>
+  <div class="rule"><span></span></div>
+  <p class="hint" id="hint">언어를 누르면 바로 영상이 재생돼요</p>
+  <p class="hint2" id="hint2">Tap your language to watch the film</p>
+  <div class="langs" id="langs"></div>
+  <div class="logos">
+    <img src="church_gold.png" alt="사랑의교회 SaRang Church">
+    <img src="saga_gold.png" class="saga" alt="SaGA">
+  </div>
+  <p class="foot">SARANG CHURCH · SEOUL</p>
+</main>
+
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video">
+  <p class="ptitle" id="ptitle"></p>
+  <div class="frame" id="frame"></div>
+  <div class="pbar">
+    <button class="pbtn" id="close">✕ <span id="closeTxt">닫기</span></button>
+    <a class="pbtn gold" id="ext" target="_blank" rel="noopener"></a>
+  </div>
+</div>
+
+<script>
+// 구글 드라이브 영상 파일 ID (공유: 링크가 있는 모든 사용자 · 뷰어)
+// 예) https://drive.google.com/file/d/【여기가 ID】/view
+const VIDEOS = {
+  ko: "",
+  en: "",
+  nl: "",
+  zh: "",
+  ja: ""
+};
+
+const L = {
+  ko: { name:"한국어",     dur:"4:43", mine:"휴대폰 언어",   sub:"그리스도가 왕이 되게 하라",   hint:"언어를 누르면 바로 영상이 재생돼요",  close:"닫기",   ext:"드라이브에서 열기", soon:"영상을 준비하고 있어요." },
+  en: { name:"English",    dur:"5:36", mine:"Your language", sub:"The Story of the Abraham Kuyper Hall", hint:"Tap your language to watch the film", close:"Close", ext:"Open in Google Drive", soon:"The film will be available soon." },
+  nl: { name:"Nederlands", dur:"5:11", mine:"Uw taal",       sub:"Het verhaal van de Abraham Kuyper-hal", hint:"Tik op uw taal om de film te bekijken", close:"Sluiten", ext:"Openen in Google Drive", soon:"De film is binnenkort beschikbaar." },
+  zh: { name:"中文",       dur:"5:09", mine:"手机语言",       sub:"愿基督作王！",                hint:"点击语言即可观看影片",              close:"关闭",   ext:"在 Google 云端硬盘中打开", soon:"影片即将上线。" },
+  ja: { name:"日本語",     dur:"5:35", mine:"端末の言語",     sub:"キリストを王とせよ！",          hint:"言語をタップすると映像が再生されます",  close:"閉じる", ext:"Google ドライブで開く", soon:"映像は近日公開予定です。" }
+};
+const ORDER = ["ko","en","nl","zh","ja"];
+
+function detect() {
+  const list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "ko"]);
+  for (const raw of list) {
+    const c = String(raw).toLowerCase().slice(0,2);
+    if (L[c]) return c;
+  }
+  return "en";
+}
+const mine = detect();
+document.documentElement.lang = mine;
+document.getElementById("sub").textContent = L[mine].sub;
+document.getElementById("hint").textContent = L[mine].hint;
+document.getElementById("hint2").textContent = mine === "en" ? "언어를 누르면 바로 영상이 재생돼요" : "Tap your language to watch the film";
+
+const box = document.getElementById("langs");
+[mine, ...ORDER.filter(c => c !== mine)].forEach(c => {
+  const b = document.createElement("button");
+  b.className = "lang" + (c === mine ? " mine" : "");
+  b.setAttribute("lang", c);
+  b.innerHTML = `<span class="name">${L[c].name}</span><span class="meta">${c === mine ? L[c].mine + " · " : ""}${L[c].dur}</span><span class="play" aria-hidden="true"></span>`;
+  b.addEventListener("click", () => openPlayer(c));
+  box.appendChild(b);
+});
+
+const player = document.getElementById("player"), frame = document.getElementById("frame");
+function openPlayer(c) {
+  const id = VIDEOS[c];
+  document.getElementById("ptitle").textContent = "LET CHRIST BE KING! · " + L[c].name;
+  document.getElementById("closeTxt").textContent = L[c].close;
+  const ext = document.getElementById("ext");
+  if (id) {
+    frame.innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${L[c].name}"></iframe>`;
+    ext.href = `https://drive.google.com/file/d/${id}/view`; ext.textContent = L[c].ext; ext.style.display = "";
+  } else {
+    frame.innerHTML = `<div class="soon">${L[c].soon}</div>`; ext.style.display = "none";
+  }
+  player.classList.add("open");
+  history.pushState({p:1}, "");
+}
+function closePlayer() { player.classList.remove("open"); frame.innerHTML = ""; }
+document.getElementById("close").addEventListener("click", () => { if (history.state && history.state.p) history.back(); else closePlayer(); });
+window.addEventListener("popstate", closePlayer);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && player.classList.contains("open")) history.back(); });
+</script>
+</body>
+</html>
