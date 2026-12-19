@@ -52,7 +52,7 @@
   .player { position:fixed; inset:0; background:rgba(8,6,4,.96); display:none; flex-direction:column; align-items:center; justify-content:center; z-index:10; padding:16px; }
   .player.open { display:flex; }
   .frame { width:100%; max-width:960px; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
-  .frame iframe { width:100%; height:100%; border:0; display:block; }
+  .frame iframe, .frame video { width:100%; height:100%; border:0; display:block; background:#000; }
   .ptitle { font-family:Cinzel, serif; color:var(--gold); letter-spacing:.18em; font-size:13px; margin:0 0 14px; }
   .pbar { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:center; }
   .pbtn { all:unset; cursor:pointer; padding:11px 18px; border-radius:999px; border:1px solid var(--line); color:var(--text); font-size:14px; }
@@ -88,22 +88,22 @@
 </div>
 
 <script>
-// 구글 드라이브 영상 파일 ID (공유: 링크가 있는 모든 사용자 · 뷰어)
-// 예) https://drive.google.com/file/d/【여기가 ID】/view
-const VIDEOS = {
-  ko: "",
-  en: "",
-  nl: "",
-  zh: "",
-  ja: ""
+// 영상: 페이지와 같은 곳의 video/<언어>.mp4 (720p) 를 바로 재생
+// 고화질 원본: 구글 드라이브 파일 ID (공유: 링크가 있는 모든 사용자)
+const DRIVE = {
+  ko: "1925OjoALjnMNsW8FbEms-Z2lHdrzctD_",
+  en: "1Xp8xFSL33ZO7GJAoI5ib7RVTbLTTARg4",
+  nl: "1S_eb1btvkhij33Rcyg9dMhdoSgeeIq4u",
+  zh: "139scFWi391CkHynjmUH0U8bPjXw8CiUB",
+  ja: "1LOW7pRYh4ciohBqZN0NoYwJaPXXfahuT"
 };
 
 const L = {
-  ko: { name:"한국어",     dur:"4:43", mine:"휴대폰 언어",   sub:"그리스도가 왕이 되게 하라",   hint:"언어를 누르면 바로 영상이 재생돼요",  close:"닫기",   ext:"드라이브에서 열기", soon:"영상을 준비하고 있어요." },
-  en: { name:"English",    dur:"5:36", mine:"Your language", sub:"The Story of the Abraham Kuyper Hall", hint:"Tap your language to watch the film", close:"Close", ext:"Open in Google Drive", soon:"The film will be available soon." },
-  nl: { name:"Nederlands", dur:"5:11", mine:"Uw taal",       sub:"Het verhaal van de Abraham Kuyper-hal", hint:"Tik op uw taal om de film te bekijken", close:"Sluiten", ext:"Openen in Google Drive", soon:"De film is binnenkort beschikbaar." },
-  zh: { name:"中文",       dur:"5:09", mine:"手机语言",       sub:"愿基督作王！",                hint:"点击语言即可观看影片",              close:"关闭",   ext:"在 Google 云端硬盘中打开", soon:"影片即将上线。" },
-  ja: { name:"日本語",     dur:"5:35", mine:"端末の言語",     sub:"キリストを王とせよ！",          hint:"言語をタップすると映像が再生されます",  close:"閉じる", ext:"Google ドライブで開く", soon:"映像は近日公開予定です。" }
+  ko: { name:"한국어",     dur:"4:43", mine:"휴대폰 언어",   sub:"그리스도가 왕이 되게 하라",   hint:"언어를 누르면 바로 영상이 재생돼요",  close:"닫기",   ext:"고화질로 보기", soon:"영상을 준비하고 있어요." },
+  en: { name:"English",    dur:"5:36", mine:"Your language", sub:"The Story of the Abraham Kuyper Hall", hint:"Tap your language to watch the film", close:"Close", ext:"Watch in HD", soon:"The film will be available soon." },
+  nl: { name:"Nederlands", dur:"5:11", mine:"Uw taal",       sub:"Het verhaal van de Abraham Kuyper-hal", hint:"Tik op uw taal om de film te bekijken", close:"Sluiten", ext:"Bekijken in HD", soon:"De film is binnenkort beschikbaar." },
+  zh: { name:"中文",       dur:"5:09", mine:"手机语言",       sub:"愿基督作王！",                hint:"点击语言即可观看影片",              close:"关闭",   ext:"观看高清版", soon:"影片即将上线。" },
+  ja: { name:"日本語",     dur:"5:35", mine:"端末の言語",     sub:"キリストを王とせよ！",          hint:"言語をタップすると映像が再生されます",  close:"閉じる", ext:"高画質で見る", soon:"映像は近日公開予定です。" }
 };
 const ORDER = ["ko","en","nl","zh","ja"];
 
@@ -133,20 +133,17 @@ const box = document.getElementById("langs");
 
 const player = document.getElementById("player"), frame = document.getElementById("frame");
 function openPlayer(c) {
-  const id = VIDEOS[c];
-  document.getElementById("ptitle").textContent = "LET CHRIST BE KING! · " + L[c].name;
-  document.getElementById("closeTxt").textContent = L[c].close;
+  const id = DRIVE[c];
+  frame.innerHTML = `<video src="video/${c}.mp4" poster="video/poster.jpg" controls autoplay playsinline preload="auto"></video>`;
+  const v = frame.querySelector("video");
+  v.play().catch(() => {});
   const ext = document.getElementById("ext");
-  if (id) {
-    frame.innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${L[c].name}"></iframe>`;
-    ext.href = `https://drive.google.com/file/d/${id}/view`; ext.textContent = L[c].ext; ext.style.display = "";
-  } else {
-    frame.innerHTML = `<div class="soon">${L[c].soon}</div>`; ext.style.display = "none";
-  }
+  if (id) { ext.href = `https://drive.google.com/file/d/${id}/view`; ext.textContent = L[c].ext; ext.style.display = ""; }
+  else ext.style.display = "none";
   player.classList.add("open");
   history.pushState({p:1}, "");
 }
-function closePlayer() { player.classList.remove("open"); frame.innerHTML = ""; }
+function closePlayer() { const v = frame.querySelector("video"); if (v) v.pause(); player.classList.remove("open"); frame.innerHTML = ""; }
 document.getElementById("close").addEventListener("click", () => { if (history.state && history.state.p) history.back(); else closePlayer(); });
 window.addEventListener("popstate", closePlayer);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && player.classList.contains("open")) history.back(); });
