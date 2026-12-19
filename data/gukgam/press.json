@@ -1,9 +1,9 @@
 {
  "updated": "2026-12-19",
- "updated_at": "2026-12-19 00:33",
+ "updated_at": "2026-12-19 08:58",
  "window": "14d",
  "note": "구글 뉴스 검색 기반 최근 기사. 언론 보도 기준이며 의원실 보도자료 원문이 아님. track='국정감사'·'대정부질문'은 위원 이름·기관명에 '국정감사'를 붙여 검색해 제목에 국감이 들어간 기사. track='소관사업'은 제목에 국감이 없어도 국감 재료가 되는 소관 사업·통계 기사를 주제별로 따로 모은 것으로, 같은 보도자료 받아쓰기가 쌓이지 않게 주제당 5건·21일까지만 남긴다. health=false는 제목에 국감은 있으나 보건복지와 닿는 낱말·기관·위원이 없는 기사(다른 상임위·국감 일반)로, 버리지 않고 뒤로 미룬다. 기관·위원·주제 분류는 모두 제목 키워드 자동.",
- "count": 893,
+ "count": 896,
  "items": [
   {
    "title": "박지원 의원 , 국회 등원 첫해 민주당 ‘ 국정감사 우수의원 ’ 선정 !",
@@ -37,7 +37,7 @@
    "title": "전진숙 의원, 3년 연속 더불어민주당 국정감사 우수의원 선정",
    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5HbjlkcHF3ZDVGYzRRb1dKSFRKVnVnOGl4V1RkOV9ScE10UTdncWRVNjI4V1prMXp5UzFfd1lPaC1wT2txMW55X0VoQjNwWWloTjI5d2lnSmdtQURYX2YtTGkxZw?oc=5",
    "date": "2026-12-18",
-   "source": "www.ngtv.tv",
+   "source": "NGTV",
    "score": 3,
    "track": "국정감사",
    "agencies": [],
@@ -323,6 +323,48 @@
    "health": true
   },
   {
+   "title": "서영석 의원, 국감 우수의원 4년 연속",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA0bGtOeHY3Z2hrcGZQVlZFVHQya3czcWpoSHZocVBzZ0xyemZKYUExVE81YmdDTnBLZjBHQ3ZKZF9oV1loQlY2eGY0VXUybXFtaEVueGZ6aUJwejVCeGR0dmNVYzlPa21CVEVjdDB5dmJrUQ?oc=5",
+   "date": "2026-12-18",
+   "source": "헬스포커스뉴스",
+   "score": 3,
+   "track": "국정감사",
+   "agencies": [],
+   "members": [
+    "서영석"
+   ],
+   "first_seen": "2026-12-19",
+   "health": true
+  },
+  {
+   "title": "질병관리청 차장, 인플루엔자 국가예방접종 준비 상황 점검(9.16.수)",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQYkVPandaRzIyZ21pdGotczI1UDRPTmF4YmFCWGVST2xGZGoweVVGMFJCRjZuUzB6aWF6dWExTm9EZ2FJQVhfd3ZjeG1tZTdWN3EzcUxpOXNTV1ZOZ1pkdGRsYjF1OGxKb0ZYLS16amFIZS1SS0Z2REtqNEZpdDFIaFZhQ3F3TlozSVRJ?oc=5",
+   "date": "2026-12-18",
+   "source": "서울Pn",
+   "score": 1,
+   "track": "소관사업",
+   "topic": "예방접종",
+   "agencies": [
+    "질병관리청"
+   ],
+   "members": [],
+   "first_seen": "2026-12-19",
+   "health": true
+  },
+  {
+   "title": "[6.19.(14시)이후] 해외유입 감염병 대비 검역체계 현장점검",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9MYno1UG84amE0UjJjWnNlaDd3SjZGNkFOMnpvTl8wdGd0ZVN3SENseEhiaXNMdFEyY2Y4eVZ1SHdQcm9WOGdzb2R4MWdVX0ptbFR6U240SkJzSS1WbW1qOHpOYk5YQ0x0VHdmSGVEdF92S05nZk9qY2hwdw?oc=5",
+   "date": "2026-12-18",
+   "source": "서울Pn",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "검역·해외유입",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-19",
+   "health": true
+  },
+  {
    "title": "\" 2026년도 국정감사 우수의원 3관왕 선정!, 김교흥 의원\"",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xNWk1SlZvX3VXakZQdGoxLXp3VFhPd1JtX2ZwQl9HNEtDZDZtNzVhVzBTX29qcjJWM1Nwd1hIYkJnMVVfNlZEWjFJTmhZTVlrYzJnbmpmdUlzdmM?oc=5",
    "date": "2026-12-17",
@@ -575,15 +617,15 @@
    "health": true
   },
   {
-   "title": "국회의 ‘쇼츠 대장’, 바로 이 의원이었다 [2026 쇼츠 국감 대해부]",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pNjhTazkxV2VtM0l5NHR0QWdHOEZJenR5YWloWk90ci1tYllEQXhpekJfcmhEVlFUMHpoM2tuNllMdXY1LUxJWDBZX0o4cG5jMzQ3MDdPT2lvXy1qeE5Xdzg1em45a0x2ZFE?oc=5",
-   "date": "2026-12-16",
-   "source": "시사IN",
+   "title": "이성윤 의원, 3년 연속 민주당 ‘국정감사 우수의원’ 선정",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1iQ1RlMU9GcE9wRWZzNl9tTFZDbElnUnJFSndzSjdRLXhJUVVETXVheHRnY1p3V00zWm1POFB2eWRRMUgxMHk3OUZyRXhheTNKWXMyb2x0M0RTQWVua2trOUtEcXJsdw?oc=5",
+   "date": "2026-12-17",
+   "source": "전북엔비전",
    "score": 2,
    "track": "국정감사",
    "agencies": [],
    "members": [],
-   "first_seen": "2026-12-15",
+   "first_seen": "2026-12-19",
    "health": false
   },
   {
@@ -1181,6 +1223,18 @@
    "health": true
   },
   {
+   "title": "국회의 ‘쇼츠 대장’, 바로 이 의원이었다 [2026 쇼츠 국감 대해부]",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pNjhTazkxV2VtM0l5NHR0QWdHOEZJenR5YWloWk90ci1tYllEQXhpekJfcmhEVlFUMHpoM2tuNllMdXY1LUxJWDBZX0o4cG5jMzQ3MDdPT2lvXy1qeE5Xdzg1em45a0x2ZFE?oc=5",
+   "date": "2026-12-15",
+   "source": "시사IN",
+   "score": 2,
+   "track": "국정감사",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-15",
+   "health": false
+  },
+  {
    "title": "전업주부 등 366만명 국민연금 제도권으로…‘1인 1연금’ 추진",
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQc2JHdERiX2NMWUpnaDRLVkNBNmZ2dEhRS2d2NjJpWG9pTjBWUVNXM1pKejRTR0FtRHg4ZmtSRzFfNTRKV0o4TTUyY21WVE1pNG9CLVhjSXlOT1RpdlRhT0dBd1M1RWg1M3ZMSXRlYzNDaWZOVHVhcVZTTGtyWmdjWA?oc=5",
    "date": "2026-12-15",
@@ -1283,19 +1337,6 @@
    "score": 0,
    "track": "소관사업",
    "topic": "감염병 대응",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-12-13",
-   "health": true
-  },
-  {
-   "title": "홍역 예방접종 대상과 비용, 성인·영유아 MMR 백신 접종 시기 확인하세요",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1MWkxNREJ6aE5qUzBIdUdrbzFweG05WWdkWlFTdktHNXdSMWZpOF9lS2JzU2gxSmRHM01qT1NhVW50bUx5ekMtQy1tQUdhaGlDSV9hM1cxQVROeVlqejZ6Y0FaZkxHdV9XUV9lZ3VleERadmFCU3ptb0ZSU3E?oc=5",
-   "date": "2026-12-13",
-   "source": "진해신문",
-   "score": 0,
-   "track": "소관사업",
-   "topic": "예방접종",
    "agencies": [],
    "members": [],
    "first_seen": "2026-12-13",
