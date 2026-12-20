@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운영진 라운지 | AI 미션 그룹</title>
+<meta name="description" content="AI 미션 그룹 운영진 라운지. 아바타로 모여 자기소개하고, 사다리로 담당 그룹을 정하고, 각자 활동 현황을 함께 봅니다.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14231b,#eef4ef);--sub:light-dark(#4a5a51,#a9bcb0);--g:#1d6b46;--gl:light-dark(#e6f2ea,#18301f);--line:light-dark(#d5e2d9,#2b4334);--ac:#ff6b4a;--sky:light-dark(#cfeedd,#132a1f);--floor:light-dark(#8cc9a3,#1f4a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:22px 16px 18px}
+.w{max-width:1000px;margin:0 auto}
+header p{margin:0;opacity:.85;font-size:15px}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:.2em 0}
+h1{font-size:clamp(32px,6vw,46px)}h2{font-size:clamp(26px,4.5vw,34px)}h3{font-size:22px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+nav a{color:#fff;text-decoration:none;border:1.5px solid #ffffff80;border-radius:999px;padding:6px 14px;font-size:15px}
+section{padding:28px 16px}
+.scene{position:relative;background:linear-gradient(var(--sky) 0 62%,var(--floor) 62%);padding:24px 8px 18px;overflow:hidden}
+.scene .sign{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font-family:Jua,sans-serif;padding:6px 16px;border-radius:10px;font-size:18px;white-space:nowrap}
+.crowd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:1000px;margin:52px auto 0;align-items:end}
+.pp{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pp:nth-child(even){margin-bottom:22px}
+.bub{background:var(--bg);border-radius:12px;padding:6px 8px;font-size:13px;line-height:1.35;max-width:100%;min-height:2.7em;position:relative;box-shadow:0 2px 0 #0001;overflow-wrap:anywhere}
+.bub:after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--bg)}
+.pp svg{width:100%;max-width:120px;height:auto;filter:drop-shadow(0 6px 0 #0002)}
+.nm{background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 10px;font-size:14px;font-weight:700}
+.pp[aria-pressed=true] .nm{background:var(--ac);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.chip{background:var(--gl);color:var(--ink);border-radius:999px;padding:2px 8px;font-size:12px}
+.card{border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:start}
+.card svg{width:90px}
+.note{font-size:14px;color:var(--sub)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--gl);padding:10px 16px;font-size:15px}
+.bar input{width:9em}
+input,select,textarea{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{min-height:90px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:10px 18px;min-height:46px;cursor:pointer;background:var(--g);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.lad{max-width:620px;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
+.cols button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--g);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 2px;min-height:44px;cursor:pointer}
+.cols button.done{background:var(--g);color:#fff}
+.cols .res{background:var(--gl);border-radius:10px;padding:8px 2px;font-size:13px;min-height:60px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px}
+.cols .res.on{background:var(--ac);color:#fff;font-weight:700}
+#ladder{width:100%;height:auto;display:block}
+#ladder line{stroke:var(--line);stroke-width:5;stroke-linecap:round}
+#trace{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--sub);font-weight:500}
+.meter{height:10px;background:var(--gl);border-radius:5px;overflow:hidden;margin-top:4px;max-width:140px}
+.meter i{display:block;height:100%;background:var(--g)}
+.ed{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px}
+.ed .pv{background:var(--sky);border-radius:16px;padding:12px;display:grid;place-items:center}
+.ed .pv svg{width:100%;max-width:180px}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.who button{font:inherit;font-size:15px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer}
+.who button[aria-pressed=true]{border-color:var(--g);background:var(--gl);font-weight:700}
+.parts{display:grid;gap:10px;margin:8px 0}
+.parts div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.parts span{width:4.5em;font-size:14px;color:var(--sub)}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{border-color:var(--ink);outline:2px solid var(--bg);outline-offset:-5px}
+.tx{font:inherit;font-size:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:40px;cursor:pointer}
+.tx[aria-pressed=true]{border-color:var(--g);background:var(--gl);font-weight:700}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:400;margin:6px 0}
+.ck input{width:24px;height:24px;flex:none}
+#msg{font-weight:700;color:var(--ac);min-height:1.5em}
+@media(max-width:700px){.ed{grid-template-columns:minmax(0,1fr)}.ed .pv svg{max-width:130px}.bub{font-size:11.5px;padding:4px 5px}.nm{font-size:12px;padding:2px 6px}.pp:nth-child(even){margin-bottom:14px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--sub);font-size:13px}}
+@media(prefers-reduced-motion:reduce){#trace{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<p>사랑의교회 AI 미션 그룹</p>
+<h1>운영진 라운지</h1>
+<p>아바타로 모여 인사하고, 사다리로 담당 그룹을 정하고, 서로의 활동을 응원해요.</p>
+<nav><a href="#ladder-sec">사다리 타기</a><a href="#board">활동 현황</a><a href="#edit">내 아바타 꾸미기</a><a href="./">AI 리터러시 진단</a></nav>
+</div></header>
+
+<div class="bar" id="codebar"><span id="mode"></span><input id="code" type="password" placeholder="운영진 비밀번호" autocomplete="off"><button class="btn ghost" id="codeBtn">확인</button></div>
+
+<div class="scene" id="scene"><div class="sign">AI 미션 라운지</div><div class="crowd" id="crowd"></div></div>
+<section><div class="w" id="detail"></div></section>
+
+<section id="ladder-sec"><div class="w">
+<h2>사다리 타고 담당 그룹 정하기</h2>
+<p class="note">내 이름을 누르면 사다리를 타고 내려가 담당 그룹이 정해져요. 13개 그룹을 3·3·3·2·2개로 나눴어요. 2개 묶음은 행운이에요.</p>
+<div class="lad">
+<div class="cols" id="tops"></div>
+<svg id="ladder" viewBox="0 0 500 360" aria-label="사다리"></svg>
+<div class="cols" id="bots"></div>
+</div>
+</div></section>
+
+<section id="board" style="background:var(--gl)"><div class="w">
+<h2>운영진 활동 현황</h2>
+<p class="note">진단 응답과 받은 질문은 AI 리터러시 진단 시트에서 자동으로 세요. 참여율은 그룹당 약 9명 기준이에요.</p>
+<table class="stack"><thead><tr><th>운영진</th><th>담당 그룹</th><th>진단 참여</th><th>받은 질문</th><th>이번 주 체크</th><th>한 줄 근황</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+
+<section id="edit"><div class="w">
+<h2>내 아바타 꾸미기</h2>
+<div class="who" id="who"></div>
+<div class="ed">
+<div class="pv" id="pv"></div>
+<div>
+<label for="f-name">이름</label><input id="f-name" maxlength="20">
+<div class="parts" id="parts"></div>
+<label for="f-intro">자기소개</label><textarea id="f-intro" maxlength="300" placeholder="예: 3년째 엑셀 자동화를 공부하고 있어요. 질문 언제든 환영해요!"></textarea>
+<label for="f-status">한 줄 근황 (말풍선에 보여요)</label><input id="f-status" maxlength="60" placeholder="예: 이번 주는 노트북LM 정리 중!">
+<label>이번 주 체크리스트</label><div id="checks"></div>
+<p id="msg"></p>
+<button class="btn" id="save">저장하기</button>
+</div>
+</div>
+</div></section>
+
+<script>
+{
+/* 구글 앱스 스크립트 웹앱 URL (진단 페이지와 같은 주소) */
+const ENDPOINT = '';
+const GROUP_SIZE = 9;
+
+const SKIN = ['#f6d7b8','#e9b98f','#c98e62','#8d5a3b'];
+const HAIRC = ['#2b2118','#6b4428','#a8a29e','#f1ede6'];
+const OUT = ['#1d6b46','#ff6b4a','#3b5bdb','#f2b705','#8e44ad','#14231b'];
+const HAIR = ['짧은 머리','긴 머리','올림 머리','곱슬 머리'];
+const ACC = ['없음','안경','모자','헤드셋'];
+const CHECKS = ['AI 정보 1건 공유','받은 질문에 답하기','노트북LM에 기록 올리기','단톡방 안부 인사'];
+const N = 5, ROWS = 12;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try{return JSON.parse(localStorage.getItem(k))}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} } };
+const week = () => { const d=new Date(), t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); t.setDate(t.getDate()+3-(t.getDay()+6)%7); const w1=new Date(t.getFullYear(),0,4); return t.getFullYear()+'-W'+String(1+Math.round(((t-w1)/864e5-3+(w1.getDay()+6)%7)/7)).padStart(2,'0'); };
+
+function avatar(a){
+  a = a || {}; const s=SKIN[a.skin]||SKIN[0], h=HAIRC[a.hairColor]||HAIRC[0], o=OUT[a.outfit]||OUT[0];
+  const fringe = `<path d="M24 50C21 25 40 18 52 20c16 0 28 10 24 30-6-12-18-16-30-14-10 2-18 6-22 14z" fill="${h}"/>`;
+  const hair = [fringe, fringe, fringe+`<circle cx="50" cy="17" r="10" fill="${h}"/>`,
+    [28,36,46,56,66,74].map((x,i)=>`<circle cx="${x}" cy="${[40,29,24,24,29,40][i]}" r="10" fill="${h}"/>`).join('')][a.hair|0];
+  const back = (a.hair|0)===1 ? `<path d="M24 46c0-30 52-30 52 0l3 46H21z" fill="${h}"/>` : '';
+  const acc = ['',
+    `<g fill="none" stroke="#222" stroke-width="2.5"><circle cx="41" cy="52" r="7"/><circle cx="59" cy="52" r="7"/><path d="M48 52h4"/></g>`,
+    `<path d="M23 38Q50 4 77 38z" fill="#ff6b4a"/><rect x="18" y="35" width="64" height="6" rx="3" fill="#d9532f"/>`,
+    `<path d="M23 54c0-36 54-36 54 0" fill="none" stroke="#333" stroke-width="4"/><rect x="18" y="46" width="9" height="16" rx="4" fill="#333"/><rect x="73" y="46" width="9" height="16" rx="4" fill="#333"/><path d="M24 62q4 10 18 8" fill="none" stroke="#333" stroke-width="2.5"/>`][a.acc|0];
+  return `<svg viewBox="0 0 100 130" aria-hidden="true">${back}<path d="M14 130c0-34 16-44 36-44s36 10 36 44z" fill="${o}"/><rect x="44" y="70" width="12" height="18" fill="${s}"/><circle cx="50" cy="50" r="26" fill="${s}"/><circle cx="41" cy="53" r="2.8" fill="#222"/><circle cx="59" cy="53" r="2.8" fill="#222"/><circle cx="36" cy="61" r="4" fill="#ff8a80" opacity=".45"/><circle cx="64" cy="61" r="4" fill="#ff8a80" opacity=".45"/><path d="M43 63q7 6 14 0" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>${hair}${acc}</svg>`;
+}
+
+/* ---------- 데이터: 시트(앱스 스크립트) 또는 미리보기(이 기기) ---------- */
+const endCol = (rungs, c) => { rungs.forEach(a => { if (a===c) c=a+1; else if (a+1===c) c=a; }); return c; };
+const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function makeLadder(){
+  const g = shuffle(Array.from({length:13},(_,i)=>(i+1)+'그룹')), sizes = shuffle([3,3,3,2,2]); let k=0;
+  return { rungs:Array.from({length:ROWS},()=>Math.floor(Math.random()*(N-1))), bundles:sizes.map(n=>g.slice(k,k+=n).sort((a,b)=>parseInt(a)-parseInt(b))), revealed:Array(N).fill(false) };
+}
+const defaultOps = () => Array.from({length:N},(_,i)=>({id:i,name:'운영진 '+(i+1),avatar:{skin:i%4,hair:i%4,hairColor:i===4?2:0,outfit:i,acc:[3,1,0,2,0][i]},intro:'',status:'',checks:{week:'',items:[false,false,false,false]},groups:[]}));
+const demo = {
+  load(){ let d=store.get('aim-team-demo'); if(!d){ d={ops:defaultOps(),ladder:makeLadder()}; store.set('aim-team-demo',d); } return d; },
+  get(){ const d=this.load(), L=d.ladder; return {ops:d.ops, codeOk:true, stats:{}, ladder:{rungs:L.rungs, revealed:L.revealed, bundles:L.bundles.map((b,e)=>L.revealed.some((r,c)=>r&&endCol(L.rungs,c)===e)?b:null)}}; },
+  post(p){ const d=this.load();
+    if (p.action==='saveOp') Object.assign(d.ops[p.op.id], p.op);
+    if (p.action==='reveal' && !d.ladder.revealed[p.col]) { d.ladder.revealed[p.col]=true; d.ops[p.col].groups=d.ladder.bundles[endCol(d.ladder.rungs,p.col)]; }
+    if (p.action==='resetLadder') { d.ladder=makeLadder(); d.ops.forEach(o=>o.groups=[]); }
+    store.set('aim-team-demo', d); }
+};
+const api = {
+  async get(){ if(!ENDPOINT) return demo.get(); const r=await fetch(ENDPOINT+'?code='+encodeURIComponent(code)); return r.json(); },
+  async post(p){ p.code=code; if(!ENDPOINT) return demo.post(p); await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}); }
+};
+
+let code = store.get('aim-team-code') || '', S = null, sel = null, me = store.get('aim-team-me') ?? 0, draft = null;
+
+async function refresh(){
+  try { S = await api.get(); } catch(e) { $('mode').textContent = '불러오기에 실패했어요. 잠시 뒤 새로고침해 주세요.'; return; }
+  $('mode').textContent = !ENDPOINT ? '미리보기 모드: 저장은 이 기기에만 돼요.' : S.codeOk ? '운영진 확인됨' : '운영진 비밀번호를 넣으면 사다리·저장을 쓸 수 있어요.';
+  $('code').hidden = $('codeBtn').hidden = !ENDPOINT || S.codeOk;
+  render();
+}
+
+function render(){
+  const ops = S.ops, wk = week();
+  $('crowd').innerHTML = ops.map(o=>`<button class="pp" data-i="${o.id}" aria-pressed="${sel===o.id}"><div class="bub">${esc(o.status || (o.intro||'').slice(0,24) || '반가워요!')}</div>${avatar(o.avatar)}<span class="nm">${esc(o.name)}</span><span class="chips">${(o.groups||[]).map(g=>`<span class="chip">${esc(g)}</span>`).join('')}</span></button>`).join('');
+  $('crowd').querySelectorAll('.pp').forEach(b=>b.onclick=()=>{ sel = sel===+b.dataset.i?null:+b.dataset.i; render(); });
+  const o = ops[sel];
+  $('detail').innerHTML = o ? `<div class="card">${avatar(o.avatar)}<div><h3>${esc(o.name)}</h3><p>${esc(o.intro)||'<span class="note">아직 자기소개가 없어요.</span>'}</p><p class="note">담당: ${(o.groups||[]).map(esc).join(', ')||'사다리를 아직 안 탔어요'}</p><button class="btn ghost" id="toEdit">이 아바타 꾸미기</button></div></div>` : `<p class="note" style="margin:0">아바타를 누르면 자기소개를 볼 수 있어요.</p>`;
+  if (o) $('toEdit').onclick = () => { me=o.id; draft=null; drawEditor(); $('edit').scrollIntoView({behavior:'smooth'}); };
+
+  $('tops').innerHTML = ops.map((o,c)=>`<button data-c="${c}" class="${S.ladder.revealed[c]?'done':''}">${esc(o.name)}</button>`).join('');
+  $('tops').querySelectorAll('button').forEach(b=>b.onclick=()=>climb(+b.dataset.c));
+  $('bots').innerHTML = S.ladder.bundles.map((b,e)=>`<div class="res ${b?'on':''}" id="res${e}">${b?b.map(g=>`<span>${esc(g)}</span>`).join(' '):'?'}</div>`).join('');
+  drawLadder();
+
+  $('rows').innerHTML = ops.map(o=>{
+    const gs = o.groups||[], resp = gs.reduce((s,g)=>s+((S.stats[g]||{}).resp||0),0), asks = gs.reduce((s,g)=>s+((S.stats[g]||{}).asks||0),0);
+    const pct = gs.length ? Math.min(100, Math.round(resp/(gs.length*GROUP_SIZE)*100)) : 0;
+    const done = o.checks && o.checks.week===wk ? o.checks.items.filter(Boolean).length : 0;
+    return `<tr><td data-l="운영진"><strong>${esc(o.name)}</strong></td><td data-l="담당 그룹">${gs.map(esc).join(', ')||'-'}</td><td data-l="진단 참여">${resp}명 (약 ${pct}%)<div class="meter"><i style="width:${pct}%"></i></div></td><td data-l="받은 질문">${asks}건</td><td data-l="이번 주 체크">${done} / ${CHECKS.length}<div class="meter"><i style="width:${done/CHECKS.length*100}%"></i></div></td><td data-l="한 줄 근황">${esc(o.status)||'-'}</td></tr>`;
+  }).join('');
+  if (!draft) drawEditor();
+}
+
+const X = c => (c+.5)*100, TOP = 10, BOT = 350, Y = r => TOP + (r+1)*(BOT-TOP)/(ROWS+1);
+function drawLadder(){
+  const L = S.ladder;
+  $('ladder').innerHTML = Array.from({length:N},(_,c)=>`<line x1="${X(c)}" y1="${TOP}" x2="${X(c)}" y2="${BOT}"/>`).join('')
+    + L.rungs.map((a,r)=>`<line x1="${X(a)}" y1="${Y(r)}" x2="${X(a+1)}" y2="${Y(r)}"/>`).join('') + `<polyline id="trace" points=""/>`;
+  if (lastC !== null && !busy) trace(lastC, false);
+}
+function trace(c, anim){
+  const L = S.ladder, pts = [[X(c),TOP]]; let k = c;
+  L.rungs.forEach((a,r)=>{ if (a===k||a+1===k){ pts.push([X(k),Y(r)]); k = a===k?a+1:a; pts.push([X(k),Y(r)]); } });
+  pts.push([X(k),BOT]);
+  const t = $('trace'); t.setAttribute('points', pts.map(p=>p.join(',')).join(' '));
+  const len = t.getTotalLength(); t.style.transition='none'; t.style.strokeDasharray=len; t.style.strokeDashoffset=anim?len:0;
+  if (anim) { t.getBoundingClientRect(); t.style.transition='stroke-dashoffset 2.2s ease-in-out'; t.style.strokeDashoffset=0; }
+  return k;
+}
+let busy = false, lastC = null;
+function climb(c){
+  if (busy) return; busy = true; lastC = c;
+  const k = trace(c, true);
+  setTimeout(async()=>{
+    try {
+      if (!S.ladder.revealed[c]) {
+        if (ENDPOINT && !S.codeOk) { $('mode').textContent='결과를 확정하려면 운영진 비밀번호를 넣어 주세요.'; return; }
+        await api.post({action:'reveal', col:c}); await refresh(); trace(c, false);
+      }
+      $('res'+k).scrollIntoView({block:'nearest',behavior:'smooth'});
+    } finally { busy = false; }
+  }, 2300);
+}
+
+function drawEditor(){
+  const o = S.ops[me]; draft = draft || JSON.parse(JSON.stringify(o));
+  if (!draft.checks || draft.checks.week!==week()) draft.checks = {week:week(), items:[false,false,false,false]};
+  $('who').innerHTML = S.ops.map(x=>`<button data-i="${x.id}" aria-pressed="${x.id===me}">${esc(x.name)}</button>`).join('');
+  $('who').querySelectorAll('button').forEach(b=>b.onclick=()=>{ me=+b.dataset.i; store.set('aim-team-me',me); draft=null; drawEditor(); });
+  $('f-name').value = draft.name; $('f-intro').value = draft.intro||''; $('f-status').value = draft.status||'';
+  const row = (lab, key, list, sw) => `<div><span>${lab}</span>${list.map((v,i)=>sw?`<button class="sw" data-k="${key}" data-v="${i}" style="background:${v}" aria-label="${lab} ${i+1}" aria-pressed="${draft.avatar[key]===i}"></button>`:`<button class="tx" data-k="${key}" data-v="${i}" aria-pressed="${draft.avatar[key]===i}">${v}</button>`).join('')}</div>`;
+  $('parts').innerHTML = row('피부','skin',SKIN,1)+row('머리','hair',HAIR)+row('머리색','hairColor',HAIRC,1)+row('옷','outfit',OUT,1)+row('소품','acc',ACC);
+  $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>{ draft.avatar[b.dataset.k]=+b.dataset.v; drawEditor(); });
+  $('checks').innerHTML = CHECKS.map((t,i)=>`<label class="ck"><input type="checkbox" id="ck${i}" ${draft.checks.items[i]?'checked':''}>${t}</label>`).join('');
+  CHECKS.forEach((_,i)=>$('ck'+i).onchange=e=>draft.checks.items[i]=e.target.checked);
+  $('pv').innerHTML = avatar(draft.avatar);
+}
+['f-name','f-intro','f-status'].forEach(id=>$(id).addEventListener('input',e=>{ if(draft) draft[{'f-name':'name','f-intro':'intro','f-status':'status'}[id]]=e.target.value; }));
+
+$('save').onclick = async () => {
+  if (ENDPOINT && !S.codeOk) { $('msg').textContent='운영진 비밀번호를 먼저 넣어 주세요.'; return; }
+  $('msg').textContent='저장하는 중…';
+  try { await api.post({action:'saveOp', op:draft}); draft=null; await refresh(); $('msg').textContent='저장했어요! 라운지에 반영됐어요.'; $('scene').scrollIntoView({behavior:'smooth'}); }
+  catch(e){ $('msg').textContent='저장에 실패했어요. 다시 눌러 주세요.'; }
+};
+$('codeBtn').onclick = () => { code=$('code').value.trim(); store.set('aim-team-code',code); refresh(); };
+
+refresh();
+}
+</script>
+</body>
+</html>
