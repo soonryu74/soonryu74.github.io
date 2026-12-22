@@ -361,3 +361,34 @@ EPS += [
     "prompt": "a bright welcoming office at sunrise with flowers on several desks and warm light flooding in, no people, no screens, no logos"},
    OUTRO4]},
 ]
+
+
+# ── 12/21 김재원 아나운서 편 7차 (16:9) — 방송 원본 음성 그대로. 표지는 짙은 청록 톤(이전 편에 안 쓴 색) ──
+EPS += [
+ {"key": "1221", "cover_scene": 4, "audio": str(HERE / "1221_voice.m4a"), "start": 0.0, "end": 0, "speaker": "김재원 아나운서",
+  "rows": ["[사가일터선교 1분 칼럼]", "하나님은", "*작은 성실*을 보고 계십니다"], "hand": "\"지극히 작은 것에 충성된 자, 누가복음 16:10\"", "title_pt": 100,
+  "scenes": [
+   {"lines": ["[사가일터선교 1분 칼럼] 하나님은 작은 성실을 보고 계십니다", "FEBC 1분 칼럼, 사랑글로벌아카데미와 함께합니다."],
+    "prompt": "a classic broadcast studio microphone on a wooden desk in warm morning light, soft bokeh, radio station, still life"},
+   {"lines": ["안녕하십니까, 아나운서 김재원입니다.", "일터의 하루는 대단한 순간보다", "작은 반복으로 채워질 때가 많습니다."],
+    "prompt": "a desk calendar with many days crossed off beside a coffee mug and a pen on an office desk, soft morning light, still life, no screens, no logos, no readable text"},
+   {"lines": ["같은 시간에 출근하고 같은 일을 확인하고", "비슷한 회의를 반복합니다."],
+    "prompt": "an empty subway platform early in the morning with a wall clock, soft light, no people, no logos, no readable text"},
+   {"lines": ["그래서 때로는 내 수고가", "아무도 모르게 지나가는 것처럼 느껴집니다."],
+    "prompt": "a single desk lamp lit over neatly finished paperwork in a dark empty office late at night, everything else in shadow, still life, no screens"},
+   {"lines": ["그러나 하나님은 작은 성실을 보고 계십니다."],
+    "prompt": "a single small seed sprouting in a clay pot on a windowsill, the whole image in a deep teal blue-green monochrome palette, dark teal background, teal tones only, soft light, still life"},
+   {"lines": ["성경은 말씀합니다.", "지극히 작은 것에 충성된 자는", "큰 것에도 충성되나니"],
+    "prompt": "an old leather bible lying open on a plain wooden table with a ribbon marker, soft daylight"},
+   {"lines": ["아무도 보지 않는 자리에서", "정직하게 일하는 태도,"],
+    "prompt": "a tidy back storeroom with carefully labeled blank boxes neatly stacked on shelves and a broom leaning in the corner, one small window, quiet light, no people, no readable text"},
+   {"lines": ["작은 약속을 지키는 마음,", "그 안에 믿음이 드러납니다."],
+    "prompt": "a handwritten-style checklist notebook with every small box ticked and a pen resting on it, warm desk light, close-up, no readable text"},
+   {"lines": ["오늘의 작은 성실 하나가", "내일의 큰 신뢰가 됩니다."],
+    "prompt": "a sturdy stone wall being built from many small stones, one small stone being the newest on top, golden hour, close-up, no people"},
+   {"lines": ["아무도 보고 있지 않은 그 자리,", "그 자리도 하나님은 보고 계십니다."],
+    "prompt": "soft golden morning light falling from a high window onto one empty chair at a desk in a quiet office, dust in the light beams, peaceful, no screens"},
+   {"lines": ["그것이 바로 하나님이 여러분을", "그 자리에 세운 이유이기도 합니다."],
+    "prompt": "a lighthouse standing steady on a rocky shore at dawn, calm sea, warm light in the lantern room, wide shot"},
+   OUTRO4]},
+]
