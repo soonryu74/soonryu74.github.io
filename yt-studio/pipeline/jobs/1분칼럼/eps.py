@@ -388,7 +388,7 @@ EPS += [
     "prompt": "a sturdy stone wall being built from many small stones, one small stone being the newest on top, golden hour, close-up, no people"},
    {"lines": ["아무도 보고 있지 않은 그 자리,", "그 자리도 하나님은 보고 계십니다."],
     "prompt": "soft golden morning light falling from a high window onto one empty chair at a desk in a quiet office, dust in the light beams, peaceful, no screens"},
-   {"lines": ["그것이 바로 하나님이 여러분을", "그 자리에 세운 이유이기도 합니다."],
+   {"lines": ["그것이 바로 하나님이 여러분을", "그 자리에 세운 *이유*이기도 합니다."],
     "prompt": "a lighthouse standing steady on a rocky shore at dawn, calm sea, warm light in the lantern room, wide shot"},
    OUTRO4]},
 ]
