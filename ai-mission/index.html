@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 리터러시 진단 | AI 미션 그룹</title>
+<meta name="description" content="5분이면 끝나는 AI 리터러시 진단. 결과에 따라 새싹반·나무반·숲반을 안내합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14231b,#eef4ef);--sub:light-dark(#4a5a51,#a9bcb0);--g:#1d6b46;--gl:light-dark(#e6f2ea,#18301f);--line:light-dark(#d5e2d9,#2b4334);--ac:#ff6b4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff;padding:28px 18px 34px}
+header div,main{max-width:720px;margin:0 auto}
+header p{margin:0;opacity:.85;font-size:16px}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:.2em 0}
+h1{font-size:clamp(32px,7vw,46px)}h2{font-size:clamp(26px,5.5vw,34px)}
+main{padding:22px 18px 60px}
+.bar{height:10px;background:var(--gl);border-radius:6px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.step{color:var(--sub);font-size:15px}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:start;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:58px;cursor:pointer}
+.opt:hover{border-color:var(--g)}
+.opt[aria-pressed=true]{border-color:var(--g);background:var(--gl);font-weight:700}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px}
+.opt[aria-pressed=true] b{background:var(--g);border-color:var(--g);color:#fff}
+.multi .opt b{border-radius:7px}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:18px;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:120px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 22px;min-height:56px;cursor:pointer;background:var(--g);color:#fff;flex:1}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);flex:0 0 auto}
+.btn:disabled{opacity:.4;cursor:default}
+.hero{display:grid;gap:14px;margin:8px 0 22px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lv div{background:var(--gl);border-radius:14px;padding:14px 10px;text-align:center}
+.lv svg{width:56px;height:56px}
+.lv strong{display:block;font-family:Jua,sans-serif;font-size:22px;font-weight:400}
+.lv span{font-size:14px;color:var(--sub)}
+.note{font-size:15px;color:var(--sub)}
+.result{border:2px solid var(--g);border-radius:18px;padding:20px;margin:14px 0}
+.result .big{display:flex;gap:16px;align-items:center}
+.result svg{width:84px;height:84px;flex:none}
+.rows{display:grid;gap:10px;margin:16px 0}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:16px}
+.row .t{height:14px;background:var(--gl);border-radius:7px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--g)}
+.tag{display:inline-block;background:var(--gl);border-radius:999px;padding:4px 12px;margin:3px 4px 3px 0;font-size:15px}
+.err{color:var(--ac);font-weight:700;font-size:16px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div>
+<p>사랑의교회 AI 미션 그룹</p>
+<h1>AI 리터러시 진단</h1>
+<p>5분이면 끝나요. 정답도, 틀린 답도 없어요.</p>
+</div></header>
+<main id="app"></main>
+
+<script>
+{
+/* 구글 앱스 스크립트 배포 후 받은 웹앱 URL을 아래 따옴표 안에 넣으세요 */
+const ENDPOINT = '';
+
+const leaf = c => `<svg viewBox="0 0 64 64" aria-hidden="true">${c}</svg>`;
+const ICON = {
+  새싹: leaf('<path d="M32 58V34" stroke="#1d6b46" stroke-width="4" stroke-linecap="round"/><path d="M32 36C18 36 12 26 12 16c12 0 20 8 20 20z" fill="#5fb47e"/><path d="M32 30c0-12 8-20 20-20 0 12-8 20-20 20z" fill="#2f8a57"/>'),
+  나무: leaf('<rect x="28" y="36" width="8" height="22" rx="2" fill="#7a5235"/><circle cx="32" cy="26" r="18" fill="#2f8a57"/><circle cx="22" cy="30" r="10" fill="#1d6b46"/><circle cx="42" cy="30" r="10" fill="#1d6b46"/>'),
+  숲: leaf('<path d="M16 54 4 54 16 22 28 54z" fill="#5fb47e"/><path d="M48 54 36 54 48 22 60 54z" fill="#5fb47e"/><path d="M32 58 16 58 32 12 48 58z" fill="#1d6b46"/>')
+};
+const LEVELS = [
+  {name:'새싹', min:0, class:'새싹반', desc:'AI와 처음 친해지는 단계예요. 어렵지 않아요, 하나씩 같이 해봐요.', next:'AI 채팅에 말 걸기, 사진 찍어 물어보기, 음성으로 대화하기부터 시작해요.'},
+  {name:'나무', min:11, class:'나무반', desc:'AI를 생활과 일에 쓰기 시작한 단계예요. 이제 질문을 잘하면 결과가 확 달라져요.', next:'질문 잘하는 법, 노트북LM으로 자료 정리, 문서·PPT에 활용하기를 배워요.'},
+  {name:'숲', min:21, class:'숲반', desc:'AI를 꽤 능숙하게 쓰는 단계예요. 그룹에서 다른 분들을 도와주실 수 있어요.', next:'자동화, AI 비서 만들기, 바이브코딩으로 필요한 프로그램 직접 만들기에 도전해요.'}
+];
+const AREAS = ['사용 습관','질문하는 힘','안전하게 쓰기','만들기·자동화'];
+
+/* 점수 문항: 보기 순서대로 0~3점 */
+const Q = [
+  {a:0, q:'챗GPT, 제미나이 같은 AI와 대화해 본 적이 있나요?', o:['아직 없어요','몇 번 해봤어요','일주일에 한 번 이상 써요','거의 매일 써요']},
+  {a:0, q:'말(음성)이나 사진으로 AI에게 물어본 적이 있나요?', o:['없어요','들어는 봤어요','한두 번 해봤어요','자주 그렇게 써요']},
+  {a:1, q:'AI에게 질문할 때 보통 어떻게 하시나요?', o:['아직 잘 모르겠어요','짧게 한 줄로 물어요','상황을 조금 설명하고 물어요','역할·조건·원하는 형식까지 알려주고, 답을 보며 다시 고쳐 물어요']},
+  {a:1, q:'긴 문서나 파일을 AI에게 올려 요약하거나 질문해 본 적이 있나요? (예: 노트북LM)', o:['없어요','들어는 봤어요','몇 번 해봤어요','자주 활용해요']},
+  {a:2, q:'AI가 그럴듯하게 틀린 답을 할 수 있다는 것을 알고 계셨나요?', o:['처음 들어요','들어본 적은 있어요','가끔 다른 곳에서 확인해요','중요한 내용은 꼭 출처를 확인해요']},
+  {a:2, q:'AI에 개인정보(이름, 연락처, 주민번호 등)를 넣을 때 어떻게 하시나요?', o:['생각해 본 적이 없어요','조금 조심하는 편이에요','민감한 정보는 빼고 넣어요','저만의 원칙이 있고 다른 분께도 알려줘요']},
+  {a:3, q:'AI로 그림·사진·영상을 만들어 본 적이 있나요?', o:['없어요','다른 사람이 만든 것을 봤어요','한두 번 만들어 봤어요','자주 만들어요']},
+  {a:3, q:'AI 결과물을 실제 일이나 사역에 써 본 적이 있나요? (문서, PPT, 엑셀, 주보, 안내문 등)', o:['없어요','한두 번 참고만 했어요','가끔 실제로 써요','정기적으로 업무에 써요']},
+  {a:3, q:'반복되는 일을 AI나 프로그램으로 자동화해 본 적이 있나요?', o:['없어요','이런 게 가능한 줄 몰랐어요','시도해 본 적 있어요','실제로 자동화해서 쓰고 있어요']},
+  {a:3, q:'AI에게 말로 시켜서 웹페이지나 앱을 만들어 본 적이 있나요? (바이브코딩)', o:['없어요','들어는 봤어요','따라서 한 번 만들어 봤어요','필요한 걸 직접 만들어 써요']}
+];
+const INTERESTS = ['설교·성경공부 자료','교회 행정·문서','직장 업무 (엑셀·PPT)','사진·영상·디자인','글쓰기·SNS','건강·생활 정보','자녀교육·가정','1인 창업·부업','자동화·앱 만들기','어르신 디지털 생활'];
+const TOOLS = ['챗GPT','제미나이','클로드','노트북LM','코파일럿','퍼플렉시티','뤼튼','클로바X','이미지 생성 AI','아직 없어요'];
+const WAYS = ['단톡방 짧은 팁','짧은 영상','함께 모이는 실습','1:1 도움'];
+
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const round = /after/.test(location.search) ? '교육 후' : '교육 전';
+const S = {i:-1, name:'', group:'', age:'', gen:'6기', round, ans:Array(Q.length).fill(null), interests:[], tools:[], ways:[], ask:'', sent:false};
+const TOTAL = Q.length + 4;
+
+const head = n => `<div class="step">${n} / ${TOTAL}</div><div class="bar"><i style="width:${n/TOTAL*100}%"></i></div>`;
+const nav = (ok, last) => `<div class="nav"><button class="btn ghost" id="prev">이전</button><button class="btn" id="next" ${ok?'':'disabled'}>${last?'결과 보기':'다음'}</button></div>`;
+const opts = (list, sel, multi) => `<div class="opts${multi?' multi':''}">${list.map((o,k)=>`<button class="opt" data-k="${k}" aria-pressed="${multi?sel.includes(o):sel===k}"><b>${multi?'✓':k+1}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
+
+function intro(){
+  app.innerHTML = `<div class="hero">
+    <h2>나는 어느 단계일까요?</h2>
+    <div class="lv">${LEVELS.map(l=>`<div>${ICON[l.name]}<strong>${l.class}</strong><span>${l.name==='새싹'?'처음 시작':l.name==='나무'?'생활에 활용':'능숙·도우미'}</span></div>`).join('')}</div>
+    <p>질문 10개와 관심 분야 몇 가지를 체크하면 나에게 맞는 반과 다음에 배울 것을 알려드려요.</p>
+  </div>
+  <label for="name">이름 (또는 단톡방 닉네임)</label><input id="name" autocomplete="name" value="${esc(S.name)}">
+  <label for="group">소속 그룹</label><select id="group"><option value="">선택해 주세요</option>${Array.from({length:13},(_,k)=>`<option ${S.group==k+1+'그룹'?'selected':''}>${k+1}그룹</option>`).join('')}</select>
+  <label for="age">연령대</label><select id="age"><option value="">선택해 주세요</option>${['20대','30대','40대','50대','60대','70대 이상'].map(a=>`<option ${S.age===a?'selected':''}>${a}</option>`).join('')}</select>
+  <label for="round">이번 진단은</label><select id="round">${['교육 전','교육 후'].map(a=>`<option ${S.round===a?'selected':''}>${a}</option>`).join('')}</select>
+  <p class="note">입력하신 내용은 AI 미션 그룹 교육 반 편성과 교육 준비에만 쓰여요.</p>
+  <div class="nav"><button class="btn" id="start">시작하기</button></div><p class="err" id="msg"></p>`;
+  document.getElementById('start').onclick = () => {
+    for (const k of ['name','group','age','round']) S[k] = document.getElementById(k).value.trim();
+    if (!S.name || !S.group || !S.age) { document.getElementById('msg').textContent = '이름, 그룹, 연령대를 입력해 주세요.'; return; }
+    S.i = 0; draw();
+  };
+}
+
+function draw(){
+  if (S.i < 0) return intro();
+  if (S.i >= TOTAL) return result();
+  const n = S.i + 1;
+  let body, ok, multi = null;
+  if (S.i < Q.length) {
+    const q = Q[S.i];
+    body = `<h2>${esc(q.q)}</h2>${opts(q.o, S.ans[S.i])}`;
+    ok = S.ans[S.i] !== null;
+  } else {
+    const k = S.i - Q.length;
+    if (k === 0) { multi = ['interests', INTERESTS]; body = `<h2>AI로 배우고 싶은 분야를 모두 골라 주세요</h2>`; }
+    if (k === 1) { multi = ['tools', TOOLS]; body = `<h2>지금 써 본 AI를 모두 골라 주세요</h2>`; }
+    if (k === 2) { multi = ['ways', WAYS]; body = `<h2>어떤 방식으로 배우는 게 편하세요?</h2><p class="note">여러 개 골라도 돼요.</p>`; }
+    if (k === 3) body = `<h2>요즘 AI에 대해 가장 궁금한 것은?</h2><p class="note">자유롭게 적어 주세요. 다음 교육 주제로 쓰여요. (비워 두셔도 돼요)</p><textarea id="ask">${esc(S.ask)}</textarea>`;
+    if (multi) body += opts(multi[1], S[multi[0]], true);
+    ok = multi ? S[multi[0]].length > 0 : true;
+  }
+  app.innerHTML = head(n) + body + nav(ok, n === TOTAL);
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k;
+    if (multi) {
+      const arr = S[multi[0]], v = multi[1][k];
+      S[multi[0]] = arr.includes(v) ? arr.filter(x=>x!==v) : [...arr, v];
+      draw();
+    } else { S.ans[S.i] = k; S.i++; draw(); }
+  });
+  const ask = document.getElementById('ask');
+  if (ask) ask.oninput = () => S.ask = ask.value;
+  document.getElementById('prev').onclick = () => { S.i--; draw(); };
+  document.getElementById('next').onclick = () => { S.i++; draw(); };
+  window.scrollTo(0, 0);
+}
+
+function score(){
+  const total = S.ans.reduce((s,v)=>s+v, 0);
+  const area = AREAS.map((_,a)=>{ const qs = Q.map((q,k)=>q.a===a?k:-1).filter(k=>k>=0); return Math.round(qs.reduce((s,k)=>s+S.ans[k],0)/(qs.length*3)*100); });
+  const lv = [...LEVELS].reverse().find(l=>total>=l.min);
+  return {total, area, lv};
+}
+
+function result(){
+  const {total, area, lv} = score();
+  app.innerHTML = `<h2>${esc(S.name)}님의 진단 결과</h2>
+  <div class="result"><div class="big">${ICON[lv.name]}<div><strong style="font-family:Jua;font-size:32px;font-weight:400">${lv.class}</strong><div>${total}점 / 30점</div></div></div>
+  <p>${lv.desc}</p>
+  <div class="rows">${AREAS.map((a,k)=>`<div class="row"><span>${a}</span><div class="t"><i style="width:${area[k]}%"></i></div><span>${area[k]}%</span></div>`).join('')}</div>
+  <p><strong>다음에 배울 것</strong><br>${lv.next}</p></div>
+  <p><strong>관심 분야</strong><br>${S.interests.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>
+  <p class="note" id="save">결과를 저장하는 중이에요…</p>
+  <div class="nav"><button class="btn ghost" id="redo">처음부터 다시</button></div>`;
+  document.getElementById('redo').onclick = () => location.reload();
+  send(total, area, lv);
+}
+
+async function send(total, area, lv){
+  const el = document.getElementById('save');
+  if (S.sent) { el.textContent = '결과가 저장되었어요. 이 화면을 캡처해 단톡방에 올려 주셔도 좋아요.'; return; }
+  if (!ENDPOINT) { el.textContent = '(저장 주소가 아직 설정되지 않았어요. 이 화면을 캡처해 담당 운영진에게 보내 주세요.)'; return; }
+  const row = {time:new Date().toLocaleString('ko-KR'), name:S.name, group:S.group, age:S.age, gen:S.gen, round:S.round, total, level:lv.class,
+    a1:area[0], a2:area[1], a3:area[2], a4:area[3], answers:S.ans.map(v=>v).join(','), interests:S.interests.join(', '), tools:S.tools.join(', '), ways:S.ways.join(', '), ask:S.ask};
+  try {
+    await fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(row)});
+    S.sent = true;
+    el.textContent = '결과가 저장되었어요. 이 화면을 캡처해 단톡방에 올려 주셔도 좋아요.';
+  } catch (e) {
+    el.innerHTML = '<span class="err">저장이 안 됐어요. 인터넷 연결을 확인하고 아래 버튼을 눌러 주세요.</span> <button class="btn" id="retry">다시 저장</button>';
+    document.getElementById('retry').onclick = () => send(total, area, lv);
+  }
+}
+
+draw();
+}
+</script>
+</body>
+</html>
