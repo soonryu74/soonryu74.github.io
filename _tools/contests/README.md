@@ -11,15 +11,21 @@
 2. `scrape_contestkorea.py` — 콘테스트코리아 공모전 8개 분야 목록(분야당 최대 8쪽)에서 접수 중인 것만 골라
    상세 페이지의 접수기간·시상내역·참가대상·대회지역·AI 3줄 요약을 읽습니다. `--merge`로 노션 rows 뒤에 붙입니다.
    20건 미만이면 실패로 끝나 기존 데이터를 지킵니다.
-3. `classify.py` — 마감 지난 것 제거, 중복 제거, 상금 최대 표기(만원), 1차 판정
+3. `scrape_aifilmcontests.py` — 해외 AI 영상·영화제 모음 사이트(aifilmcontests.com, robots.txt가 AI 에이전트 읽기 허용)의
+   첫 화면 데이터에서 마감 전 공모전을 읽어 `--merge`로 붙입니다. 상금은 원화(만원)로 어림해 적고,
+   참가비가 있거나 자격 제한(거주·국적·학생 전용·나이 상한·초연 조건)이 보이면 '확인 필요'로 미리 판정합니다.
+   모음 사이트 정보이므로 지원 전 공식 요강 확인이 필요합니다. 5건 미만이면 실패로 끝나 기존 데이터를 지킵니다.
+   (FilmFreeway·Festhome 검색은 자동 접근을 막아 쓰지 않습니다.)
+4. `classify.py` — 마감 지난 것 제거, 중복 제거, 상금 최대 표기(만원), 1차 판정
    (지원 가능 · 확인 필요 · 제외), 태그(AI 명시 · 숏폼 · 직접 촬영 · 큰 상금), 추천 표시,
    처음 본 날(`firstSeen`, 최근 3일 = 신규)을 붙여 `feed.json`을 만듭니다.
-4. 결과를 상황판 데이터베이스의 `feed/latest` 문서 하나에 통째로 씁니다.
+5. 결과를 상황판 데이터베이스의 `feed/latest` 문서 하나에 통째로 씁니다.
    우리 진행 현황은 `ops/pipeline` 문서이며, 자동 갱신은 이 문서를 건드리지 않습니다.
 
 ```bash
 node _tools/contests/scrape_notion.mjs notion_raw.json
 python3 _tools/contests/scrape_contestkorea.py merged_raw.json --merge notion_raw.json
+python3 _tools/contests/scrape_aifilmcontests.py merged_raw.json --merge merged_raw.json
 python3 _tools/contests/classify.py merged_raw.json feed.json --prev prev_feed.json
 ```
 

@@ -77,6 +77,9 @@ def classify(r):
     if due is None:
         if status == 'eligible': status = 'check'
         reasons.append('마감일 표기 없음')
+    if r.get('판정') in ('check', 'excluded') and status != 'excluded':   # 수집기가 미리 적은 판정(해외: 참가비·자격 제한)
+        status = r['판정']; reasons += list(r.get('사유') or [])
+    if r.get('출처') == 'aifilmcontests.com': tags.append('해외')
     if RE_SHOOT.search(text): tags.append('직접 촬영')
     if RE_AI.search(text): tags.append('AI 명시')
     if RE_SHORT.search(text): tags.append('숏폼')
