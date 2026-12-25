@@ -53,7 +53,7 @@ def flight_records(page):
 def krw_man(text):
     """'$450,000+', '€1,500', '¥1,000,000' 같은 표기에서 가장 큰 금액을 만원으로 어림합니다."""
     best = 0.0
-    for cur, num, mult in re.findall(r'(US\$|\$|€|£|¥|₩|USD|EUR|GBP|JPY|CNY|RMB|CAD|AUD|KRW)\s*\$?\s*(\d[\d,\.]*)\s*(k|K|million|M)?', text or ''):
+    for cur, num, mult in re.findall(r'(US\$|\$|€|£|¥|₩|USD|EUR|GBP|JPY|CNY|RMB|CAD|AUD|KRW)\s*\$?\s*(\d[\d,\.]*)\s*(k\b|K\b|million\b|M\b)?', text or ''):
         try: v = float(num.replace(',', ''))
         except ValueError: continue
         v *= {'k': 1e3, 'K': 1e3, 'million': 1e6, 'M': 1e6}.get(mult, 1)
