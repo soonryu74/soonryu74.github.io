@@ -1,21 +1,34 @@
 {
- "updated": "2026-12-25",
- "updated_at": "2026-12-25 09:45",
+ "updated": "2026-12-26",
+ "updated_at": "2026-12-26 01:08",
  "window": "14d",
  "note": "구글 뉴스 검색 기반 최근 기사. 언론 보도 기준이며 의원실 보도자료 원문이 아님. track='국정감사'·'대정부질문'은 위원 이름·기관명에 '국정감사'를 붙여 검색해 제목에 국감이 들어간 기사. track='소관사업'은 제목에 국감이 없어도 국감 재료가 되는 소관 사업·통계 기사를 주제별로 따로 모은 것으로, 같은 보도자료 받아쓰기가 쌓이지 않게 주제당 5건·21일까지만 남긴다. health=false는 제목에 국감은 있으나 보건복지와 닿는 낱말·기관·위원이 없는 기사(다른 상임위·국감 일반)로, 버리지 않고 뒤로 미룬다. 기관·위원·주제 분류는 모두 제목 키워드 자동.",
- "count": 631,
+ "count": 626,
  "items": [
   {
    "title": "“요양보호사 자격증을 땄는데…” 중국동포, 취업 문턱 높아졌나? 심층분석",
    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9TZ0N3bTNId1RVTHVZNnRnZHpnNjgtR2syQlBMUHRpOWQxYkdKVkhmYjFjdDdzb3VMSEdERzA3X1A0TEU2dTJjM016WUJTOVgtTElGSkpfQzJwTTlEV1hDaTF5RERhdw?oc=5",
    "date": "2026-12-25",
-   "source": "www.ekw.co.kr",
+   "source": "EKW이코리아월드(동포세계신문)",
    "score": 0,
    "track": "소관사업",
    "topic": "돌봄·요양",
    "agencies": [],
    "members": [],
    "first_seen": "2026-12-25",
+   "health": true
+  },
+  {
+   "title": "부천 고혈압·당뇨 등록 환자 10% 늘었는데…올해 약제비 지원 중단 [자치의정브리핑 쇼츠]",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBPRy1USU4zRnVBRS1PZk5hdG1qa1owYlV2RHlOREE5Z3V3SGtfY19mbE1pMDNlbUZzb1pnVEN0Q19oZzI2WUQ3LXhkVjFuQVctOTVjSk5DX3JZekNhRXZr?oc=5",
+   "date": "2026-12-25",
+   "source": "자치의정브리핑",
+   "score": 0,
+   "track": "소관사업",
+   "topic": "만성질환·고당사업",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-26",
    "health": true
   },
   {
@@ -195,7 +208,7 @@
   },
   {
    "title": "마약류 처방 전 DUR 확인 의무화…과태료 최대 100만원",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5WbXg3Sll1NEhOMjFqTVg0elZlM3Excm43c1JfQng5dTE3U2dXdVJhQjRBMjBiWUkxbkVQUXlzZ1dweTRxOVh5eUdvbjZRSEtZN0stZ1hjRG9uRnh5REFZTTdMa1dNYXNFb2RmbHEyLUVkQQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0xeTFfck1ZMVo0UlFNY0VFNHo3a3gwakd3THR1eDJCdkJjeXZ6eFY2blFfVXU3NUJOdmV3VTdpV3I2NFNLU0F6OUJvOWt4NEQzY0oxeDY5eTBZZVBWTzhLYk5WNFM5OEpLX1Y0QnFqbFFfR2s?oc=5",
    "date": "2026-12-23",
    "source": "메디칼타임즈",
    "score": 0,
@@ -204,6 +217,34 @@
    "agencies": [],
    "members": [],
    "first_seen": "2026-12-24",
+   "health": true
+  },
+  {
+   "title": "권칠승 의원, 민주당 국정감사 우수의원 3년 연속 선정",
+   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBZSUlycElWdnp3dzFUWXNRS1FVMWFfQnJicTFFblEzS0VuckFLTzYxV2FKSDVtdW5fLXI1ZHdLYl9EZw?oc=5",
+   "date": "2026-12-23",
+   "source": "화성신문",
+   "score": 3,
+   "track": "국정감사",
+   "agencies": [],
+   "members": [
+    "권칠승"
+   ],
+   "first_seen": "2026-12-19",
+   "health": true
+  },
+  {
+   "title": "이수진 국회의원, 공공기관·지방공기업 청년 의무고용 비율 5~7% 상향 법안 대표발의…AI 시대 청년 일자리 확대 추진",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE42clBVMkw2eWZSYXFpcUJtbXNyZlZXSmxOanRyVUR4SWNxZmdhYnNfU2ZLVzNzUVEyUWJQUXdFRlNqNkJ6TEFBV1NCSmpRZFE0cUFDTmcxaUlvc3Y0bU5fa2F6VDYtOVdQXzdKakZqUQ?oc=5",
+   "date": "2026-12-23",
+   "source": "월드장애인사랑뉴스",
+   "score": 2,
+   "track": "",
+   "agencies": [],
+   "members": [
+    "이수진"
+   ],
+   "first_seen": "2026-12-26",
    "health": true
   },
   {
@@ -422,7 +463,7 @@
   },
   {
    "title": "대원바이오텍, 마약류관리법 위반…업무정지 7일",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5qdVphRm10LWtJem84ckxMNjM1NDV1dTVIVmxnMW5RVU9QbGo3cUpPSGU4QnhYbEVHZDRBMERIZGs0NFFiTEVraUVwYXIzUml3SllYb3NKOGN5WGNtRHI0NFIzQml1VGNS?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBzQVdMRWFwd0cwYzBYMUoxcExaTlBNWEJzd0FrLUh0c1p4VUlobF9FT0NyeW1WZjJpRlhkUS16aU8zSWlIcUdKcEwxTTF5S0R1WXZxTkhwY1JEWjI0a0ZjRG9vbXdMaUFXNEthUFV0bnFqYXot?oc=5",
    "date": "2026-12-21",
    "source": "데일리메디",
    "score": 0,
@@ -483,6 +524,18 @@
    "agencies": [],
    "members": [],
    "first_seen": "2026-12-24",
+   "health": false
+  },
+  {
+   "title": "이개호, 민주당 ‘2026 국감 우수의원’ 3년 연속 선정",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjM3hWc2V2bEtkejV1aEtHVG5oSmhBSmFXNy1UVVg5N1pMWEowaVNReW1iUU13TXBMb2sxY0J4NzBDOGx2b1lTVFM0aW5HUW83VGZZV0MxZmxHdllfcFdj?oc=5",
+   "date": "2026-12-21",
+   "source": "MTN 머니투데이방송",
+   "score": 2,
+   "track": "국정감사",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-26",
    "health": false
   },
   {
@@ -737,20 +790,6 @@
    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1ySnA3X0pKYmE2M0dkWFB3Qk9aWE5GeGJ5SUdqa3pvd19kRk9od1dtcVI5bURhSklkZ0pUa21fRFNzUnJtaXl6QmpSNDFyYlBxLVlTaUFGSW1TYnlFU0JxaXpjaURYWnB4WTRsU2ZmVEo2N3R2?oc=5",
    "date": "2026-12-18",
    "source": "경기종합뉴스",
-   "score": 3,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [
-    "권칠승"
-   ],
-   "first_seen": "2026-12-19",
-   "health": true
-  },
-  {
-   "title": "권칠승 의원, 민주당 국정감사 우수의원 3년 연속 선정",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE91OXgwLUEyNXVzdGJXbWQtaXNseVlWNG9BZXl4VHhONDVRbDN5aVdaZ3dMZVgyZmNCcFl0bGZmekkyZ0JsdDVoYzhIV3RMS1ZYNUYzdURFOWN6cHpiRDBoWW9KcFgtQQ?oc=5",
-   "date": "2026-12-18",
-   "source": "화성저널",
    "score": 3,
    "track": "국정감사",
    "agencies": [],
@@ -1051,6 +1090,58 @@
    "health": false
   },
   {
+   "title": "박용갑 의원, 3년 연속 민주당 국감 우수의원 선정",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1xTUNuZGQyOHJBeWJfZVRsOThOZ1dxSVVuUDcybnNrTC14SW8yaEwzYnFlV3ZRN0dtMVdJeFJnTW5taEpWUWlJWENFOXdYdGQ4d0padlJ2ZERWaU3SAVZBVV95cUxPcDludWp2XzlEYzBzSi1icWxPd2VKOXhjb2x2QzJVTkZzWF95UzhHX3BwRHFzRmJLWDlWVkV4WnBQckxyQndGQVNXNjlySnEzN0lnRmdJUQ?oc=5",
+   "date": "2026-12-18",
+   "source": "더팩트",
+   "score": 3,
+   "track": "국정감사",
+   "agencies": [],
+   "members": [
+    "박용갑"
+   ],
+   "first_seen": "2026-12-19",
+   "health": true
+  },
+  {
+   "title": "전남광주 의원 10명, 민주당 ‘2026 국정감사 우수의원’ 선정",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBjSTZieWM4Z3BNbjVoVFdvbVBoS2VfenFMQlB2Yjg0c25ab0dyOTFWMmlsUkd3emxpTFl0NUdlWHVZNEdFU29mWERYdW14YXhqV2kzWVVIcmZoanljcFJoM2pfSlpXaHRTd0s2eGN2UQ?oc=5",
+   "date": "2026-12-18",
+   "source": "전남일보|진일보",
+   "score": 2,
+   "track": "국정감사",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-26",
+   "health": false
+  },
+  {
+   "title": "더불어민주당, 지역의료 확충 활동에 국감 우수의원 선정",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZ1VoSktuak1iazQ1V2VyOE9EdUpyc2pBR05TbWpYa1VwMWdXVXVDQ3BkU0xjS2FDZ2NQZ014LWthY2VwQnAyVVo0UDZ1eW9mbmFWdGxzM3B0SUQ2X1AzMk4ya094TWR4LTRpQW02MU95eWQ3Y2ZtZ1pBeUpoNkdNcGJKdVh0X1JYUWxza3A4ZDd3MjZwODFxS2E5OHVEUUJYbkNV?oc=5",
+   "date": "2026-12-18",
+   "source": "Traders Union",
+   "score": 2,
+   "track": "국정감사",
+   "agencies": [],
+   "members": [],
+   "first_seen": "2026-12-26",
+   "health": true
+  },
+  {
+   "title": "더불어민주당, 돌봄·의료 격차 짚은 소병훈 의원 국감 우수의원 선정",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZU85OU95eGFvZUlGSG1FUlh2amJ2T1JLQnNrNC1mS04yVlZYbXpyb0RuZTlXUktnc2p5TmtVaTJPOFhEUUh1V0ttLWhYOWx6aG82Tm90WFlRNHZBRWdKWG9mVjZrUGlfTm9CMzQ3TUlLVUxNMUFSWEFZZjdoN3FhUDVBcnN5YnBFaFhpTW1WWGN3a05VckFV?oc=5",
+   "date": "2026-12-18",
+   "source": "Traders Union",
+   "score": 3,
+   "track": "국정감사",
+   "agencies": [],
+   "members": [
+    "소병훈"
+   ],
+   "first_seen": "2026-12-26",
+   "health": true
+  },
+  {
    "title": "\" 2026년도 국정감사 우수의원 3관왕 선정!, 김교흥 의원\"",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xNWk1SlZvX3VXakZQdGoxLXp3VFhPd1JtX2ZwQl9HNEtDZDZtNzVhVzBTX29qcjJWM1Nwd1hIYkJnMVVfNlZEWjFJTmhZTVlrYzJnbmpmdUlzdmM?oc=5",
    "date": "2026-12-17",
@@ -1348,21 +1439,6 @@
    "members": [
     "허종식"
    ],
-   "first_seen": "2026-12-16",
-   "health": true
-  },
-  {
-   "title": "질병관리청, 고혈압·당뇨병 등록관리사업 개편 추진위 출범",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5jMmFCSjRDWGVmcFpDdFZiQll2dFNxeW9OWFNobnZVMG1qTlBIOFJOcjVmQS1uS1cwcmZCRlA4MVVFa2hvV0dBNGw2Q2FtSWhQc084Rm5ibzl3NW45bkszSl8xTHJRcjBzWXVmTnFTVlpOd9IBdkFVX3lxTE1XWVRCeU9vSlhnckhzdTBxd2JiLVRrR1FfRVhHbWZ6dWlsRGNDaVhaX0QzN2tacXI2TjFxNmZBN2s0LTdsRXV2MlVBTkRkT2lHSnc4OHFTZnBhaGdxeW92YzQ0QkRpSnAwUzNLWGgxVVhVQTdmcXc?oc=5",
-   "date": "2026-12-16",
-   "source": "메디소비자뉴스",
-   "score": 1,
-   "track": "소관사업",
-   "topic": "만성질환·고당사업",
-   "agencies": [
-    "질병관리청"
-   ],
-   "members": [],
    "first_seen": "2026-12-16",
    "health": true
   },
@@ -1793,20 +1869,6 @@
     "조배숙"
    ],
    "first_seen": "2026-12-18",
-   "health": true
-  },
-  {
-   "title": "박용갑 의원, 3년 연속 민주당 국감 우수의원 선정",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBxdXBrUk13d0wxSTRUSHN5YkpmU3dHeVE0VzZuNUpKXzNOTTNBY1pHTDRZQm9kcnFlQk5ydmwtU2c1UmlxdTlVTm5yb2psaDZncXNFLUJnX2hIWkhMVW04V0drUDBNbURhOFZB?oc=5",
-   "date": "2026-12-16",
-   "source": "히트뉴스",
-   "score": 3,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [
-    "박용갑"
-   ],
-   "first_seen": "2026-12-19",
    "health": true
   },
   {
@@ -6754,104 +6816,6 @@
    "health": true
   },
   {
-   "title": "이번주 복지위 국정감사 ‘임신중지의약품 다시 다룬다’",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBTWkVsUzQzQmVTSU9SeHkyeHkwTE9qQkxRQjE3ZXhSWUJ2Vy1xNTltcm9yQS1zVm5oekZ1NnZzdTRKenZjQVFfanFjUzBrYmlLWV83VTlGM0xseXdCYkxjRlg5M1RjUUxZSUo4ZA?oc=5",
-   "date": "2026-10-26",
-   "source": "약사공론",
-   "score": 2,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-10-26",
-   "health": true
-  },
-  {
-   "title": "[2026 국정감사] 평가 두 번 거부한 장애인시설 36곳, 점검받았는지도 모르는 복지부",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1OY3lIUkNYU0FEdWt6c19Va00xQkkwS3lTQW81TGMxS19NaGFGa0JRNWh0RU9jdl84RlRYeUFodmxqel9rNTVSd1JBT0J2QnNJSzd2V0RIc1BfcXI0UkdxWmoxaE01aFRQRWhN0gFvQVVfeXFMTlhac2t2bXJHTXFRV1M0UVVicTYwY25tdWtSY21NSHBYQkVWX183bFVKNTVjUlNpU2I0N214VWFrY0Jrd0I0NjY0blFxTVU2TzFYemtRNzZOamZfYWJOdU1SeHFaVHVwaHFySUs2OWY4?oc=5",
-   "date": "2026-10-26",
-   "source": "서울일보",
-   "score": 3,
-   "track": "국정감사",
-   "agencies": [
-    "보건복지부"
-   ],
-   "members": [],
-   "first_seen": "2026-10-26",
-   "health": true
-  },
-  {
-   "title": "[2026 국정감사] 정보공개 총괄 행안부, 국감 지적 처리결과 8년 가까이 안 올렸다",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1zY3V0SEI2cGE2VVlCSUxyR3BvWEtMeUdIYmNnZ3pwd1lBdlZNNlAtQ2NDQlg0SG5ITnFyM0VubVlyZmNQbHlrNEdJRVI4UVVCQVFReU1SS3lDQlFkRllSSldHNlpUV3ROb3ZkYzVR?oc=5",
-   "date": "2026-10-26",
-   "source": "https://www.seoulilbo.co.kr/",
-   "score": 2,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-10-26",
-   "health": false
-  },
-  {
-   "title": "[2026 국정감사] 크론병 아이 특수분유 1년 만에 끊어…전문가는 추가 지원 열어두라 했다",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB2N2ljOVplQnNNRVFHMHRJT3ZVUzBVc2xmVmJvb1FMQ05Fdk45c3lUN3RjNFdvenBBb0xJbHRveDF6Mk9zLXl4bWctSEY4SUdRdWNEa3RKSS05RkJjcjluRmJodWtYbVJrZmJz0gFvQVVfeXFMTTktTmFoUmZ5NmsyZUpmRzAxek83RmN1T3N6Y3NzbWNRYXBlSlZFX2ZkN2dmbzh5TC1YcVBRVEo4c3hGSFNKUXVlYWFCSXBLd1RDV2Z0RVJYVzl1bG5kUndSSG9Pb1NNQzRwUjlqeEJj?oc=5",
-   "date": "2026-10-26",
-   "source": "서울일보",
-   "score": 2,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-10-26",
-   "health": false
-  },
-  {
-   "title": "[2026 국정감사] 시니어인턴 보조금 15억 잘못 줬는데 환수 5%…감시 4년간 적발 0건",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MbThZVUQ0UFM1YUx1MFpCdWs0dl8wQ0ZCYzVRT0NJNDY5Nm9pNlVnUjQyS1BqR2w2RGgyOEN5MHlWNVcxbklEZ195T2Z1MUI2aF9vc2ZYSXJkMWJUSmRHZjMxcC1EN3pqZ0Zn0gFvQVVfeXFMUGRjaS1kYVdpcU5FVFNvNlA0REJWRzZRVDlVbDJtXzVDelF1aWhDaHRpcVNYQU12Vm1fa29hZzd2MS1fZFZ6U05MZGIzclF3dHhxS3F3Z2JsWjJCRklVblJNSllSdzNPdGhkcDgzcWd3?oc=5",
-   "date": "2026-10-26",
-   "source": "서울일보",
-   "score": 2,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-10-26",
-   "health": false
-  },
-  {
-   "title": "박진영 말고 이번 ‘국감’ 기억나는 게 있나? - 평범한미디어의 토론 | 내 손 안의 광장, 빠띠",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE40NW1uZ18xUTFCaHRSOXJ2LWUzSFA4TEVpRF9GZjNxdWpKeWZMZnl5LU0xNkk0YzIzTHRpSEhWVkFxTldwRDZCcXJrYkNmZw?oc=5",
-   "date": "2026-10-26",
-   "source": "campaigns.do",
-   "score": 2,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-10-26",
-   "health": false
-  },
-  {
-   "title": "[2026 국정감사] 건보 상한액 몰라 실손보험금 덜 주고 더 주고",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Ja0Z4QVJsZzBNTHMyZnRmaUx5ZzN3WFQwU21NdHh5XzlIaThSOVZQZVlpeERZb2hCdVcxLVlRdmwtUkt3S2ktaV9wTGt1dWVJYVhfd2xmTHhmNUVCWTNDbUJtZnc0QXpZWHNEY0hB?oc=5",
-   "date": "2026-10-26",
-   "source": "https://www.seoulilbo.co.kr/",
-   "score": 2,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-10-26",
-   "health": true
-  },
-  {
-   "title": "[2026 국정감사] 범죄 드러났는데 아이는 어디에…출생미등록 아동 126명 행방 몰라",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5jcUpYNXlRRDI3MWJkaElMWkxLaHR3SEI5SnJ5Vi01YmE1U3I4U1RCMEM0V2Y2WVNnS1lCOVgya2NSUHRDNVA5eDRJRUtHZ3lDQVhXLVMybVZIQ2FZd3doV0pVdmVNR1VvZm56YnVn?oc=5",
-   "date": "2026-10-26",
-   "source": "https://www.seoulilbo.co.kr/",
-   "score": 2,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-10-26",
-   "health": true
-  },
-  {
    "title": "[2026 국정감사] 독거노인 응급장비 출동 6건 중 1건은 헛걸음…교체는 2%",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42R3E1TzJ3U2xhWGJwbWRKMVdkLU9qcXZuTmpzdEJYVzZJb0JTaTJjelpwbEFWUGRpTzk2M19pVUtjVFlPTDB0YkUxZ3c2bVgwQTlCaXAtSldua3Q0NjFqakhVVksxaEJTS0hn0gFvQVVfeXFMUFdrVUkzR3Fjc1doV19URTdmNFUwczVkTE1VWUFVWUl6OFdxVDhKVWhIZ2tmODcyLU5HaW1jRXhvMjNnYTJIeFJWU1haaF9LQ1V6M1lzcV9fLXFpR2VWc0hTQ3B1X3l1ZGlXLXp2dlpj?oc=5",
    "date": "2026-10-26",
@@ -7063,18 +7027,6 @@
     "서미화"
    ],
    "first_seen": "2026-11-04",
-   "health": true
-  },
-  {
-   "title": "[2026 국정감사] 의료사고 형사특례 범위 정할 연구 2건, 대한의학회에만 수의계약…합치면 1억4700만원",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE54cWlzd3dvaDEtZWVUTHZmRm4tWVV2bzB6bXlpcnFkQUFqeXhhcExuYXYydFlGVmkzcFhCZlp6RzlienF1dUpRaE9LS0p1UHI1Y1dhX0VJOHRwZGtxZV9HX3lLTFR5NkZGZzRYQUFR?oc=5",
-   "date": "2026-10-25",
-   "source": "https://www.seoulilbo.co.kr/",
-   "score": 2,
-   "track": "국정감사",
-   "agencies": [],
-   "members": [],
-   "first_seen": "2026-10-26",
    "health": true
   },
   {
@@ -8198,22 +8150,6 @@
    "agencies": [],
    "members": [],
    "first_seen": "2026-10-28",
-   "health": true
-  },
-  {
-   "title": "이수진 의원, 12.3 불법계엄 당시 정부 당직총사령으로 근무했던 식품의약품안전처 고위공무원 해임처분 받아",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1JWklHRDR5eVBBV0E5NjlGTWJFVEZMOEJrSF9IbEJfT2o0a2lIS3hueG1YRF8yb2xVRWVsTzBKMFhOdXpnNnZwaTB2bEVYcFhzUjNGeUJUekFMekRQMldSbnA4TzdKZw?oc=5",
-   "date": "2026-10-13",
-   "source": "검경일보",
-   "score": 2,
-   "track": "",
-   "agencies": [
-    "식품의약품안전처"
-   ],
-   "members": [
-    "이수진"
-   ],
-   "first_seen": "2026-10-26",
    "health": true
   },
   {
