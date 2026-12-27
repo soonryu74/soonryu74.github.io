@@ -47,7 +47,7 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -s -w" -o "
 | 외부 라이브러리 | 없음. Go 표준 라이브러리만 사용합니다 (`go.mod`에 의존성 없음) |
 | 사용하는 Windows 구성 요소 | user32, gdi32, kernel32, advapi32, shell32 (창 표시, 그리기, 메뉴, 알림 영역 아이콘, 레지스트리) |
 | 관리자 권한 | 필요 없음. 일반 사용자 권한으로 실행됩니다 |
-| 만드는 파일 | `%APPDATA%\MalgeumiWidget\settings.json` 1개. 위젯 위치, 알림 간격, 퀴즈 정답 수만 저장합니다 (`saveCfg`) |
+| 만드는 파일 | `%APPDATA%\MalgeumiWidget\settings.json` 1개. 위젯 위치, 알림 간격, 퀴즈 정답 수, 첫 인사 표시 여부만 저장합니다 (`saveCfg`) |
 | 읽는 파일 | 위 설정 파일 1개 (`loadCfg`). 그림은 실행 파일 안에 들어 있어 따로 읽지 않습니다 |
 | 레지스트리 | 사용자가 메뉴에서 '윈도우 시작 시 자동 실행'을 켤 때만 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`에 값 1개(`MalgeumiWidget`)를 쓰고, 끄면 지웁니다 (`setAutoRun`). 기본값은 꺼짐입니다 |
 | 수집하는 정보 | 없음. 키보드 입력, 화면, 클립보드, 다른 프로그램의 정보를 읽지 않습니다 |
